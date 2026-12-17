@@ -111,12 +111,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .badge{background:#fff;border-radius:18px;padding:16px 18px;font-size:15px;color:var(--muted)}
 .badge b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
 @media(max-width:1000px){nav a:not(.btn){padding:8px 8px}}
+.pics{display:grid;gap:10px;margin-top:16px}
+.pics.two{grid-template-columns:1fr 1fr}
+.pics.three{grid-template-columns:1fr 1fr 1fr}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#e9e2d4}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.strip img{flex:0 0 46%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:#e9e2d4}
+.hero-pic{margin-top:18px}
+.hero-pic img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px;display:block;background:#e9e2d4}
+.hero-pic figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;display:block;min-height:46px;text-align:left}
+input,select,textarea{max-width:100%}
 /* phone: cup pinned in the top part, cards scroll up over the bottom */
 @media(max-width:860px){
-  .ch{align-items:flex-end;padding-top:46svh;padding-bottom:28px;min-height:calc(100svh - 64px)}
-  .card{width:100%;background:rgba(246,243,234,.94);backdrop-filter:blur(6px);border-radius:24px;padding:22px;box-shadow:0 -1px 0 var(--line)}
-  .ch:first-child .card{background:transparent;backdrop-filter:none;box-shadow:none;padding:0}
-  .meter{top:14px}
+  .stage{height:34svh;margin-bottom:0;z-index:5;background:var(--sage);box-shadow:0 8px 16px -12px rgba(42,24,16,.35);top:64px}
+  .meter{top:10px}
+  .ch{min-height:auto;padding-block:18px;align-items:flex-start}
+  .ch:first-child{padding-top:10px}
+  .card{width:100%;background:#fff;border-radius:22px;padding:20px}
+  .ch:first-child .card{background:transparent;padding:4px 0}
+  .ch:not(.in) .card{opacity:.35;transform:translateY(20px)}
+  h1{font-size:40px}h2{font-size:30px}
+  .lead{font-size:16px}
+  .row2{grid-template-columns:1fr}
+  .pics.three{grid-template-columns:1fr 1fr}
+  .pics.three img:last-child{grid-column:1/-1;aspect-ratio:16/8}
+  .strip img{flex-basis:72%}
+  .proof .big strong{font-size:44px}
+  .ticket{padding:16px;gap:12px}
+  .price strong{font-size:28px}
+  .logo{font-size:20px}
+  header .btn{padding:10px 14px;font-size:14px}
+  .visitcard{padding:18px}
+  .hours{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.ch:not(.in) .card{opacity:1;transform:none}.scrollcue i::after{animation:none}}
 </style>
@@ -149,6 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <h2>Specials worth planning your week around</h2>
       <div class="tickets">
         <article class="ticket"><div class="day">TUE<small>all day</small></div><div><h3>Toastie Tuesday</h3><div class="price"><div><strong>$5</strong>white, wholemeal or multigrain</div><div><strong>$7</strong>sourdough</div></div></div></article>
+        <div class="pics two"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-9.jpg" alt="Stacked sandwich" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-10.jpg" alt="Burger and chips" loading="lazy" decoding="async"></div>
         <article class="ticket"><div class="day">FRI<small>lunch</small></div><div><h3>Fish &amp; Chips Friday</h3><div class="price"><div><strong>$13</strong>regular</div><div><strong>$15</strong>large</div></div></div></article>
       </div>
     </div></section>
@@ -156,6 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     <section class="ch" id="menu"><div class="card">
       <p class="k"><span>2</span>The menu</p>
       <h2>Everything you come back for</h2>
+      <div class="strip"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-6.jpg" alt="Eggs benedict" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-8.jpg" alt="Smashed avo on toast" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-12.jpg" alt="Waffles with strawberries" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-7.jpg" alt="Big breakfast" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-5.jpg" alt="Cakes" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-1.jpg" alt="French toast bites" loading="lazy" decoding="async"></div>
       <div class="mtabs" role="tablist" id="tabs"></div>
       <ul class="mlist" id="mlist"></ul>
       <p class="note">Lunch items come from the shop’s AGFG listing. The full menu and prices go in once we build it together.</p>
@@ -166,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <h2>Say hi to Anna</h2>
       <blockquote>The owner, the heart, and the reason it feels like home.</blockquote>
       <p class="lead">Anna knows the regulars by name and the kids by their pancake order. This is where her story goes: how the shop started and what she loves about Coburg North.</p>
-      <div class="photo">Photo placeholder: Anna behind the counter</div>
+      <figure class="hero-pic"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-11.jpg" alt="Bruschetta on sourdough" loading="lazy" decoding="async"><figcaption>A photo of Anna behind the counter goes here once we build it together.</figcaption></figure>
     </div></section>
 
     <section class="ch" id="word"><div class="card">
@@ -184,6 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <p class="k"><span>5</span>Catering &amp; themed nights</p>
       <h2>Feeding your next get-together</h2>
       <p class="lead">Office mornings, birthdays and community events. Send the details and Anna will get back to you.</p>
+      <div class="pics three"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-13.jpg" alt="Grazing platter" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-14.jpg" alt="Slider and croquette platter" loading="lazy" decoding="async"><img src="https://media1.agfg.com.au/images/listing/83173/gallery/that-coffee-shop-15.jpg" alt="Caprese platter" loading="lazy" decoding="async"></div>
       <form id="enq" novalidate>
         <label for="n">Your name<input id="n" autocomplete="name"></label>
         <div class="row2"><label for="d">Date<input id="d" type="date"></label><label for="g">Guests<input id="g" type="number" min="1" value="12"></label></div>
@@ -305,7 +335,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(t){
   size();
   sm+= (P-sm)*(reduce?1:.12);
-  const p=sm,wide=W0/Math.max(1,H1)>1.15;
+  const p=sm,wide=innerWidth>860;
   const appear=ease(seg(p,0,.1)),fillT=ease(seg(p,.16,.76)),pourOn=seg(p,.12,.17)*(1-seg(p,.76,.82));
   /* cup rises and turns */
   G.position.set(0,-1.4+1.4*appear,0);
@@ -332,10 +362,10 @@ function frame(t){
   puffs.forEach(m=>{const u=m.userData,k=((t/3800)*u.s+u.o)%1;m.position.set(u.x+Math.sin(k*6+u.o*9)*.15,HT+.1+k*1.6,u.z);m.scale.setScalar(.6+k*1.4);m.material.opacity=st*.32*Math.sin(k*Math.PI)});
   beans.forEach((b,i)=>{b.position.y=.07+(1-appear)*-.3});
   /* camera */
-  const d=wide?8.6:14.5;
+  const d=wide?8.6:9.2;
   C.position.set(0,d*.62+.4*(1-appear),d*.78);
   C.lookAt(0,1.05,0);
-  if(wide)C.setViewOffset(W0,H1,-W0*.22,0,W0,H1);else C.setViewOffset(W0,H1,0,H1*.24,W0,H1);
+  if(wide)C.setViewOffset(W0,H1,-W0*.22,0,W0,H1);else C.setViewOffset(W0,H1,0,H1*.06,W0,H1);
   R.render(S,C);
 }
 function loop(t){if(!run)return;frame(t);requestAnimationFrame(loop)}
