@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>York Street Espresso Bar · Nundah (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Abril+Fatface&family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful: the corner cafe as the suburb's own newspaper
+   IDEA "The York St. Daily": the award is the front-page headline; a rubber stamp thumps down on scroll
+   PICTURE an illustrated corner shopfront on the front page, the BEST CAFE 2024 stamp landing over it
+   COLOUR newsprint white, deep navy ink, signal coral red, muffin gold
+   TYPE UnifrakturMaguntia masthead + Abril Fatface headlines + Source Serif 4 body + Libre Franklin labels
+   LAYOUT masthead, ruled front page (headline + illustration + columns), classifieds grid, feature column with drop cap, pets booth, TV-guide hours */
+:root{--paper:#ffffff;--ink:#14213d;--muted:#4f5a70;--red:#e5484d;--gold:#f2b134;--rule:#14213d;--tint:#eef3fa}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--tint);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.sheet{max-width:1180px;margin:0 auto;background:var(--paper);box-shadow:0 0 0 1px rgba(20,33,61,.08),0 30px 60px -40px rgba(20,33,61,.4)}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.concept{background:var(--ink);color:#fff;font:12.5px/1.4 'Libre Franklin',sans-serif;text-align:center;padding:7px 16px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);font-family:'Libre Franklin',sans-serif}
+.topbar .pad{display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px}
+.topbar nav{display:flex;gap:18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.topbar nav a{text-decoration:none}
+.topbar nav a:hover{color:var(--red)}
+.mini{font-family:UnifrakturMaguntia,serif;font-size:22px;text-decoration:none;white-space:nowrap}
+.call{font-weight:800;font-size:13px;background:var(--red);color:#fff;text-decoration:none;padding:8px 12px;white-space:nowrap}
+@media(max-width:860px){.topbar nav{display:none}}
+
+.mast{text-align:center;padding-block:28px 14px;border-bottom:4px double var(--rule)}
+.mast h1{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:clamp(46px,9vw,118px);line-height:1}
+.dateline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12.5px/1.3 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin-top:14px}
+.dateline b{color:var(--red)}
+
+.front{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--rule)}
+.front .lead-col{padding-block:26px;padding-right:clamp(18px,3vw,36px);border-right:1px solid var(--rule)}
+.front .side{padding-block:26px;padding-left:clamp(18px,3vw,36px)}
+.kicker{font:800 12.5px/1 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.hl{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(40px,6.2vw,84px);line-height:.98;margin-top:10px;letter-spacing:-.01em}
+.deck{font-size:clamp(18px,1.8vw,22px);font-style:italic;color:var(--muted);margin-top:14px;max-width:40ch}
+.art{position:relative;margin-top:22px;border:1px solid var(--rule)}
+.art svg.shop{display:block;width:100%;height:auto;background:#cfe0f0}
+.art figcaption{font:500 13px/1.4 'Libre Franklin',sans-serif;color:var(--muted);padding:8px 10px;border-top:1px solid var(--rule)}
+.stamp{position:absolute;right:6%;top:8%;width:clamp(120px,22%,190px);transform:rotate(-14deg) scale(2.4);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.stamp.down{transform:rotate(-14deg) scale(1);opacity:.95}
+.stamp svg{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.side h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:28px;line-height:1.05}
+.side p{margin-top:10px}
+.facts{list-style:none;margin-top:16px;border-top:1px solid var(--rule)}
+.facts li{font:600 14px/1.3 'Libre Franklin',sans-serif;padding:10px 0;border-bottom:1px dotted var(--muted);display:flex;justify-content:space-between;gap:10px}
+.facts li span{color:var(--muted);font-weight:500}
+.today{margin-top:18px;background:var(--ink);color:#fff;padding:16px;font-family:'Libre Franklin',sans-serif}
+.today b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.today strong{display:block;font-family:'Abril Fatface',serif;font-weight:400;font-size:28px;margin-top:4px}
+@media(max-width:860px){.front{grid-template-columns:1fr}.front .lead-col{border-right:0;padding-right:0;border-bottom:1px solid var(--rule)}.front .side{padding-left:0}}
+
+.sect{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+.sect-h{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--rule);padding-bottom:8px;margin-bottom:22px}
+.sect-h h2{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1}
+.sect-h span{font:700 12px/1 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+.classi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.ad{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px}
+.ad h4{font:800 13px/1.2 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;display:inline-block;padding:4px 8px}
+.ad.gold h4{background:var(--gold);color:var(--ink)}
+.ad.red h4{background:var(--red)}
+.ad ul{list-style:none;margin-top:10px}
+.ad li{padding:7px 0;border-bottom:1px dotted rgba(20,33,61,.3);font-size:16px}
+.ad li i{display:block;font-size:14px;color:var(--muted)}
+.fine{font:500 12.5px/1.4 'Libre Franklin',sans-serif;color:var(--muted);margin-top:12px}
+@media(max-width:860px){.classi{grid-template-columns:1fr}}
+
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+.feature .body{columns:1}
+.feature .body p+p{margin-top:12px}
+.dropcap::first-letter{font-family:'Abril Fatface',serif;float:left;font-size:72px;line-height:.85;padding:6px 10px 0 0;color:var(--red)}
+.pull{font-family:'Abril Fatface',serif;font-size:clamp(26px,3vw,36px);line-height:1.1;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0}
+.pull small{display:block;font:600 13px/1.3 'Libre Franklin',sans-serif;color:var(--red);margin-top:10px;text-transform:uppercase;letter-spacing:.08em}
+.muffin{margin-top:18px}
+.muffin svg{width:100%;max-width:300px;display:block}
+.muffin p{font:600 13px/1.3 'Libre Franklin',sans-serif;color:var(--muted);margin-top:6px}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+
+.booth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.frame{border:1px solid var(--rule);padding:8px;background:#fff}
+.frame svg{display:block;width:100%;height:auto}
+.frame b{display:block;font:800 13px/1.2 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.frame span{font-size:14px;color:var(--muted)}
+.giftad{margin-top:18px;border:2px dashed var(--red);padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.giftad strong{font-family:'Abril Fatface',serif;font-weight:400;font-size:24px}
+@media(max-width:860px){.booth{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.numbers{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.big{font-family:'Abril Fatface',serif;font-size:clamp(90px,14vw,170px);line-height:.85;color:var(--red)}
+.numbers p{font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 15px/1 'Libre Franklin',sans-serif;padding:13px 18px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;margin:14px 8px 0 0}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.out{background:transparent;color:var(--ink)}
+
+.guide{width:100%;border-collapse:collapse;font-family:'Libre Franklin',sans-serif;font-size:16px}
+.guide td{padding:12px 6px;border-bottom:1px solid rgba(20,33,61,.2)}
+.guide td:first-child{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.guide td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.guide tr.today td{background:var(--gold);font-weight:800}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+.status{display:inline-block;font:800 13px/1 'Libre Franklin',sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:9px 12px;margin-top:14px}
+.status.open{background:#1f8a4c}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+footer{font:500 13px/1.4 'Libre Franklin',sans-serif;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept preview made for York Street Espresso Bar by Aditya Chaturvedi. Not the official website.</div>
+<div class="sheet">
+<div class="topbar"><div class="pad">
+  <a class="mini" href="#top">The York St. Daily</a>
+  <nav><a href="#menu">Menu</a><a href="#grethe">Grethe</a><a href="#pets">Pets</a><a href="#visit">Hours</a></nav>
+  <a class="call" href="tel:+61433463420">Call 0433 463 420</a>
+</div></div>
+
+<header class="mast pad" id="top">
+  <h1>The York St. Daily</h1>
+  <div class="dateline"><span id="dateline">Nundah, Brisbane</span><span>83 York St, corner of Headley Ave</span><b id="ticker">Open from 6am</b></div>
+</header>
+
+<section class="front pad">
+  <div class="lead-col">
+    <p class="kicker">Front page · Award</p>
+    <h2 class="hl">Corner shop crowned Northside's Best Cafe</h2>
+    <p class="deck">York Street Espresso Bar takes the 2024 title with specialty coffee, homemade muffins and big smiles, every morning from 6am.</p>
+    <figure class="art">
+      <svg class="shop" viewBox="0 0 800 460" aria-hidden="true">
+        <rect width="800" height="460" fill="#cfe0f0"/>
+        <rect x="0" y="390" width="800" height="70" fill="#9fb6cc"/>
+        <path d="M120 120h420v270H120z" fill="#ffffff"/>
+        <path d="M540 150h170v240H540z" fill="#eef3fa"/>
+        <path d="M120 120h590v30H120z" fill="#14213d"/>
+        <g id="awn"><path d="M110 170h440l-20 50H130z" fill="#e5484d"/><path d="M150 170v50M190 170v50M230 170v50M270 170v50M310 170v50M350 170v50M390 170v50M430 170v50M470 170v50M510 170v50" stroke="#fff" stroke-width="16" opacity=".9"/></g>
+        <path d="M540 170h180l-14 44H552z" fill="#f2b134"/>
+        <rect x="150" y="236" width="150" height="120" fill="#bcd3ea" stroke="#14213d" stroke-width="5"/>
+        <rect x="330" y="236" width="80" height="154" fill="#14213d"/>
+        <rect x="430" y="236" width="90" height="120" fill="#bcd3ea" stroke="#14213d" stroke-width="5"/>
+        <rect x="566" y="236" width="120" height="120" fill="#bcd3ea" stroke="#14213d" stroke-width="5"/>
+        <text x="330" y="142" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-weight="800" font-size="20" fill="#fff" letter-spacing="3">YORK STREET ESPRESSO</text>
+        <g transform="translate(176 300)"><path d="M0 40h40l-6 30H6z" fill="#e5484d"/><path d="M4 40c0-26 32-26 32 0" fill="#f2b134"/></g>
+        <g transform="translate(456 300)"><path d="M6 48h32l-4 22H10z" fill="#14213d"/><path d="M22 48c-16-10-14-34 0-40 14 6 16 30 0 40z" fill="#e5484d"/><path d="M14 46c-12-6-14-22-6-28 6 6 10 18 6 28zM30 46c12-6 14-22 6-28-6 6-10 18-6 28z" fill="#f2b134"/></g>
+        <g transform="translate(600 330)"><ellipse cx="26" cy="54" rx="34" ry="8" fill="#14213d" opacity=".15"/><path d="M8 50c0-24 10-36 20-36s16 8 16 20l8 10-10 6H8z" fill="#c98a4b"/><circle cx="40" cy="22" r="12" fill="#c98a4b"/><path d="M44 14l8-10 2 14z" fill="#7a4f2a"/><circle cx="44" cy="22" r="2.5" fill="#14213d"/></g>
+        <g fill="#14213d"><rect x="40" y="300" width="8" height="90"/><circle cx="44" cy="290" r="28" fill="#5c8f6a"/><rect x="752" y="300" width="8" height="90"/><circle cx="756" cy="290" r="28" fill="#5c8f6a"/></g>
+        <g font-family="Libre Franklin, sans-serif" font-size="14" font-weight="700" fill="#14213d"><rect x="80" y="404" width="120" height="26" fill="#fff"/><text x="140" y="422" text-anchor="middle">YORK ST</text><rect x="600" y="404" width="140" height="26" fill="#fff"/><text x="670" y="422" text-anchor="middle">HEADLEY AVE</text></g>
+      </svg>
+      <div class="stamp" id="stamp"><svg viewBox="0 0 200 200"><g fill="none" stroke="#e5484d" stroke-width="7"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="70" stroke-width="3"/></g><text x="100" y="78" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-weight="800" font-size="17" fill="#e5484d" letter-spacing="2">NORTHSIDE'S</text><text x="100" y="114" text-anchor="middle" font-family="Abril Fatface, serif" font-size="34" fill="#e5484d">BEST CAFE</text><text x="100" y="146" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-weight="800" font-size="22" fill="#e5484d" letter-spacing="4">2024</text></svg></div>
+      <figcaption>Illustration: the shop on the corner of York St and Headley Ave. Real photos go in for the live site.</figcaption>
+    </figure>
+  </div>
+  <aside class="side">
+    <p class="kicker">At a glance</p>
+    <h3>Everything a corner cafe should be</h3>
+    <p>A casual, airy corner shop with specialty coffee, grab-and-go breakfasts and treats from the resident chef.</p>
+    <ul class="facts">
+      <li>Dog friendly <span>with a wall of fame</span></li>
+      <li>Outdoor seating <span>on the corner</span></li>
+      <li>Women-owned <span>by Grethe</span></li>
+      <li>Flowers &amp; gifts <span>with your coffee</span></li>
+    </ul>
+    <div class="today"><b>Today at York St</b><strong id="todayHours">6am – 1pm</strong><span id="todayStatus"></span></div>
+  </aside>
+</section>
+
+<section class="sect pad" id="menu">
+  <div class="sect-h"><h2>Classifieds</h2><span>What's on the counter</span></div>
+  <div class="classi">
+    <div class="ad"><h4>Breakfast</h4><ul><li>Bagels<i>Grab and go</i></li><li>Avo on toast<i>Light and fresh</i></li><li>Bacon &amp; egg roll<i>The classic</i></li><li>Muesli bowl<i>For the early crowd</i></li></ul></div>
+    <div class="ad gold"><h4>Baked in-house</h4><ul><li>Grethe's muffin of the day<i>Homemade, daily</i></li><li>Mango &amp; coconut loaf<i>By the resident chef</i></li><li>Melting moments<i>With your coffee</i></li></ul></div>
+    <div class="ad red"><h4>Coffee &amp; more</h4><ul><li>Specialty coffee<i>All the classics</i></li><li>Daily specials<i>Ask at the counter</i></li><li>Fresh cut flowers<i>For someone nice</i></li></ul></div>
+  </div>
+  <p class="fine">Items from the cafe's press write-ups and Instagram. The full menu and prices go in once we build it together.</p>
+</section>
+
+<section class="sect pad" id="grethe">
+  <div class="sect-h"><h2>Feature</h2><span>Meet the owner</span></div>
+  <div class="feature">
+    <div>
+      <h3 class="hl" style="font-size:clamp(32px,4vw,52px)">From Estonia to Nundah</h3>
+      <div class="body" style="margin-top:14px">
+        <p class="dropcap">Grethe brought her love for baking, and her famous muffins, all the way to a corner of York Street. What she built is the kind of local that knows your order and your dog's name.</p>
+        <p>This column is where her story goes, in her words: how she found the shop, what goes into the muffin of the day, and the team that keeps the big smiles coming.</p>
+      </div>
+    </div>
+    <div>
+      <p class="pull">Fresh food. Great coffee. Big smiles.<small>The house motto, straight from the Instagram bio</small></p>
+      <div class="muffin"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M70 110h160l-18 80H88z" fill="#e5484d"/><path d="M90 110l6 80M120 110l2 80M150 110v80M180 110l-2 80M210 110l-6 80" stroke="#fff" stroke-width="4" opacity=".6"/><path id="dome" d="M60 112c0-60 40-84 90-84s90 24 90 84z" fill="#f2b134"/><g fill="#14213d"><circle cx="110" cy="70" r="5"/><circle cx="150" cy="56" r="5"/><circle cx="185" cy="78" r="5"/><circle cx="130" cy="92" r="5"/><circle cx="170" cy="96" r="5"/></g></svg><p>Muffin of the day: Grethe's call, every morning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect pad" id="pets">
+  <div class="sect-h"><h2>Pets of York St</h2><span>The wall of fame</span></div>
+  <div class="booth" aria-hidden="true">
+    <div class="frame"><svg viewBox="0 0 140 140"><rect width="140" height="140" fill="#cfe0f0"/><ellipse cx="70" cy="80" rx="36" ry="34" fill="#d9a05b"/><ellipse cx="40" cy="64" rx="13" ry="25" fill="#a86a2c" transform="rotate(-16 40 64)"/><ellipse cx="100" cy="64" rx="13" ry="25" fill="#a86a2c" transform="rotate(16 100 64)"/><circle cx="58" cy="76" r="5" fill="#14213d"/><circle cx="82" cy="76" r="5" fill="#14213d"/><ellipse cx="70" cy="92" rx="7" ry="5" fill="#14213d"/></svg><b>Honey</b><span>Puppuccino, extra foam</span></div>
+    <div class="frame"><svg viewBox="0 0 140 140"><rect width="140" height="140" fill="#f2b134"/><ellipse cx="70" cy="82" rx="34" ry="32" fill="#fff"/><path d="M40 46l12 30-22 0z" fill="#fff"/><path d="M100 46l-12 30 22 0z" fill="#fff"/><circle cx="58" cy="78" r="5" fill="#14213d"/><circle cx="82" cy="78" r="5" fill="#14213d"/><ellipse cx="70" cy="92" rx="6" ry="4" fill="#14213d"/><path d="M60 102q10 7 20 0" stroke="#14213d" stroke-width="3" fill="none"/></svg><b>Pip</b><span>Here before opening</span></div>
+    <div class="frame"><svg viewBox="0 0 140 140"><rect width="140" height="140" fill="#e5484d"/><ellipse cx="70" cy="82" rx="36" ry="32" fill="#2b2420"/><ellipse cx="38" cy="76" rx="12" ry="24" fill="#2b2420"/><ellipse cx="102" cy="76" rx="12" ry="24" fill="#2b2420"/><ellipse cx="70" cy="96" rx="16" ry="11" fill="#c9a27a"/><circle cx="58" cy="76" r="5" fill="#fff"/><circle cx="82" cy="76" r="5" fill="#fff"/><ellipse cx="70" cy="92" rx="6" ry="4" fill="#111"/></svg><b>Ziggy</b><span>Muffin crumb inspector</span></div>
+    <div class="frame"><svg viewBox="0 0 140 140"><rect width="140" height="140" fill="#14213d"/><ellipse cx="70" cy="82" rx="34" ry="32" fill="#e8dccb"/><ellipse cx="42" cy="70" rx="12" ry="22" fill="#c9b49a"/><ellipse cx="98" cy="70" rx="12" ry="22" fill="#c9b49a"/><circle cx="58" cy="78" r="5" fill="#14213d"/><circle cx="82" cy="78" r="5" fill="#14213d"/><ellipse cx="70" cy="92" rx="6" ry="4" fill="#14213d"/></svg><b>Olive</b><span>Weekend regular</span></div>
+  </div>
+  <div class="giftad"><strong>Need a last-minute gift?</strong><span>Fresh cut flowers and handmade jewellery and decorations from local makers, right at the counter.</span></div>
+  <p class="fine">Illustrated stand-ins. The live wall uses the cafe's own photos of its furry regulars.</p>
+</section>
+
+<section class="sect pad" id="word">
+  <div class="sect-h"><h2>By the numbers</h2><span>What locals say</span></div>
+  <div class="numbers"><div class="big">4.9</div><div><p>out of 5, from 209 Google reviews. Must Do Brisbane calls it a cute corner shop serving specialty coffee and delicious treats.</p><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=York+Street+Espresso+Bar+83+York+St+Nundah">Read the Google reviews</a></div></div>
+</section>
+
+<section class="sect pad" id="visit" style="border-bottom:0">
+  <div class="sect-h"><h2>Opening hours</h2><span>Plan your visit</span></div>
+  <div class="vgrid">
+    <div><table class="guide" id="hours"><tbody></tbody></table><span class="status" id="openNow"></span></div>
+    <div>
+      <p style="font-size:20px">83 York St, Nundah QLD 4012<br>Corner of York St &amp; Headley Ave</p>
+      <p style="margin-top:10px">Phone 0433 463 420 · Instagram @yorkstreetespressobar</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=York+Street+Espresso+Bar+83+York+St+Nundah">Get directions</a><a class="btn out" href="https://www.instagram.com/yorkstreetespressobar/">Instagram</a>
+    </div>
+  </div>
+</section>
+<footer class="pad"><span>York Street Espresso Bar · 83 York St, Nundah QLD 4012</span><span>Concept site by Aditya Chaturvedi</span></footer>
+</div>
+
+<script>
+{
+const H=[["Monday",360,780],["Tuesday",360,780],["Wednesday",360,780],["Thursday",360,780],["Friday",360,780],["Saturday",390,720],["Sunday",null,null]];
+let now;try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Brisbane'}))}catch(e){now=new Date()}
+const di=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+ap};
+const tb=document.querySelector('#hours tbody');
+H.forEach((h,i)=>{const tr=document.createElement('tr');if(i===di)tr.className='today';const a=document.createElement('td');a.textContent=h[0];const b=document.createElement('td');b.textContent=h[1]==null?'Closed':fmt(h[1])+' – '+fmt(h[2]);tr.append(a,b);tb.append(tr)});
+let msg='',open=false;const t=H[di];
+if(t[1]!=null&&mins>=t[1]&&mins<t[2]){msg='Open now · until '+fmt(t[2]);open=true}
+else{for(let k=0;k<8;k++){const j=(di+k)%7,d=H[j];if(d[1]==null)continue;if(k===0&&mins>=d[1])continue;msg='Closed now · opens '+(k===0?'today':k===1?'tomorrow':d[0])+' at '+fmt(d[1]);break}}
+const st=document.getElementById('openNow');st.textContent=msg;st.classList.toggle('open',open);
+document.getElementById('todayHours').textContent=t[1]==null?'Closed today':fmt(t[1])+' – '+fmt(t[2]);
+document.getElementById('todayStatus').textContent=msg;
+document.getElementById('ticker').textContent=open?'Open now':'Back '+(msg.split('opens ')[1]||'soon');
+try{document.getElementById('dateline').textContent='Nundah, Brisbane · '+now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+
+/* the stamp lands when the front page comes into view */
+const stamp=document.getElementById('stamp');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>stamp.classList.add('down'),250);io.disconnect()}}),{threshold:.45});
+io.observe(stamp.parentElement);
+/* the muffin rises as you scroll the feature */
+const dome=document.getElementById('dome'),feat=document.getElementById('grethe');
+function rise(){const r=feat.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.4)));const s=.55+.45*p;dome.setAttribute('transform','translate(150 112) scale(1 '+s.toFixed(3)+') translate(-150 -112)')}
+addEventListener('scroll',rise,{passive:true});rise();
+}
+</script>
+</body>
+</html>
