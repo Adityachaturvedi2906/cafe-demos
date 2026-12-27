@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Twin · Coffee + Sandwiches · West End</title>
+<meta name="description" content="The Twin, 27 Vulture St West End. Coffee by The Branches, deli-style sandwiches on house-baked bread, dog-friendly garden courtyard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#c6e05a;--lime-d:#9cbb2c;--cream:#fbf6e9;--ink:#23261b;--tile:#ffffff;--crust:#c98a3e;--tom:#e2533b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+.tiles{background-color:var(--tile);background-image:linear-gradient(var(--lime) 2px,transparent 2px),linear-gradient(90deg,var(--lime) 2px,transparent 2px);background-size:34px 34px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(251,246,233,.88);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .logo{font-family:'Shrikhand',serif;font-size:24px}
+nav .chip{font:500 12px 'DM Mono',monospace;padding:6px 10px;border:2px solid var(--ink);border-radius:99px;background:var(--lime)}
+nav .chip.closed{background:#eee}
+/* HERO stack */
+.stage{height:330vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:90px 6vw 40px;overflow:hidden}
+.copy h1{font-family:'Shrikhand',serif;font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.5px}
+.copy h1 em{font-style:normal;color:var(--lime-d);-webkit-text-stroke:2px var(--ink)}
+.copy p.lede{margin-top:18px;font-size:18px;max-width:420px;line-height:1.5}
+.layer-name{margin-top:26px;font:500 14px 'DM Mono',monospace;background:var(--ink);color:var(--lime);display:inline-block;padding:8px 12px;border-radius:6px;min-width:230px}
+.hint{margin-top:12px;font-size:13px;opacity:.65}
+.board{position:relative;height:min(70vh,560px);display:flex;align-items:flex-end;justify-content:center}
+.plate{position:absolute;bottom:4%;width:88%;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.stack{position:relative;width:76%;height:100%;}
+.L{position:absolute;left:50%;transform:translate(-50%,-140vh);width:100%;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .3s;opacity:0}
+.L.in{opacity:1}
+.L svg{display:block;width:100%;height:auto;overflow:visible}
+/* sections */
+section{padding:90px 6vw}
+h2{font-family:'Shrikhand',serif;font-size:clamp(34px,5vw,58px);line-height:1}
+.kicker{font:500 13px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;color:var(--lime-d)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--ink);border-radius:22px;overflow:hidden;margin-top:34px}
+.duo>div{padding:34px}
+.duo>div+div{border-left:3px solid var(--ink)}
+.duo .a{background:var(--lime)}
+.duo .b{background:#fff}
+.duo h3{font-family:'Shrikhand',serif;font-size:30px;margin-bottom:10px}
+.duo ul{list-style:none;margin-top:14px}
+.duo li{padding:9px 0;border-bottom:2px dashed rgba(35,38,27,.25);display:flex;justify-content:space-between;gap:14px}
+.spin{margin-top:40px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.spin button{font-family:'Shrikhand',serif;font-size:20px;padding:14px 24px;border:3px solid var(--ink);border-radius:14px;background:var(--tom);color:#fff;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.spin button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.ticket{flex:1;min-width:260px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:16px 20px;font:500 15px 'DM Mono',monospace}
+.ticket b{display:block;font:700 22px 'DM Sans';margin-top:4px}
+.garden{background:var(--ink);color:var(--cream)}
+.garden .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.garden .card{border:2px solid var(--lime);border-radius:18px;padding:24px}
+.garden .card .ic{font-size:34px}
+.garden .card h4{font-size:19px;margin:10px 0 6px}
+.garden .card p{opacity:.8;line-height:1.5;font-size:15px}
+.hours{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:17px}
+td{padding:12px 4px;border-bottom:2px solid var(--ink)}
+td:last-child{text-align:right;font-family:'DM Mono',monospace}
+tr.today td{background:var(--lime);font-weight:700}
+.map{border:3px solid var(--ink);border-radius:22px;padding:26px;background:#fff}
+.map .corner{position:relative;height:200px;margin:16px 0;border-radius:12px;overflow:hidden;background:#e8e2cf}
+.road{position:absolute;background:#fff;border:2px solid var(--ink)}
+.pin{position:absolute;left:46%;top:38%;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--tom);border:3px solid var(--ink);animation:bob 1.6s infinite ease-in-out}
+@keyframes bob{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+.btn{display:inline-block;margin-top:8px;padding:12px 18px;border:3px solid var(--ink);border-radius:12px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:4px 4px 0 var(--ink)}
+footer{padding:40px 6vw;border-top:3px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+footer .demo{opacity:.6}
+@media (max-width:820px){
+  .stage{height:300vh}
+  .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:78px 22px 18px;gap:6px}
+  .copy h1{font-size:44px}
+  .copy p.lede{font-size:15px;margin-top:10px}
+  .layer-name{margin-top:12px}
+  .board{height:44vh}
+  .duo,.hours{grid-template-columns:1fr}
+  .duo>div+div{border-left:none;border-top:3px solid var(--ink)}
+  .garden .grid{grid-template-columns:1fr}
+  section{padding:64px 22px}
+}
+</style>
+</head>
+<body>
+<nav><div class="logo">The Twin</div><div class="chip" id="chip">…</div></nav>
+
+<div class="stage tiles" id="stage">
+  <div class="sticky">
+    <div class="copy">
+      <h1>Coffee <em>+</em><br>sandwiches.</h1>
+      <p class="lede">That's the whole idea. House-baked bread, a rotating sandwich list and coffee by The Branches, on the corner of Vulture St and Hardgrave Rd.</p>
+      <div class="layer-name" id="lname">↓ scroll to build one</div>
+      <div class="hint" id="hint">Each scroll adds a layer.</div>
+    </div>
+    <div class="board">
+      <div class="plate"></div>
+      <div class="stack" id="stack"></div>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="kicker">The twins</div>
+  <h2>Two things, done properly.</h2>
+  <div class="duo">
+    <div class="a">
+      <h3>Coffee</h3>
+      <p>Beans from The Branches in the Northern Rivers. The Twin was the first Queensland cafe to pour them. Rotating roasters on batch brew.</p>
+      <ul><li><span>Espresso / milk coffee</span><span>The Branches</span></li><li><span>Batch brew</span><span>rotating</span></li><li><span>Loose-leaf tea</span><span>Tour de Tea</span></li></ul>
+    </div>
+    <div class="b">
+      <h3>Sandwiches</h3>
+      <p>Deli-style, on bread baked in-house every morning. The list changes, so what's on today is a little surprise.</p>
+      <ul><li><span>Focaccia sandwiches</span><span>rotating</span></li><li><span>Bagels</span><span>savoury</span></li><li><span>Cinnamon + cardamom buns</span><span>sweet</span></li></ul>
+    </div>
+  </div>
+  <div class="spin">
+    <button id="spinBtn">Can't decide? ↻</button>
+    <div class="ticket" id="ticket">Tap the button and we'll pick your order.<b>—</b></div>
+  </div>
+</section>
+
+<section class="garden">
+  <div class="kicker">Stay a while</div>
+  <h2>There's a garden out the back.</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🌿</div><h4>Garden courtyard</h4><p>Grab a table under the green or take it away. Either way, you're welcome.</p></div>
+    <div class="card"><div class="ic">🐕</div><h4>Dogs welcome</h4><p>The courtyard is dog-friendly, so bring the good boy.</p></div>
+    <div class="card"><div class="ic">🍞</div><h4>Baked here</h4><p>The bread, buns and sweets come out of our own oven, which is why it smells like that.</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="hours">
+    <div>
+      <div class="kicker">Hours</div>
+      <h2>Open Wednesday to Monday.</h2>
+      <table id="hrs"></table>
+    </div>
+    <div class="map">
+      <b>27 Vulture St, West End</b>
+      <div class="corner">
+        <div class="road" style="left:-5%;right:-5%;top:52%;height:36px"></div>
+        <div class="road" style="top:-5%;bottom:-5%;left:58%;width:36px"></div>
+        <div class="pin"></div>
+        <span style="position:absolute;left:8px;top:calc(52% + 8px);font:500 11px 'DM Mono'">VULTURE ST</span>
+        <span style="position:absolute;left:calc(58% + 40px);top:10px;font:500 11px 'DM Mono'">HARDGRAVE RD</span>
+      </div>
+      <p>Corner of Vulture St and Hardgrave Rd, across from West End State School.</p>
+      <a class="btn" href="https://maps.google.com/?q=The+Twin+27+Vulture+St+West+End" target="_blank" rel="noopener">Get directions →</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>The Twin · 27 Vulture St, West End QLD 4101 · <a href="https://www.instagram.com/thetwin_westend/">@thetwin_westend</a></span><span class="demo">Concept site by Aditya. Not the official site.</span></footer>
+
+<script>
+// ---------- layers (SVG) ----------
+const W=300;
+const layers=[
+ {n:'House-baked focaccia', h:46, svg:`<svg viewBox="0 0 300 50"><path d="M8 30 Q8 12 40 10 L260 10 Q292 12 292 30 L292 40 Q150 50 8 40Z" fill="#e2b36a" stroke="#23261b" stroke-width="3"/><g fill="#c98a3e">${[40,80,120,170,215,255].map(x=>`<circle cx="${x}" cy="22" r="4"/>`).join('')}</g></svg>`},
+ {n:'Rocket', h:16, svg:`<svg viewBox="0 0 300 22"><path d="M4 12 ${Array.from({length:24},(_,i)=>`Q${i*12+10} ${i%2?2:22} ${i*12+16} 12`).join(' ')}" fill="#6ea83a" stroke="#23261b" stroke-width="2.5"/></svg>`},
+ {n:'Tomato', h:18, svg:`<svg viewBox="0 0 300 22">${[50,120,190,250].map(x=>`<ellipse cx="${x}" cy="11" rx="38" ry="9" fill="#e2533b" stroke="#23261b" stroke-width="2.5"/>`).join('')}</svg>`},
+ {n:'Melty cheese', h:18, svg:`<svg viewBox="0 0 300 26"><path d="M10 6 L290 6 L290 12 Q270 26 250 12 Q225 22 205 12 Q170 24 140 12 Q110 22 85 12 Q55 26 30 12 L10 12Z" fill="#f6c945" stroke="#23261b" stroke-width="2.5"/></svg>`},
+ {n:'The good stuff (today\'s special)', h:22, svg:`<svg viewBox="0 0 300 26"><path d="M14 8 Q40 0 70 8 T130 8 T190 8 T250 8 T290 10 L288 20 Q150 30 12 20Z" fill="#d98aa0" stroke="#23261b" stroke-width="2.5"/></svg>`},
+ {n:'Pickles', h:14, svg:`<svg viewBox="0 0 300 16">${[30,85,140,195,250].map(x=>`<ellipse cx="${x}" cy="8" rx="22" ry="6" fill="#9cbb2c" stroke="#23261b" stroke-width="2.5"/>`).join('')}</svg>`},
+ {n:'Top slice. Done.', h:50, svg:`<svg viewBox="0 0 300 54"><path d="M8 44 Q8 8 150 6 Q292 8 292 44 Q150 52 8 44Z" fill="#e2b36a" stroke="#23261b" stroke-width="3"/><g fill="#fff" opacity=".85">${[60,100,140,180,220].map((x,i)=>`<ellipse cx="${x}" cy="${20+(i%2)*6}" rx="3" ry="1.6"/>`).join('')}</g></svg>`}
+];
+const stack=document.getElementById('stack');
+let offs=[],acc=0;
+layers.forEach((l,i)=>{const d=document.createElement('div');d.className='L';d.innerHTML=l.svg;d.style.zIndex=i+1;stack.appendChild(d);l.el=d;});
+function layout(){
+  const sw=stack.clientWidth, sh=stack.clientHeight; acc=sh*0.06+14;
+  layers.forEach(l=>{const hh=l.h/300*sw; l.bottom=acc; acc+=hh*0.78;});
+}
+layout(); addEventListener('resize',layout);
+const lname=document.getElementById('lname'), hint=document.getElementById('hint');
+let shown=-1;
+function onScroll(){
+  const st=document.getElementById('stage'); const r=st.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(st.offsetHeight-innerHeight)));
+  const n=Math.min(layers.length,Math.floor(p*(layers.length+0.6)));
+  if(n-1!==shown){
+    shown=n-1;
+    layers.forEach((l,i)=>{
+      if(i<n){l.el.classList.add('in');l.el.style.transform=`translate(-50%,0)`;l.el.style.bottom=l.bottom+'px';l.el.style.top='auto';}
+      else{l.el.classList.remove('in');l.el.style.transform='translate(-50%,-140vh)';}
+    });
+    if(n>0 && navigator.vibrate && matchMedia('(pointer:coarse)').matches) navigator.vibrate(12);
+    lname.textContent = n===0?'↓ scroll to build one': `+ ${layers[n-1].n}`;
+    hint.textContent = n===layers.length?'That\'s lunch. Come and get the real one.':`${layers.length-n} layer${layers.length-n===1?'':'s'} to go`;
+  }
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// ---------- order picker ----------
+const picks=[['Flat white','focaccia of the day'],['Batch brew','savoury bagel'],['Iced latte','cinnamon bun'],['Long black','focaccia + a cardamom bun'],['Chai','bagel, toasted'],['Cold-pressed juice','focaccia of the day']];
+let last=-1;
+document.getElementById('spinBtn').onclick=()=>{
+  const t=document.getElementById('ticket'); let k=0;
+  const iv=setInterval(()=>{let i;do{i=Math.floor(Math.random()*picks.length)}while(i===last);t.innerHTML=`Your order:<b>${picks[i][0]} + ${picks[i][1]}</b>`;if(++k>9){clearInterval(iv);last=i;navigator.vibrate&&navigator.vibrate(30);}},70);
+};
+
+// ---------- hours (Brisbane, no DST) ----------
+const H={0:[7*60,13*60],1:[420,840],2:null,3:[420,840],4:[420,840],5:[420,840],6:[420,840]};
+const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
+const bne=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Brisbane'}));
+const d=bne.getDay(), mins=bne.getHours()*60+bne.getMinutes();
+const order=[3,4,5,6,0,1,2];
+document.getElementById('hrs').innerHTML=order.map(i=>`<tr class="${i===d?'today':''}"><td>${names[i]}</td><td>${H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):'Closed'}</td></tr>`).join('');
+const chip=document.getElementById('chip'); const t=H[d];
+if(t&&mins>=t[0]&&mins<t[1]){chip.textContent='Open now · till '+fmt(t[1]);}
+else{chip.classList.add('closed');let j=d,add=0;do{j=(j+1)%7;add++}while(!H[j]);const next=(t&&mins<t[0])?'today '+fmt(t[0]):(add===1?'tomorrow ':names[j]+' ')+fmt(H[j][0]);chip.textContent='Closed · opens '+next;}
+</script>
+</body>
+</html>
