@@ -32,7 +32,14 @@ nav a:hover{opacity:1;color:var(--ice)}
 .lab{padding-block:clamp(28px,5vw,64px)}
 .lab-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
 .glass-wrap{position:relative;display:grid;place-items:center;min-height:420px}
+.glass-col{display:flex;flex-direction:column;align-items:center}
 .glass-wrap svg{width:min(320px,80%);height:auto;overflow:visible}
+.glass-wrap{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mtools{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.touch .mtools{display:flex}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(207,232,255,.35)}.dots i.on{background:var(--ice);width:20px;border-radius:6px}
+.mhint{font-size:14px;font-weight:700;color:var(--ice)}
+.tiltbtn{font:inherit;font-weight:700;font-size:13px;background:transparent;color:var(--ice);border:1.5px solid var(--ice);border-radius:999px;padding:8px 14px;min-height:40px}
 .order{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--ice);color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:14px}
 h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--ice)}
@@ -95,22 +102,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header><div class="wrap"><a class="logo" href="#top">OLLIES</a><nav><a href="#lab">Cold brew lab</a><a href="#specials">Specials</a><a href="#story">Story</a><a href="#visit">Hours</a></nav></div></header>
 
 <section class="lab" id="lab"><span id="top"></span><div class="wrap lab-grid">
-  <div class="glass-wrap">
+  <div class="glass-col"><div class="glass-wrap" id="glass">
     <svg viewBox="0 0 220 360" aria-label="Your drink">
       <defs><clipPath id="cup"><path d="M30 40h160l-18 290a14 14 0 0 1-14 12H62a14 14 0 0 1-14-12z"/></clipPath></defs>
       <g clip-path="url(#cup)">
         <rect x="0" y="0" width="220" height="360" fill="#1b3048"/>
-        <rect id="lBrew" x="0" y="342" width="220" height="0" fill="#2a160c" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
-        <rect id="lMilk" x="0" y="342" width="220" height="0" fill="#e9d5bd" opacity=".92" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
-        <rect id="lFoam" x="0" y="342" width="220" height="0" fill="#f2e6d6" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <g id="liquid"><rect id="lBrew" x="-80" y="342" width="380" height="0" fill="#2a160c" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <rect id="lMilk" x="-80" y="342" width="380" height="0" fill="#e9d5bd" opacity=".92" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <rect id="lFoam" x="-80" y="342" width="380" height="0" fill="#f2e6d6" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
         <g id="ice" fill="#e8f6ff" opacity=".5"><rect x="58" y="150" width="40" height="40" rx="6" transform="rotate(12 78 170)"/><rect x="112" y="190" width="44" height="44" rx="6" transform="rotate(-10 134 212)"/><rect x="70" y="240" width="38" height="38" rx="6" transform="rotate(20 89 259)"/></g>
-        <g id="tops"></g>
+        <g id="tops"></g></g>
       </g>
       <path d="M30 40h160l-18 290a14 14 0 0 1-14 12H62a14 14 0 0 1-14-12z" fill="none" stroke="#cfe8ff" stroke-width="4"/>
       <rect x="128" y="0" width="10" height="160" rx="5" fill="#ff6b2c" transform="rotate(12 133 80)"/>
     </svg>
     <div class="order" id="order">Classic cold brew</div>
   </div>
+  <div class="mtools"><div class="dots" id="dots"></div><p class="mhint">Swipe the glass to change the foam</p><button class="tiltbtn" id="tiltbtn" type="button" hidden>Tap to turn on tilt-to-swirl</button></div></div>
   <div>
     <h1>Home of Brisbane's best <em>cold brews.</em></h1>
     <p class="sub">Proudly serving Feind Coffee on Station St, Nundah. Build yours and see it poured.</p>
@@ -174,6 +182,28 @@ function draw(){const base=find('base',st.base),foam=find('foam',st.foam),top=fi
  const name=(st.foam!=='none'?foam[1]+' ':'')+base[1].toLowerCase()+(st.top!=='none'?' with '+top[1].toLowerCase():'');
  L('order').textContent=name.charAt(0).toUpperCase()+name.slice(1)}
 draw();
+
+/* phone: swipe the glass, tilt to swirl */
+const touch=matchMedia('(pointer: coarse)').matches;if(touch)document.documentElement.classList.add('touch');
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const foams=O.foam.map(f=>f[0]),dots=document.getElementById('dots');
+foams.forEach(()=>dots.append(document.createElement('i')));
+function syncDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',foams[i]===st.foam))}
+function setFoam(i){st.foam=foams[(i+foams.length)%foams.length];document.querySelectorAll('.opts[data-k=foam] button').forEach((b,j)=>b.setAttribute('aria-pressed',foams[j]===st.foam));draw();syncDots();buzz(12);slosh()}
+const liquid=document.getElementById('liquid');let tilt=0,kick=0;
+function applyTilt(){liquid.setAttribute('transform','rotate('+(tilt+kick).toFixed(1)+' 110 300)')}
+function slosh(){let t0=performance.now();(function f(n){const k=(n-t0)/700;if(k>1){kick=0;applyTilt();return}kick=Math.sin(k*Math.PI*3)*10*(1-k);applyTilt();requestAnimationFrame(f)})(t0)}
+const gl=document.getElementById('glass');let sx=null;
+gl.addEventListener('pointerdown',e=>{sx=e.clientX});
+gl.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>36){setFoam(foams.indexOf(st.foam)+(dx<0?1:-1))}});
+gl.addEventListener('pointercancel',()=>{sx=null});
+function onTilt(e){const g=Math.max(-28,Math.min(28,e.gamma||0));tilt=-g*.7;applyTilt()}
+if(touch&&window.DeviceOrientationEvent){
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){const b=document.getElementById('tiltbtn');b.hidden=false;b.onclick=()=>DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){addEventListener('deviceorientation',onTilt);b.textContent='Tilt your phone to swirl';b.disabled=true}}).catch(()=>{b.hidden=true})}
+  else addEventListener('deviceorientation',onTilt);
+}
+document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{syncDots();slosh()}));
+syncDots();
 
 /* hours + sold-out clock, Brisbane time */
 const H=[["Monday",360,600],["Tuesday",360,720],["Wednesday",360,720],["Thursday",360,720],["Friday",360,720],["Saturday",360,720],["Sunday",360,720]];
