@@ -35,7 +35,7 @@ nav a:hover{color:var(--acc)}
 .hero h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(42px,7vw,96px);line-height:.95;letter-spacing:-.03em;max-width:13ch}
 .hero h1 span{color:var(--acc);transition:color .6s}
 .hero p{font-size:clamp(16px,1.6vw,19px);color:var(--soft);max-width:48ch;margin-top:12px}
-.window{margin-top:24px;border-radius:28px;overflow:hidden;border:6px solid var(--ink);position:relative;transition:border-color .6s}
+.window{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;margin-top:24px;border-radius:28px;overflow:hidden;border:6px solid var(--ink);position:relative;transition:border-color .6s}
 .window svg{display:block;width:100%;height:auto}
 .dial{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:18px;background:var(--card);border-radius:999px;padding:10px 16px;transition:background .6s}
 .dial span{font-family:Syne;font-weight:800;font-size:14px;white-space:nowrap}
@@ -43,6 +43,8 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);cursor:grab}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);cursor:grab}
 input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.thint{display:none;margin-top:10px;font-weight:700;font-size:14px;color:var(--acc)}
+.touch .thint{display:block}
 .mode{margin-top:10px;font-weight:700;color:var(--soft);font-size:14px}
 
 .band{padding-block:clamp(48px,7vw,96px)}
@@ -101,6 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <g id="nighttable" opacity="0"><g transform="translate(340 330)"><path d="M20 0h60l-8 70a22 22 0 0 1-44 0z" fill="none" stroke="#fff" stroke-width="5"/><path d="M26 30h48l-4 40a18 18 0 0 1-40 0z" fill="#ff4fa3"/><rect x="47" y="90" width="6" height="30" fill="#fff"/><rect x="30" y="118" width="40" height="6" fill="#fff"/></g><g transform="translate(560 320)"><rect x="30" y="0" width="34" height="60" rx="6" fill="#4a7a3a"/><path d="M20 60h54v70a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12z" fill="#4a7a3a"/></g><g transform="translate(800 380)"><rect x="0" y="40" width="26" height="46" rx="4" fill="#ffb347"/><path d="M13 40c-8-12 8-22 0-34" stroke="#ffb347" stroke-width="3" fill="none"/></g></g>
     </svg>
   </div>
+  <p class="thint">Drag your finger across the window to change the time of day</p>
   <div class="dial"><span>☀ 6am</span><input type="range" id="t" min="0" max="100" value="10" aria-label="Time of day, from morning cafe to evening wine bar"><span>☾ Late</span></div>
   <p class="mode" id="mode">Morning: GoodGood is open</p>
 </div></section>
@@ -169,6 +172,15 @@ function paint(v){const p=v/100,night=p>.55;
 r.addEventListener('input',e=>paint(+e.target.value));
 /* start at the real time in Brisbane */
 const start=Math.max(0,Math.min(100,Math.round((mins-360)/1020*100)));r.value=start;paint(start);
+/* phone: drag across the window */
+const touch=matchMedia('(pointer: coarse)').matches;if(touch)document.documentElement.classList.add('touch');
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const win=document.querySelector('.window');let dx0=null,v0=0,wasNight=document.documentElement.classList.contains('night');
+win.addEventListener('pointerdown',e=>{dx0=e.clientX;v0=+r.value;win.setPointerCapture&&win.setPointerCapture(e.pointerId)});
+win.addEventListener('pointermove',e=>{if(dx0==null)return;const v=Math.max(0,Math.min(100,v0+(e.clientX-dx0)/win.clientWidth*120));r.value=v;paint(v);const n=document.documentElement.classList.contains('night');if(n!==wasNight){buzz(n?[18,40,18]:12);wasNight=n}});
+const end=()=>{dx0=null};win.addEventListener('pointerup',end);win.addEventListener('pointercancel',end);
+r.addEventListener('input',()=>{const n=document.documentElement.classList.contains('night');if(n!==wasNight){buzz(12);wasNight=n}});
+
 }
 </script>
 </body>
