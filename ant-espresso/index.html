@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ant Espresso · Hole-in-the-wall · Nundah</title>
+<meta name="description" content="Ant Espresso, a hole-in-the-wall down a little lane in Nundah Village. Specialty coffee by Wolff Coffee Roasters and a few small eats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ede2;--ink:#1d1a17;--bean:#5a3a22;--crema:#c99a5b;--brick:#b4573a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Mono',monospace;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.f{font-family:'Fraunces',serif}
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;mix-blend-mode:multiply}
+header b{font:900 22px 'Fraunces',serif}
+header a{font-size:12px;color:var(--ink)}
+.walk{height:420vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+svg#lane{position:absolute;inset:0;width:100%;height:100%}
+.caption{position:absolute;left:6vw;top:16vh;max-width:430px;z-index:3}
+.caption h1{font:900 clamp(44px,7vw,92px)/.92 'Fraunces',serif;letter-spacing:-1px}
+.caption p{margin-top:16px;font-size:15px;line-height:1.6;max-width:360px}
+.step{position:absolute;right:6vw;bottom:10vh;z-index:3;background:var(--ink);color:var(--paper);padding:14px 18px;border-radius:4px;max-width:300px;font-size:14px;line-height:1.5;transition:opacity .3s}
+.step small{display:block;color:var(--crema);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.prog{position:absolute;left:6vw;bottom:10vh;z-index:3;font-size:12px;letter-spacing:1px}
+section{padding:90px 6vw}
+h2{font:900 clamp(36px,5vw,64px)/1 'Fraunces',serif;letter-spacing:-.5px}
+.lbl{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--brick);margin-bottom:12px}
+.window{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hole{aspect-ratio:1;max-width:420px;background:var(--brick);border-radius:8px;position:relative;box-shadow:inset 0 0 0 14px #9b4a31;background-image:linear-gradient(90deg,rgba(0,0,0,.12) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.12) 1px,transparent 1px);background-size:60px 26px}
+.hole .open{position:absolute;inset:22% 18% 26%;background:#2a201a;border-radius:4px;border:6px solid #e6dccb;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hole .cup{width:70px;height:62px;background:#fff;border-radius:0 0 18px 18px;position:relative;margin-bottom:8px;animation:steam 3s infinite}
+.hole .cup:after{content:'';position:absolute;right:-18px;top:12px;width:16px;height:24px;border:6px solid #fff;border-left:none;border-radius:0 12px 12px 0}
+.hole .sign{position:absolute;top:7%;left:50%;transform:translateX(-50%);background:var(--paper);padding:6px 14px;font:900 18px 'Fraunces';white-space:nowrap;border-radius:3px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.menu div{border-top:3px solid var(--ink);padding-top:14px}
+.menu h3{font:600 24px 'Fraunces',serif;margin-bottom:6px}
+.menu p{font-size:14px;line-height:1.6;opacity:.8}
+.crumbs{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;min-height:440px;cursor:crosshair;touch-action:manipulation}
+.crumbs h2{color:var(--paper)}
+.crumbs p{margin-top:12px;max-width:460px;line-height:1.6;opacity:.85}
+canvas#ants{position:absolute;inset:0;width:100%;height:100%}
+.crumbs .txt{position:relative;z-index:2;pointer-events:none}
+.count{margin-top:20px;font-size:13px;color:var(--crema)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{border:2px solid var(--ink);padding:26px;border-radius:6px;background:#fff}
+.card a{color:var(--ink)}
+.btn{display:inline-block;margin-top:16px;background:var(--ink);color:var(--paper)!important;padding:12px 18px;border-radius:4px;text-decoration:none}
+footer{padding:36px 6vw;border-top:2px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+@keyframes steam{50%{transform:translateY(-3px)}}
+@media(max-width:820px){
+ .walk{height:380vh}
+ .caption{top:11vh;left:22px;right:22px}
+ .caption h1{font-size:44px}.caption p{font-size:13px;margin-top:10px}
+ .step{left:22px;right:22px;bottom:7vh;max-width:none}
+ .prog{display:none}
+ .window,.visit{grid-template-columns:1fr}
+ .menu{grid-template-columns:1fr}
+ section{padding:64px 22px}
+}
+</style>
+</head>
+<body>
+<header><b>ant.</b><a href="https://www.instagram.com/ant.espresso/">@ant.espresso</a></header>
+
+<div class="walk" id="walk">
+ <div class="sticky">
+  <svg id="lane" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 700">
+   <defs><pattern id="pv" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#e6dccb"/><path d="M0 0H40M20 0V10M0 10H40M0 10V20" stroke="#cfc3ad" stroke-width="1.5"/></pattern></defs>
+   <path id="road" d="M-40 640 C 180 640, 220 470, 420 470 S 640 600, 760 430 S 820 300, 880 255" fill="none" stroke="url(#pv)" stroke-width="70" stroke-linecap="round"/>
+   <path id="trail" d="M-40 640 C 180 640, 220 470, 420 470 S 640 600, 760 430 S 820 300, 880 255" fill="none" stroke="#1d1a17" stroke-width="2" stroke-dasharray="2 9" opacity=".5"/>
+   <g id="shop" transform="translate(880 200)">
+     <rect x="-70" y="-70" width="140" height="120" fill="#b4573a" rx="4"/>
+     <rect x="-42" y="-38" width="84" height="64" fill="#2a201a" stroke="#e6dccb" stroke-width="5"/>
+     <rect x="-46" y="-66" width="92" height="20" fill="#f3ede2"/><text x="0" y="-51" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="15">ant.</text>
+   </g>
+   <g id="antG"><g id="antBody">
+     <ellipse cx="-14" cy="0" rx="9" ry="6.5" fill="#1d1a17"/><ellipse cx="0" cy="0" rx="6" ry="5" fill="#1d1a17"/><circle cx="11" cy="0" r="5.5" fill="#1d1a17"/>
+     <g stroke="#1d1a17" stroke-width="2" stroke-linecap="round" id="legs"><path d="M-2 0 L-8 10"/><path d="M0 0 L2 11"/><path d="M2 0 L10 9"/><path d="M-2 0 L-9 -10"/><path d="M0 0 L1 -11"/><path d="M2 0 L10 -9"/></g>
+     <path d="M14 -3 Q20 -12 26 -10 M14 3 Q20 12 26 10" stroke="#1d1a17" stroke-width="1.6" fill="none"/>
+     <g transform="translate(6 -16) rotate(-20)"><ellipse rx="10" ry="7" fill="#5a3a22"/><path d="M-8 0 Q0 -3 8 0" stroke="#2f1d10" stroke-width="1.6" fill="none"/></g>
+   </g></g>
+  </svg>
+  <div class="caption"><h1 class="f">Small shop.<br>Big coffee.</h1><p>Nundah's hole-in-the-wall, down a quaint little lane in the Village. Specialty coffee and a few small eats.</p></div>
+  <div class="step" id="step"><small>scroll</small>Follow the ant. She knows the way.</div>
+  <div class="prog" id="prog">0 m</div>
+ </div>
+</div>
+
+<section>
+ <div class="window">
+  <div class="hole"><div class="sign">ant.</div><div class="open"><div class="cup"></div></div></div>
+  <div>
+   <div class="lbl">The window</div>
+   <h2>Order at the hole in the wall.</h2>
+   <p style="margin-top:16px;line-height:1.7;max-width:440px">No big room, no fuss. Walk up, say hi and walk away with something good. Beans from Wolff Coffee Roasters, pulled on a Sanremo.</p>
+  </div>
+ </div>
+ <div class="menu">
+  <div><h3>Espresso</h3><p>Black or white, hot or iced. Specialty beans from Wolff Coffee Roasters.</p></div>
+  <div><h3>Not coffee</h3><p>Matcha, chai and hot chocolate for the non-coffee half of the group.</p></div>
+  <div><h3>Small eats</h3><p>A few bites from the cabinet to go with your coffee. Ask what's in today.</p></div>
+ </div>
+</section>
+
+<section class="crumbs" id="crumbs">
+ <canvas id="ants"></canvas>
+ <div class="txt">
+  <div class="lbl" style="color:var(--crema)">The ant family</div>
+  <h2>Drop a crumb.</h2>
+  <p>Tap or click anywhere in here and watch the colony come running. That's roughly what the queue looks like at 7am.</p>
+  <div class="count" id="count">0 ants fed</div>
+ </div>
+</section>
+
+<section>
+ <div class="visit">
+  <div class="card">
+   <div class="lbl">Find us</div>
+   <h2 style="font-size:34px">1147a Sandgate Rd, Nundah</h2>
+   <p style="margin-top:12px;line-height:1.6">Down the little lane in Nundah Village. Look for the hole in the wall.</p>
+   <a class="btn" href="https://maps.google.com/?q=Ant+Espresso+1147a+Sandgate+Rd+Nundah" target="_blank" rel="noopener">Directions →</a>
+  </div>
+  <div class="card">
+   <div class="lbl">Say hi</div>
+   <p style="line-height:1.9">📞 <a href="tel:+61432659908">0432 659 908</a><br>✉️ <a href="mailto:ant.espresso@outlook.com">ant.espresso@outlook.com</a><br>📷 <a href="https://www.instagram.com/ant.espresso/">@ant.espresso</a></p>
+   <p style="margin-top:12px;font-size:13px;opacity:.75">Opening hours and holiday closures are posted on Instagram.</p>
+  </div>
+ </div>
+</section>
+
+<footer><span>Ant Espresso · 1147a Sandgate Rd, Nundah QLD 4012</span><span style="opacity:.6">Concept site by Aditya. Not the official site.</span></footer>
+
+<script>
+// ---- scroll walk ----
+(function(){const port=innerWidth<innerHeight;const svg=document.getElementById('lane');
+ const D=port?'M430 250 C 300 280, 60 280, 80 375 S 360 415, 330 480 S 130 540, 120 575':'M-40 640 C 180 640, 220 470, 420 470 S 640 600, 760 430 S 820 300, 880 255';
+ if(port){svg.setAttribute('viewBox','0 0 400 800');document.getElementById('road').setAttribute('stroke-width','46');document.getElementById('shop').setAttribute('transform','translate(120 545) scale(.62)');}
+ document.getElementById('road').setAttribute('d',D);document.getElementById('trail').setAttribute('d',D);window.__port=port;})();
+const road=document.getElementById('trail'), L=road.getTotalLength(), ant=document.getElementById('antG'), legs=document.getElementById('legs');
+const steps=[[0,'scroll','Follow the ant. She knows the way.'],[.25,'Nundah Village','Off Sandgate Rd, near the shops…'],[.5,'the lane','…and down the quaint little lane.'],[.78,'almost','Smell that? Wolff beans on the Sanremo.'],[.97,'arrived','The hole in the wall. Order here ☕']];
+const stepEl=document.getElementById('step'), prog=document.getElementById('prog');
+let lastStep=-1,lastP=0;
+function walk(){
+  const w=document.getElementById('walk'), r=w.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(w.offsetHeight-innerHeight)));
+  const len=p*L*0.985, pt=road.getPointAtLength(len), pt2=road.getPointAtLength(Math.min(L,len+2));
+  const a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+  ant.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${a}) scale(${window.__port?1.1:1.6})`);
+  legs.setAttribute('transform',`scale(1 ${Math.abs(p-lastP)>0.0005?(Math.sin(len/6)>0?1:-1):1})`);
+  lastP=p;
+  prog.textContent=Math.round(p*42)+' m to coffee';
+  let s=0;steps.forEach((x,i)=>{if(p>=x[0])s=i});
+  if(s!==lastStep){lastStep=s;stepEl.innerHTML=`<small>${steps[s][1]}</small>${steps[s][2]}`;if(s===4&&navigator.vibrate)navigator.vibrate([20,40,20]);}
+}
+addEventListener('scroll',walk,{passive:true});walk();
+
+// ---- crumbs + ants canvas ----
+const cv=document.getElementById('ants'), sec=document.getElementById('crumbs'), ctx=cv.getContext('2d');
+let DPR=Math.min(2,devicePixelRatio||1), ants=[], crumbs=[], fed=0;
+function size(){cv.width=sec.clientWidth*DPR;cv.height=sec.clientHeight*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+size();addEventListener('resize',size);
+function spawn(n){for(let i=0;i<n;i++){const side=Math.random()*4|0,w=sec.clientWidth,h=sec.clientHeight;ants.push({x:side===0?-10:side===1?w+10:Math.random()*w,y:side===2?-10:side===3?h+10:Math.random()*h,a:Math.random()*6.28,v:1.2+Math.random()*1.1,t:Math.random()*10,carry:false});}}
+spawn(14);
+function drop(e){
+  const r=sec.getBoundingClientRect(), pt=e.touches?e.touches[0]:e;
+  crumbs.push({x:pt.clientX-r.left,y:pt.clientY-r.top,s:6+Math.random()*4,left:8});
+  if(ants.length<70)spawn(6);
+  navigator.vibrate&&navigator.vibrate(10);
+}
+sec.addEventListener('pointerdown',drop);
+function tick(){
+  const w=sec.clientWidth,h=sec.clientHeight;ctx.clearRect(0,0,w,h);
+  crumbs.forEach(c=>{ctx.fillStyle='#c99a5b';ctx.beginPath();ctx.arc(c.x,c.y,c.s*(c.left/8),0,7);ctx.fill();});
+  ants.forEach(a=>{
+    a.t+=.3;
+    let tgt=null,best=1e9;
+    if(!a.carry)crumbs.forEach(c=>{const d=(c.x-a.x)**2+(c.y-a.y)**2;if(d<best){best=d;tgt=c}});
+    if(tgt){const want=Math.atan2(tgt.y-a.y,tgt.x-a.x);let da=want-a.a;da=Math.atan2(Math.sin(da),Math.cos(da));a.a+=da*.12;
+      if(best<64){a.carry=true;tgt.left-=1;fed++;document.getElementById('count').textContent=fed+' ants fed';if(tgt.left<=0)crumbs.splice(crumbs.indexOf(tgt),1);a.a+=Math.PI;}}
+    else a.a+=(Math.random()-.5)*.3;
+    a.x+=Math.cos(a.a)*a.v*(a.carry?1.3:1);a.y+=Math.sin(a.a)*a.v;
+    if(a.carry&&(a.x<-20||a.x>w+20||a.y<-20||a.y>h+20)){a.carry=false;}
+    if(!a.carry&&!tgt){if(a.x<-30)a.a=0;if(a.x>w+30)a.a=Math.PI;if(a.y<-30)a.a=Math.PI/2;if(a.y>h+30)a.a=-Math.PI/2;}
+    ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.a);ctx.fillStyle='#f3ede2';ctx.strokeStyle='#f3ede2';ctx.lineWidth=1.2;
+    const k=Math.sin(a.t)*2.5;
+    for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(-2,0);ctx.lineTo(-5+k*s,6*s);ctx.moveTo(0,0);ctx.lineTo(0-k*s,7*s);ctx.moveTo(2,0);ctx.lineTo(5+k*s,6*s);ctx.stroke();}
+    ctx.beginPath();ctx.ellipse(-6,0,4.5,3.2,0,0,7);ctx.ellipse(0,0,3,2.6,0,0,7);ctx.ellipse(5,0,2.8,2.6,0,0,7);ctx.fill();
+    if(a.carry){ctx.fillStyle='#c99a5b';ctx.beginPath();ctx.arc(9,0,2.6,0,7);ctx.fill();}
+    ctx.restore();
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
