@@ -41,7 +41,10 @@ h1{font-family:'Pirata One',serif;font-weight:400;font-size:clamp(48px,7.6vw,100
 .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .chips button:focus-visible,.press:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .press{font:inherit;font-family:'Pirata One',serif;font-size:28px;margin-top:20px;background:var(--gold);color:var(--ink);border:0;border-radius:14px;padding:12px 26px;cursor:pointer;box-shadow:0 6px 0 #8a5a14;min-height:52px}
-.press:active{transform:translateY(4px);box-shadow:0 2px 0 #8a5a14}
+.press{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.press.holding{transform:translateY(4px);box-shadow:0 2px 0 #8a5a14}
+.toast{height:10px;border-radius:99px;background:rgba(223,232,207,.2);margin-top:12px;max-width:260px;overflow:hidden}.toast b{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1dcb0,#e0a43a,#7a3f14);border-radius:99px}
+.phint{font-size:14px;font-weight:800;margin-top:8px;color:var(--gold)}
 .stage{position:relative;min-height:380px;display:grid;place-items:center}
 .stage svg{width:min(440px,100%);height:auto;overflow:visible}
 #lid{transition:transform .5s cubic-bezier(.5,0,.3,1.4);transform-origin:70px 120px}
@@ -107,7 +110,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <p class="sub">Coffee and cakes, breakfast and toasties on Kedron Park Rd. Build your toastie and press it.</p>
     <div class="group"><b>Bread</b><div class="chips" data-k="bread"></div></div>
     <div class="group"><b>Fillings (pick a few)</b><div class="chips" data-k="fill" data-multi="1"></div></div>
-    <button class="press" id="pressBtn" type="button">Press it</button>
+    <button class="press" id="pressBtn" type="button">Press &amp; hold</button>
+    <div class="toast" aria-hidden="true"><b id="toastBar"></b></div>
+    <p class="phint" id="phint">Hold the button to toast it. Longer means crispier.</p>
   </div>
   <div class="stage">
     <svg viewBox="0 0 440 340" aria-label="Sandwich press with your toastie">
@@ -165,8 +170,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 {
 const B=[["white","White","#f1dcb0"],["sour","Sourdough","#d9b27a"],["multi","Multigrain","#b88a55"]];
 const F=[["cheese","Cheese","#ffcc33"],["ham","Ham","#f08a8a"],["bacon","Bacon","#b5432a"],["egg","Egg","#fff2b3"],["tomato","Tomato","#e3412b"],["spinach","Spinach","#3f8a3a"],["mushroom","Mushroom","#8a6a4a"]];
-const st={bread:'sour',fill:new Set(['cheese','ham'])};let pressed=false;
-const mk=(g,list,multi)=>list.forEach(([id,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;const on=()=>multi?st.fill.has(id):st.bread===id;b.setAttribute('aria-pressed',on());b.onclick=()=>{if(multi){st.fill.has(id)?st.fill.delete(id):st.fill.size<4&&st.fill.add(id)}else st.bread=id;g.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',multi?st.fill.has(list[i][0]):st.bread===list[i][0]));pressed=false;draw()};g.append(b)});
+const st={bread:'sour',fill:new Set(['cheese','ham'])};let pressed=false,level=0;
+const mix=(a,b,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)+(parseInt(b.substr(i,2),16)-parseInt(a.substr(i,2),16))*p).toString(16).padStart(2,'0')).join('');
+const mk=(g,list,multi)=>list.forEach(([id,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;const on=()=>multi?st.fill.has(id):st.bread===id;b.setAttribute('aria-pressed',on());b.onclick=()=>{if(multi){st.fill.has(id)?st.fill.delete(id):st.fill.size<4&&st.fill.add(id)}else st.bread=id;g.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',multi?st.fill.has(list[i][0]):st.bread===list[i][0]));pressed=false;level=0;draw()};g.append(b)});
 mk(document.querySelector('[data-k=bread]'),B,false);mk(document.querySelector('[data-k=fill]'),F,true);
 const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 function draw(){const g=document.getElementById('stack');g.innerHTML='';const bread=B.find(b=>b[0]===st.bread)[2];
@@ -174,14 +180,24 @@ function draw(){const g=document.getElementById('stack');g.innerHTML='';const br
  g.append(el('rect',{x:110,y:base-18,width:220,height:18,rx:8,fill:bread}));
  let y=base-18;fills.forEach((f,i)=>{const c=F.find(x=>x[0]===f)[2];y-=layerH;g.append(el('rect',{x:116-(i%2)*6,y,width:208+(i%2)*12,height:layerH,rx:5,fill:c}))});
  if(st.fill.has('cheese')&&pressed){g.append(el('path',{d:`M140 ${base-16}q6 18 12 0M260 ${base-16}q6 22 12 0`,fill:'#ffcc33'}))}
- g.append(el('rect',{x:110,y:y-18,width:220,height:18,rx:8,fill:pressed?'#c4863f':bread}));
+ g.append(el('rect',{x:110,y:y-18,width:220,height:18,rx:8,fill:pressed?mix(bread,'#6b3410',Math.min(1,level*1.05)):bread}));
+ g.children[0].setAttribute('fill',pressed?mix(bread,'#6b3410',Math.min(1,level*.9)):bread);
  document.getElementById('marks').setAttribute('transform',`translate(0 ${y-130})`);
  document.getElementById('lid').style.transform=pressed?`translateY(${(y-18)-116}px)`:'rotate(-24deg)';
- document.getElementById('marks').style.opacity=pressed?1:0;document.getElementById('led').setAttribute('fill',pressed?'#ff5a2c':'#5a5a5a');
+ document.getElementById('marks').style.opacity=pressed?Math.min(1,level*1.4):0;document.getElementById('toastBar').style.width=Math.round(level*100)+'%';document.getElementById('led').setAttribute('fill',pressed?'#ff5a2c':'#5a5a5a');
  const names=fills.map(f=>F.find(x=>x[0]===f)[1].toLowerCase());const bn=B.find(b=>b[0]===st.bread)[1].toLowerCase();
- document.getElementById('result').textContent=pressed?`Pressed! ${names.length?names.join(', '):'plain'} on ${bn}`:(names.length?`${names.join(' + ')} on ${bn}, ready to press`:'Add a filling or two');
- document.getElementById('pressBtn').textContent=pressed?'Open the press':'Press it';}
-document.getElementById('pressBtn').onclick=()=>{pressed=!pressed;draw()};draw();
+ const done=level<.35?'lightly toasted':level<.72?'golden':'extra crispy';
+ document.getElementById('result').textContent=pressed?(holding?`Toasting… ${done}`:`${done.charAt(0).toUpperCase()+done.slice(1)}! ${names.length?names.join(', '):'plain'} on ${bn}`):(names.length?`${names.join(' + ')} on ${bn}, ready to press`:'Add a filling or two');
+ document.getElementById('pressBtn').textContent=holding?'Toasting…':pressed?'Open the press':'Press & hold';}
+let holding=false,t0=0,lastBuzz=0,raf=0;
+const btn=document.getElementById('pressBtn'),buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+function tick(n){if(!holding)return;level=Math.min(1,(n-t0)/2600);if(n-lastBuzz>280){buzz(14);lastBuzz=n}draw();raf=requestAnimationFrame(tick)}
+btn.addEventListener('pointerdown',e=>{e.preventDefault();if(pressed&&!holding){pressed=false;level=0;draw();return}pressed=true;holding=true;t0=performance.now();lastBuzz=0;btn.classList.add('holding');btn.setPointerCapture&&btn.setPointerCapture(e.pointerId);raf=requestAnimationFrame(tick)});
+const stop=()=>{if(!holding)return;holding=false;cancelAnimationFrame(raf);btn.classList.remove('holding');if(performance.now()-t0<260)level=.55;buzz(30);draw()};
+btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('pointerleave',stop);
+btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(pressed){pressed=false;level=0;draw()}else{pressed=true;level=.55;draw()}}});
+btn.addEventListener('contextmenu',e=>e.preventDefault());
+draw();
 
 const H=[["Monday",360,780],["Tuesday",360,780],["Wednesday",360,780],["Thursday",360,780],["Friday",360,780],["Saturday",360,780],["Sunday",null,null]];
 let now;try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Brisbane'}))}catch(e){now=new Date()}
