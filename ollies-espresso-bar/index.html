@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ollies Espresso Bar · Nundah (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: young, fast, cold-brew obsessed corner bar
+   IDEA the cold brew lab: you build tonight's drink and the glass fills live
+   PICTURE a tall glass with ice, cold brew, milk and a coloured cold-foam cap reacting to choices
+   COLOUR night navy, ice blue, foam colours per flavour, signal orange for "sold out"
+   TYPE Archivo Black + Space Grotesk
+   LAYOUT builder first (glass left, controls right), sold-out clock band, specials grid, story, hours */
+:root{--navy:#0d1b2a;--navy2:#13283d;--ice:#cfe8ff;--ice2:#eaf5ff;--orange:#ff6b2c;--ink:#0d1b2a;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--navy);color:var(--white);font:16px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.concept{background:var(--orange);color:var(--ink);font-size:12.5px;font-weight:700;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,27,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(207,232,255,.15)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:12px}
+.logo{font-family:'Archivo Black',sans-serif;letter-spacing:.42em;font-size:18px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:18px;font-weight:700;font-size:14px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--ice)}
+@media(max-width:760px){nav{display:none}}
+
+.lab{padding-block:clamp(28px,5vw,64px)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.glass-wrap{position:relative;display:grid;place-items:center;min-height:420px}
+.glass-wrap svg{width:min(320px,80%);height:auto;overflow:visible}
+.order{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--ice);color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:14px}
+h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--ice)}
+.sub{font-size:18px;opacity:.85;margin-top:12px;max-width:42ch}
+.step{margin-top:22px}
+.step b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-weight:700;font-size:15px;padding:10px 14px;border-radius:12px;border:2px solid rgba(207,232,255,.35);background:transparent;color:var(--white);cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px}
+.opts button i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.opts button[aria-pressed=true]{background:var(--ice);color:var(--ink);border-color:var(--ice)}
+.opts button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tiny{font-size:13px;opacity:.65;margin-top:16px}
+@media(max-width:860px){.lab-grid{grid-template-columns:1fr}.glass-wrap{min-height:340px;order:-1}}
+
+.sold{background:var(--orange);color:var(--ink)}
+.sold .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(28px,4vw,48px)}
+.clock{font-family:'Archivo Black';font-size:clamp(44px,7vw,92px);line-height:.9;font-variant-numeric:tabular-nums}
+.sold h2{font-family:'Archivo Black';font-weight:400;font-size:clamp(24px,3vw,36px);line-height:1.05}
+.meter{height:14px;background:rgba(13,27,42,.2);border-radius:99px;margin-top:12px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--ink);border-radius:99px;width:0;transition:width .6s}
+@media(max-width:620px){.sold .wrap{grid-template-columns:1fr}}
+
+.band{padding-block:clamp(48px,7vw,96px)}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-weight:700}
+h2.t{font-family:'Archivo Black';font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;margin-top:8px}
+.specials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.sp{border-radius:22px;padding:18px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.sp h3{font-family:'Archivo Black';font-weight:400;font-size:22px;line-height:1.05}
+.sp p{font-size:14px}
+.sp svg{width:56px;height:56px}
+@media(max-width:900px){.specials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.story{background:var(--ice2);color:var(--ink)}
+.story .k{color:var(--orange)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat div{background:#fff;border-radius:20px;padding:20px}
+.stat strong{font-family:'Archivo Black';font-size:clamp(36px,5vw,56px);line-height:1;display:block}
+.stat span{font-size:14px;opacity:.75}
+.lead{font-size:18px;margin-top:14px;max-width:46ch}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(207,232,255,.18)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--ice);font-weight:700}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:26px}
+.pill{display:inline-block;margin-top:14px;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--navy2)}
+.pill.open{background:#1f9d55}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;padding:13px 18px;border-radius:12px;background:var(--ice);color:var(--ink);text-decoration:none;margin:12px 8px 0 0;min-height:44px}
+.btn.out{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--ice)}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}}
+footer{border-top:1px solid rgba(207,232,255,.15);font-size:13px;opacity:.7;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept">Concept preview made for Ollies Espresso Bar by Aditya Chaturvedi. Not the official website.</div>
+<header><div class="wrap"><a class="logo" href="#top">OLLIES</a><nav><a href="#lab">Cold brew lab</a><a href="#specials">Specials</a><a href="#story">Story</a><a href="#visit">Hours</a></nav></div></header>
+
+<section class="lab" id="lab"><span id="top"></span><div class="wrap lab-grid">
+  <div class="glass-wrap">
+    <svg viewBox="0 0 220 360" aria-label="Your drink">
+      <defs><clipPath id="cup"><path d="M30 40h160l-18 290a14 14 0 0 1-14 12H62a14 14 0 0 1-14-12z"/></clipPath></defs>
+      <g clip-path="url(#cup)">
+        <rect x="0" y="0" width="220" height="360" fill="#1b3048"/>
+        <rect id="lBrew" x="0" y="342" width="220" height="0" fill="#2a160c" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <rect id="lMilk" x="0" y="342" width="220" height="0" fill="#e9d5bd" opacity=".92" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <rect id="lFoam" x="0" y="342" width="220" height="0" fill="#f2e6d6" style="transition:all .7s cubic-bezier(.3,1.2,.5,1)"/>
+        <g id="ice" fill="#e8f6ff" opacity=".5"><rect x="58" y="150" width="40" height="40" rx="6" transform="rotate(12 78 170)"/><rect x="112" y="190" width="44" height="44" rx="6" transform="rotate(-10 134 212)"/><rect x="70" y="240" width="38" height="38" rx="6" transform="rotate(20 89 259)"/></g>
+        <g id="tops"></g>
+      </g>
+      <path d="M30 40h160l-18 290a14 14 0 0 1-14 12H62a14 14 0 0 1-14-12z" fill="none" stroke="#cfe8ff" stroke-width="4"/>
+      <rect x="128" y="0" width="10" height="160" rx="5" fill="#ff6b2c" transform="rotate(12 133 80)"/>
+    </svg>
+    <div class="order" id="order">Classic cold brew</div>
+  </div>
+  <div>
+    <h1>Home of Brisbane's best <em>cold brews.</em></h1>
+    <p class="sub">Proudly serving Feind Coffee on Station St, Nundah. Build yours and see it poured.</p>
+    <div class="step"><b>1 · Pick a base</b><div class="opts" data-k="base"></div></div>
+    <div class="step"><b>2 · Add cold foam</b><div class="opts" data-k="foam"></div></div>
+    <div class="step"><b>3 · Finish it</b><div class="opts" data-k="top"></div></div>
+    <p class="tiny">Flavours based on specials Ollies has run on Instagram. The real lineup rotates, so the live site would pull it from the current specials.</p>
+  </div>
+</div></section>
+
+<section class="sold" aria-label="Sold out clock"><div class="wrap">
+  <div class="clock" id="clock">6:00</div>
+  <div><h2 id="soldH">Open 6am. Cold brew goes until it's gone.</h2><div class="meter"><b id="soldBar"></b></div><p style="margin-top:8px;font-weight:700" id="soldP">Mondays 6–10am or sold out. Tuesday to Sunday from 6am.</p></div>
+</div></section>
+
+<section class="band" id="specials"><div class="wrap">
+  <p class="k">Specials that sold out before</p>
+  <h2 class="t">The ones people queue for</h2>
+  <div class="specials">
+    <article class="sp" style="background:#ffd6a5"><svg viewBox="0 0 56 56"><path d="M14 10h28l-4 40H18z" fill="#2a160c"/><path d="M14 10h28v8H14z" fill="#fff"/><circle cx="28" cy="10" r="8" fill="#fff"/></svg><div><h3>The Mont Blanc</h3><p>The signature that started the cold-foam craze</p></div></article>
+    <article class="sp" style="background:#ffc2d1"><svg viewBox="0 0 56 56"><path d="M14 10h28l-4 40H18z" fill="#3a1e10"/><path d="M14 10h28v10H14z" fill="#ff8fab"/></svg><div><h3>Choc cold brew + strawberry foam</h3><p>Dessert in a cup</p></div></article>
+    <article class="sp" style="background:#f6e2b3"><svg viewBox="0 0 56 56"><path d="M14 10h28l-4 40H18z" fill="#2a160c"/><path d="M14 10h28v10H14z" fill="#d9a05b"/></svg><div><h3>Brown sugar cold brew</h3><p>Caramel-y, smooth, gone by 9</p></div></article>
+    <article class="sp" style="background:#cfe8ff"><svg viewBox="0 0 56 56"><path d="M14 10h28l-4 40H18z" fill="#f4f0e6"/><path d="M14 30h28l-2 20H18z" fill="#e3b04b"/></svg><div><h3>Dirty Cheesecake Soda</h3><p>A limited-time wildcard</p></div></article>
+  </div>
+</div></section>
+
+<section class="band story" id="story"><div class="wrap sgrid">
+  <div>
+    <p class="k">One year in</p>
+    <h2 class="t">From opening day to a Nundah ritual</h2>
+    <p class="lead">Ollies just celebrated its first birthday. Early mornings, rotating cold-brew specials and a crowd that turns up before 6am. This is where the story gets told properly, with the team and the regulars.</p>
+  </div>
+  <div class="stat"><div><strong>6.6k</strong><span>followers on Instagram</span></div><div><strong>4.8</strong><span>from 132 Google reviews</span></div><div><strong>1 yr</strong><span>and counting</span></div><div><strong>6am</strong><span>doors open</span></div></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <p class="k">Come early</p>
+  <h2 class="t">26 Station St, Nundah</h2>
+  <div class="vgrid">
+    <div><table class="hours" id="hours"><tbody></tbody></table><span class="pill" id="openNow"></span></div>
+    <div><p style="font-size:18px">Right by Nundah station. Grab-and-go or stay a while.</p><p style="margin-top:8px;opacity:.8">Follow @ollies_espresso_bar for this week's specials.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ollies+Espresso+Bar+26+Station+St+Nundah">Get directions</a><a class="btn out" href="https://www.instagram.com/ollies_espresso_bar/">Instagram</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>Ollies Espresso Bar · 26 Station St, Nundah QLD 4012</span><span>Concept site by Aditya Chaturvedi</span></div></footer>
+
+<script>
+{
+const O={base:[["brew","Cold brew","#2a160c"],["choc","Choc cold brew","#3a1e10"],["latte","Iced latte","#7a4a2a"]],
+foam:[["none","No foam","transparent"],["vanilla","Vanilla","#f2e6d6"],["caramel","Salted caramel","#d9a05b"],["straw","Strawberry","#ff8fab"],["mont","Mont Blanc","#ffffff"]],
+top:[["none","Nothing","transparent"],["crumb","Biscuit crumb","#c98a4b"],["cocoa","Cocoa dust","#5a3a24"],["berry","Freeze-dried berry","#e0457b"]]};
+const st={base:'brew',foam:'none',top:'none'};
+document.querySelectorAll('.opts').forEach(g=>{const k=g.dataset.k;O[k].forEach(([id,label,c])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',st[k]===id);const i=document.createElement('i');i.style.background=c==='transparent'?'none':c;i.style.border='2px solid currentColor';b.append(i,document.createTextNode(label));b.onclick=()=>{st[k]=id;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};g.append(b)})});
+const L=id=>document.getElementById(id),find=(k,id)=>O[k].find(x=>x[0]===id);
+function set(el,y,h){el.setAttribute('y',y);el.setAttribute('height',h)}
+function draw(){const base=find('base',st.base),foam=find('foam',st.foam),top=find('top',st.top);
+ const bottom=342,brewH=st.base==='latte'?120:200,milkH=st.base==='latte'?90:0,foamH=st.foam==='none'?0:46;
+ L('lBrew').setAttribute('fill',base[2]);set(L('lBrew'),bottom-brewH,brewH);
+ set(L('lMilk'),bottom-brewH-milkH,milkH);
+ L('lFoam').setAttribute('fill',foam[2]==='transparent'?'#f2e6d6':foam[2]);set(L('lFoam'),bottom-brewH-milkH-foamH,foamH);
+ const g=L('tops');g.innerHTML='';if(st.top!=='none'){const y=bottom-brewH-milkH-foamH;for(let i=0;i<22;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',40+((i*53)%140));c.setAttribute('cy',y+3+((i*7)%8));c.setAttribute('r',2.5+(i%3));c.setAttribute('fill',top[2]);g.append(c)}}
+ const name=(st.foam!=='none'?foam[1]+' ':'')+base[1].toLowerCase()+(st.top!=='none'?' with '+top[1].toLowerCase():'');
+ L('order').textContent=name.charAt(0).toUpperCase()+name.slice(1)}
+draw();
+
+/* hours + sold-out clock, Brisbane time */
+const H=[["Monday",360,600],["Tuesday",360,720],["Wednesday",360,720],["Thursday",360,720],["Friday",360,720],["Saturday",360,720],["Sunday",360,720]];
+let now;try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Brisbane'}))}catch(e){now=new Date()}
+const di=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+ap};
+const tb=document.querySelector('#hours tbody');
+H.forEach((h,i)=>{const tr=document.createElement('tr');if(i===di)tr.className='today';const a=document.createElement('td');a.textContent=h[0];const b=document.createElement('td');b.textContent=fmt(h[1])+' – '+fmt(h[2])+(i===0?' or sold out':'');tr.append(a,b);tb.append(tr)});
+const t=H[di],open=mins>=t[1]&&mins<t[2];
+const n=document.getElementById('openNow');n.textContent=open?'Open now · until '+fmt(t[2])+(di===0?' or sold out':''):(mins<t[1]?'Opens today at '+fmt(t[1]):'Closed now · opens tomorrow at '+fmt(H[(di+1)%7][1]));n.classList.toggle('open',open);
+document.getElementById('clock').textContent=String(now.getHours()%12||12)+':'+String(now.getMinutes()).padStart(2,'0');
+const p=open?(mins-t[1])/(t[2]-t[1]):(mins>=t[2]?1:0);document.getElementById('soldBar').style.width=Math.round(p*100)+'%';
+document.getElementById('soldH').textContent=open?(p>.7?'Last call. The cold brew won\u2019t last.':'Open now in Nundah. Cold brew is flowing.'):(mins<t[1]?'Not open yet. Doors at '+fmt(t[1])+'.':'All gone for today. Back tomorrow from '+fmt(H[(di+1)%7][1])+'.');
+}
+</script>
+</body>
+</html>
