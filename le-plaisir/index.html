@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Plaisir · European bistro · Prabhat Road, Pune</title>
+<meta name="description" content="Le Plaisir, Prabhat Road, Pune. A chef-run European bistro: roast chicken, salads, espresso pannacotta and dark chocolate orange mousse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f6f4ef;--board:#1d1f1e;--chalk:#ecebe6;--line:#d9d6cd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav b{font:700 26px 'Cormorant Garamond';letter-spacing:.5px}
+nav span{font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:7vh 6vw}
+.hero h1{font:500 clamp(52px,7.5vw,112px)/.92 'Cormorant Garamond';letter-spacing:-1px}
+.hero h1 i{font-style:italic}
+.hero p{margin-top:22px;font-size:17px;line-height:1.65;max-width:440px;color:#333}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.boardWrap{position:relative;aspect-ratio:4/5;max-width:460px;width:100%;justify-self:center;background:#5a4632;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.board{position:relative;width:100%;height:100%;background:var(--board);overflow:hidden}
+.board .under{position:absolute;inset:0;padding:30px 26px;color:var(--chalk);font-family:'Caveat',cursive}
+.under h3{font-size:38px;font-weight:700;text-align:center;border-bottom:2px dashed rgba(236,235,230,.4);padding-bottom:8px;margin-bottom:14px}
+.under li{list-style:none;display:flex;justify-content:space-between;font-size:26px;padding:6px 0}
+.under small{display:block;text-align:center;margin-top:16px;font-size:20px;opacity:.75}
+canvas#dust{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.hint{position:absolute;left:0;right:0;bottom:-38px;text-align:center;font-size:13px;color:#555}
+section{padding:100px 6vw;border-top:1px solid var(--line)}
+.k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#777;margin-bottom:14px}
+h2{font:500 clamp(40px,5vw,72px)/1 'Cormorant Garamond'}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--ink)}
+.menu div{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+.menu div h3{font:600 26px 'Cormorant Garamond'}
+.menu div p{margin-top:6px;color:#555;line-height:1.55;font-size:14px}
+.chef{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.portrait{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#e7e4dc 0 12px,#efece5 12px 24px);display:flex;align-items:center;justify-content:center;font:italic 500 22px 'Cormorant Garamond';color:#666;text-align:center;padding:20px}
+.chef blockquote{font:italic 500 clamp(26px,3vw,40px)/1.25 'Cormorant Garamond';margin-top:18px}
+.chef p{margin-top:18px;line-height:1.7;color:#333}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.visit .big{font:500 44px/1.05 'Cormorant Garamond';margin-top:10px}
+.status{display:inline-block;margin-top:18px;padding:8px 14px;border:1px solid var(--ink);font-size:13px}
+.status.on{background:var(--ink);color:var(--paper)}
+footer{padding:36px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#666}
+@media(max-width:820px){
+ .hero,.chef,.visit{grid-template-columns:1fr}
+ .hero{padding-top:4vh}
+ .hero h1{font-size:58px}
+ .menu{grid-template-columns:1fr}
+ section{padding:70px 22px}
+ nav,.hero{padding-left:22px;padding-right:22px}
+ .boardWrap{margin-bottom:40px}
+}
+</style>
+</head>
+<body>
+<nav><b>Le Plaisir</b><span>Prabhat Road · Pune</span></nav>
+
+<div class="hero">
+ <div>
+  <h1>Simple food,<br><i>done properly.</i></h1>
+  <p>A chef-run European bistro on Prabhat Road. Roast chicken, crisp salads, slow desserts and good coffee, written up fresh on the blackboard every day.</p>
+  <div class="cta">
+   <a class="btn dark" href="https://wa.me/918550995835?text=Hi%20Le%20Plaisir%2C%20I%27d%20like%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
+   <a class="btn" href="#menu">See the menu</a>
+  </div>
+ </div>
+ <div class="boardWrap">
+  <div class="board">
+   <div class="under" id="under">
+    <h3>Today's board</h3>
+    <ul>
+     <li><span>Roasted chicken</span><span>✦</span></li>
+     <li><span>Chicken &amp; iceberg salad</span><span>✦</span></li>
+     <li><span>Espresso pannacotta</span><span>✦</span></li>
+     <li><span>Dark choc &amp; orange mousse</span><span>✦</span></li>
+     <li><span>Flat white</span><span>✦</span></li>
+    </ul>
+    <small>Wiped clean every morning. Written fresh by the kitchen.</small>
+   </div>
+   <canvas id="dust"></canvas>
+  </div>
+  <div class="hint" id="hint">Rub the board to wipe the chalk and see today's specials</div>
+ </div>
+</div>
+
+<section id="menu">
+ <div class="k">The menu</div>
+ <h2>What people come back for.</h2>
+ <div class="menu">
+  <div><h3>Roasted Chicken</h3><p>The dish regulars order without opening the menu.</p></div>
+  <div><h3>Chicken &amp; Iceberg Salad</h3><p>Crisp, cold and generous. Lunch in one bowl.</p></div>
+  <div><h3>Espresso Pannacotta</h3><p>Coffee and cream, set slowly. A bistro classic with a Pune twist.</p></div>
+  <div><h3>Dark Chocolate &amp; Orange Mousse</h3><p>Bitter, bright and very hard to share.</p></div>
+  <div><h3>Breakfast</h3><p>From 8am: eggs, toast, pastries and coffee before the day starts.</p></div>
+  <div><h3>Coffee &amp; drinks</h3><p>Espresso drinks, teas and something cold for the afternoon.</p></div>
+ </div>
+ <p style="margin-top:18px;font-size:13px;color:#777">Concept menu built from dishes guests mention most. On the real site this is your full, current menu, which you can update yourself.</p>
+</section>
+
+<section>
+ <div class="chef">
+  <div class="portrait">Photo of Chef Siddharth<br>in the kitchen</div>
+  <div>
+   <div class="k">The chef</div>
+   <h2>Siddharth Mahadik</h2>
+   <blockquote>“Good ingredients, cooked with care, served without fuss.”</blockquote>
+   <p>Trained at Le Cordon Bleu and shaped by kitchens abroad, Siddharth built Le Plaisir as the kind of bistro he wanted to eat at in Pune: a monochrome room, blackboard menus and a short list of things done really well.</p>
+   <p style="font-size:13px;color:#777">The quote is a placeholder for the chef's own words.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="visit">
+  <div>
+   <div class="k">Visit</div>
+   <div class="big">Rajkamal, Prabhat Road,<br>Deccan, Pune 411004</div>
+   <p style="margin-top:12px;color:#555">Opposite Cox &amp; Kings, near Kelkar Nursing Home.</p>
+   <a class="btn" style="margin-top:20px" href="https://maps.google.com/?q=Le+Plaisir+Prabhat+Road+Pune" target="_blank" rel="noopener">Directions</a>
+  </div>
+  <div>
+   <div class="k">Hours</div>
+   <div class="big">Every day<br>8am – 10:45pm</div>
+   <div class="status" id="status">…</div>
+   <p style="margin-top:18px">📞 <a style="color:inherit" href="tel:+918550995835">+91 85509 95835</a></p>
+  </div>
+ </div>
+</section>
+
+<footer><span>Le Plaisir · Prabhat Road, Pune · <a style="color:inherit" href="https://www.instagram.com/leplaisirpune">@leplaisirpune</a></span><span>Concept site by Aditya. Not the official site.</span></footer>
+
+<script>
+// chalk dust layer you can wipe
+const cv=document.getElementById('dust'),ctx=cv.getContext('2d'),board=cv.parentElement,hint=document.getElementById('hint');
+let W,H,D=Math.min(2,devicePixelRatio||1),wiped=0,done=false;
+function paint(){
+ W=board.clientWidth;H=board.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle='#2a2c2b';ctx.fillRect(0,0,W,H);
+ for(let i=0;i<900;i++){ctx.fillStyle=`rgba(236,235,230,${Math.random()*.12})`;ctx.fillRect(Math.random()*W,Math.random()*H,Math.random()*40,Math.random()*3);}
+ ctx.fillStyle='#ecebe6';ctx.font=`700 ${Math.round(W/7)}px Caveat, cursive`;ctx.textAlign='center';
+ ctx.fillText('Le Plaisir',W/2,H*.42);ctx.font=`500 ${Math.round(W/16)}px Caveat, cursive`;ctx.fillText('rub here ↻',W/2,H*.55);
+}
+paint();addEventListener('resize',()=>{if(!done)paint()});
+let down=false,last=null;
+function wipe(x,y){
+ ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=Math.max(46,W/7);
+ ctx.beginPath();if(last){ctx.moveTo(last[0],last[1]);}else ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();last=[x,y];
+ wiped++;if(navigator.vibrate&&wiped%6===0)navigator.vibrate(4);
+ if(wiped>60&&!done){done=true;cv.style.transition='opacity .8s';cv.style.opacity=0;hint.textContent='Fresh board. These are today\'s specials.';}
+}
+function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener('pointerdown',e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);wipe(...pos(e));});
+cv.addEventListener('pointermove',e=>{if(down)wipe(...pos(e));});
+addEventListener('pointerup',()=>{down=false;last=null;});
+// hours, India time
+const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const m=ist.getHours()*60+ist.getMinutes();
+const s=document.getElementById('status');
+if(m>=480&&m<1365){s.textContent='Open now · until 10:45pm';s.classList.add('on');}else s.textContent=m<480?'Opens at 8am today':'Closed · opens 8am tomorrow';
+</script>
+</body>
+</html>
