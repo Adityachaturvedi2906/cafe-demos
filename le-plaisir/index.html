@@ -15,21 +15,35 @@ body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);-we
 nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav b{font:700 26px 'Cormorant Garamond';letter-spacing:.5px}
 nav span{font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:7vh 6vw}
-.hero h1{font:500 clamp(52px,7.5vw,112px)/.92 'Cormorant Garamond';letter-spacing:-1px}
-.hero h1 i{font-style:italic}
-.hero p{margin-top:22px;font-size:17px;line-height:1.65;max-width:440px;color:#333}
+.story{height:460vh;position:relative}
+.sticky{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:0 6vw;overflow:hidden}
+.chapters{position:relative;min-height:340px}
+.ch{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+.ch.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.ch .k{margin-bottom:16px}
+.ch h1,.ch h2{font:500 clamp(48px,6.8vw,104px)/.92 'Cormorant Garamond';letter-spacing:-1px}
+.ch i{font-style:italic}
+.ch p{margin-top:20px;font-size:17px;line-height:1.65;max-width:440px;color:#333}
 .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
 .btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:2px;text-transform:uppercase}
 .btn.dark{background:var(--ink);color:var(--paper)}
-.boardWrap{position:relative;aspect-ratio:4/5;max-width:460px;width:100%;justify-self:center;background:#5a4632;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.board{position:relative;width:100%;height:100%;background:var(--board);overflow:hidden}
-.board .under{position:absolute;inset:0;padding:30px 26px;color:var(--chalk);font-family:'Caveat',cursive}
-.under h3{font-size:38px;font-weight:700;text-align:center;border-bottom:2px dashed rgba(236,235,230,.4);padding-bottom:8px;margin-bottom:14px}
-.under li{list-style:none;display:flex;justify-content:space-between;font-size:26px;padding:6px 0}
-.under small{display:block;text-align:center;margin-top:16px;font-size:20px;opacity:.75}
-canvas#dust{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.hint{position:absolute;left:0;right:0;bottom:-38px;text-align:center;font-size:13px;color:#555}
+.boardWrap{position:relative;aspect-ratio:4/5;height:min(74vh,600px);max-width:100%;justify-self:center;background:#5a4632;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25);transition:transform .2s linear}
+.board{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 30% 20%,#2b2e2c,#1b1d1c 70%);overflow:hidden;padding:9% 8%;color:var(--chalk);font-family:'Caveat',cursive}
+.smudge{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 45%,rgba(236,235,230,.10),transparent 55%),radial-gradient(ellipse at 70% 70%,rgba(236,235,230,.07),transparent 50%);pointer-events:none}
+.w{clip-path:inset(0 100% 0 0);will-change:clip-path}
+.board h3{font-size:clamp(28px,3.4vw,42px);font-weight:700;text-align:center;padding-bottom:6px}
+.rule{height:2px;margin:4px 0 14px;background:repeating-linear-gradient(90deg,rgba(236,235,230,.55) 0 10px,transparent 10px 16px)}
+.board ul{list-style:none}
+.board li{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(20px,2.4vw,29px);padding:5px 0}
+.board li em{font-style:normal;opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.board li em.on{opacity:1;transform:scale(1)}
+.board small{display:block;text-align:center;margin-top:12px;font-size:clamp(16px,1.8vw,21px);opacity:.75}
+.stick{position:absolute;width:44px;height:9px;border-radius:3px;background:linear-gradient(90deg,#fff,#dcdad3);box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(-28deg);transform-origin:0 50%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+.rail{position:absolute;right:-22px;top:14px;bottom:14px;width:3px;background:#d9d6cd}
+.rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--ink)}
+.cue{position:absolute;bottom:22px;left:6vw;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#777;transition:opacity .4s}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
 section{padding:100px 6vw;border-top:1px solid var(--line)}
 .k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#777;margin-bottom:14px}
 h2{font:500 clamp(40px,5vw,72px)/1 'Cormorant Garamond'}
@@ -47,51 +61,64 @@ h2{font:500 clamp(40px,5vw,72px)/1 'Cormorant Garamond'}
 .status.on{background:var(--ink);color:var(--paper)}
 footer{padding:36px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#666}
 @media(max-width:820px){
- .hero,.chef,.visit{grid-template-columns:1fr}
- .hero{padding-top:4vh}
- .hero h1{font-size:58px}
+ .chef,.visit{grid-template-columns:1fr}
+ .story{height:440vh}
+ .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:16px 22px 0;gap:10px;align-items:start}
+ .boardWrap{height:47vh;width:100%;aspect-ratio:auto;order:-1;padding:10px}
+ .rail{display:none}
+ .board{padding:6% 7%}
+ .board h3{font-size:30px}
+ .board li{font-size:21px;padding:3px 0}
+ .board small{font-size:16px;margin-top:6px}
+ .chapters{min-height:0;height:100%}
+ .ch{top:8px;transform:translateY(10px)}
+ .ch.on{transform:none}
+ .ch h1,.ch h2{font-size:42px}
+ .ch p{font-size:15px;margin-top:10px}
+ .cta{margin-top:16px}
+ .cue{display:none}
  .menu{grid-template-columns:1fr}
  section{padding:70px 22px}
- nav,.hero{padding-left:22px;padding-right:22px}
- .boardWrap{margin-bottom:40px}
+ nav{padding-left:22px;padding-right:22px}
 }
 </style>
 </head>
 <body>
 <nav><b>Le Plaisir</b><span>Prabhat Road · Pune</span></nav>
 
-<div class="hero">
- <div>
-  <h1>Simple food,<br><i>done properly.</i></h1>
-  <p>A chef-run European bistro on Prabhat Road. Roast chicken, crisp salads, slow desserts and good coffee, written up fresh on the blackboard every day.</p>
-  <div class="cta">
-   <a class="btn dark" href="https://wa.me/918550995835?text=Hi%20Le%20Plaisir%2C%20I%27d%20like%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
-   <a class="btn" href="#menu">See the menu</a>
+<div class="story" id="story">
+ <div class="sticky">
+  <div class="chapters">
+   <div class="ch on" data-c="0"><div class="k">Prabhat Road · Pune</div><h2>Every morning,<br>the board is<br><i>wiped clean.</i></h2><p>No printed menus at Le Plaisir. The kitchen decides what's good today, and writes it up by hand.</p></div>
+   <div class="ch" data-c="1"><div class="k">8am, before the doors open</div><h2>Then the kitchen<br><i>writes the day.</i></h2><p>Roast chicken, crisp salads, slow desserts. Keep scrolling and watch the board fill up.</p></div>
+   <div class="ch" data-c="2"><div class="k">A chef-run European bistro</div><h1>Simple food,<br><i>done properly.</i></h1><p>Today's board is ready. Come and eat it.</p>
+    <div class="cta"><a class="btn dark" href="https://wa.me/918550995835?text=Hi%20Le%20Plaisir%2C%20I%27d%20like%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn" href="#menu">See the menu</a></div></div>
   </div>
- </div>
- <div class="boardWrap">
-  <div class="board">
-   <div class="under" id="under">
-    <h3>Today's board</h3>
+  <div class="boardWrap" id="bw">
+   <div class="rail"><i id="railFill"></i></div>
+   <div class="board" id="board">
+    <div class="smudge"></div>
+    <h3 class="w">Today's board</h3>
+    <div class="rule w"></div>
     <ul>
-     <li><span>Roasted chicken</span><span>✦</span></li>
-     <li><span>Chicken &amp; iceberg salad</span><span>✦</span></li>
-     <li><span>Espresso pannacotta</span><span>✦</span></li>
-     <li><span>Dark choc &amp; orange mousse</span><span>✦</span></li>
-     <li><span>Flat white</span><span>✦</span></li>
+     <li class="w"><span>Roasted chicken</span><em>✦</em></li>
+     <li class="w"><span>Chicken &amp; iceberg salad</span><em>✦</em></li>
+     <li class="w"><span>Espresso pannacotta</span><em>✦</em></li>
+     <li class="w"><span>Dark choc &amp; orange mousse</span><em>✦</em></li>
+     <li class="w"><span>Flat white</span><em>✦</em></li>
     </ul>
-    <small>Wiped clean every morning. Written fresh by the kitchen.</small>
+    <small class="w">Written fresh every morning</small>
+    <div class="stick" id="stick"></div>
    </div>
-   <canvas id="dust"></canvas>
   </div>
-  <div class="hint" id="hint">Rub the board to wipe the chalk and see today's specials</div>
+  <div class="cue" id="cue">Scroll ↓</div>
  </div>
 </div>
 
 <section id="menu">
  <div class="k">The menu</div>
  <h2>What people come back for.</h2>
- <div class="menu">
+ <div class="menu reveal">
   <div><h3>Roasted Chicken</h3><p>The dish regulars order without opening the menu.</p></div>
   <div><h3>Chicken &amp; Iceberg Salad</h3><p>Crisp, cold and generous. Lunch in one bowl.</p></div>
   <div><h3>Espresso Pannacotta</h3><p>Coffee and cream, set slowly. A bistro classic with a Pune twist.</p></div>
@@ -103,7 +130,7 @@ footer{padding:36px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 </section>
 
 <section>
- <div class="chef">
+ <div class="chef reveal">
   <div class="portrait">Photo of Chef Siddharth<br>in the kitchen</div>
   <div>
    <div class="k">The chef</div>
@@ -116,7 +143,7 @@ footer{padding:36px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 </section>
 
 <section>
- <div class="visit">
+ <div class="visit reveal">
   <div>
    <div class="k">Visit</div>
    <div class="big">Rajkamal, Prabhat Road,<br>Deccan, Pune 411004</div>
@@ -135,28 +162,29 @@ footer{padding:36px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 <footer><span>Le Plaisir · Prabhat Road, Pune · <a style="color:inherit" href="https://www.instagram.com/leplaisirpune">@leplaisirpune</a></span><span>Concept site by Aditya. Not the official site.</span></footer>
 
 <script>
-// chalk dust layer you can wipe
-const cv=document.getElementById('dust'),ctx=cv.getContext('2d'),board=cv.parentElement,hint=document.getElementById('hint');
-let W,H,D=Math.min(2,devicePixelRatio||1),wiped=0,done=false;
-function paint(){
- W=board.clientWidth;H=board.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
- ctx.globalCompositeOperation='source-over';ctx.fillStyle='#2a2c2b';ctx.fillRect(0,0,W,H);
- for(let i=0;i<900;i++){ctx.fillStyle=`rgba(236,235,230,${Math.random()*.12})`;ctx.fillRect(Math.random()*W,Math.random()*H,Math.random()*40,Math.random()*3);}
- ctx.fillStyle='#ecebe6';ctx.font=`700 ${Math.round(W/7)}px Caveat, cursive`;ctx.textAlign='center';
- ctx.fillText('Le Plaisir',W/2,H*.42);ctx.font=`500 ${Math.round(W/16)}px Caveat, cursive`;ctx.fillText('rub here ↻',W/2,H*.55);
+// scroll-driven chalk writing
+const story=document.getElementById('story'),board=document.getElementById('board'),stick=document.getElementById('stick'),bw=document.getElementById('bw');
+const parts=[...board.querySelectorAll('.w')],stars=[...board.querySelectorAll('li em')],chs=[...document.querySelectorAll('.ch')],rail=document.getElementById('railFill'),cue=document.getElementById('cue');
+const W0=.12,W1=.80; // writing happens between these points of the scroll
+let lastC=-1;
+function clamp(v){return Math.max(0,Math.min(1,v));}
+function update(){
+ const r=story.getBoundingClientRect();const p=clamp(-r.top/(story.offsetHeight-innerHeight));
+ rail.style.height=(p*100)+'%';cue.style.opacity=p>.05?0:1;
+ const w=clamp((p-W0)/(W1-W0))*parts.length;let active=null,local=0;
+ parts.forEach((el,i)=>{const t=clamp(w-i);el.style.clipPath=`inset(0 ${100-t*100}% 0 0)`;if(t>0&&t<1){active=el;local=t;}});
+ stars.forEach((s,i)=>s.classList.toggle('on',p>W1+.02+i*.02));
+ if(active){const br=board.getBoundingClientRect(),ar=active.getBoundingClientRect();
+  stick.style.left=(ar.left-br.left+ar.width*local)+'px';stick.style.top=(ar.top-br.top+ar.height*.55+Math.sin(local*40)*3)+'px';stick.style.opacity=1;}
+ else stick.style.opacity=0;
+ const c=p<W0+.04?0:p<W1?1:2;
+ if(c!==lastC){lastC=c;chs.forEach((x,i)=>x.classList.toggle('on',i===c));}
+ bw.style.transform=`rotate(${(1-p)*-1.5}deg) scale(${.96+p*.04})`;
 }
-paint();addEventListener('resize',()=>{if(!done)paint()});
-let down=false,last=null;
-function wipe(x,y){
- ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=Math.max(46,W/7);
- ctx.beginPath();if(last){ctx.moveTo(last[0],last[1]);}else ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();last=[x,y];
- wiped++;if(navigator.vibrate&&wiped%6===0)navigator.vibrate(4);
- if(wiped>60&&!done){done=true;cv.style.transition='opacity .8s';cv.style.opacity=0;hint.textContent='Fresh board. These are today\'s specials.';}
-}
-function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-cv.addEventListener('pointerdown',e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);wipe(...pos(e));});
-cv.addEventListener('pointermove',e=>{if(down)wipe(...pos(e));});
-addEventListener('pointerup',()=>{down=false;last=null;});
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+// sections fade in as you reach them
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // hours, India time
 const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const m=ist.getHours()*60+ist.getMinutes();
 const s=document.getElementById('status');
