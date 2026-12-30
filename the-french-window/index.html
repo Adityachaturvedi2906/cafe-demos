@@ -2,138 +2,390 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The French Window Patisserie · Koregaon Park, Pune</title>
-<meta name="description" content="The French Window Patisserie, Lane 5 Koregaon Park. A garden bungalow patisserie: croissants, cheesecakes, brunch and manual brews.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The French Window Pâtisserie · Garden café in Koregaon Park, Pune</title>
+<meta name="description" content="The French Window Pâtisserie, Lane 5 Koregaon Park, Pune. French-inspired pastries, brunch and coffee in a garden café. Pet friendly, open every day 9am to 11pm. Cakes, hampers and workshops.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--sage:#7f9a7a;--deep:#2f4a3a;--cream:#fbf7ef;--blush:#e9c9bf;--gold:#b88b4a}
+:root{--deep:#24392d;--sage:#8fa88a;--sage2:#e5ecdf;--cream:#fbf7ef;--paper:#fffdf8;--blush:#ecc9bd;--gold:#b48a4c;--ink:#1f2a22;--line:#e3ddd0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--deep);-webkit-font-smoothing:antialiased;font-weight:300}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;font-weight:400}
+a{color:inherit}
+figure{margin:0}
 .pf{font-family:'Playfair Display',serif}
-.stage{height:260vh;position:relative}
-.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--cream)}
-.garden{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#c9dbb8 0,#9fbf95 35%,#6e8f68 70%,#3f5c45 100%)}
-.leaf{position:absolute;border-radius:0 70% 0 70%;background:#56775a;opacity:.85}
-.inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream);padding:0 24px;opacity:0;transition:opacity .4s}
-.inside h1{font:500 clamp(44px,7vw,100px)/.95 'Playfair Display';text-shadow:0 4px 30px rgba(0,0,0,.25)}
-.inside p{margin-top:16px;font-size:18px;max-width:520px}
-.frame{position:absolute;width:min(78vw,560px);height:min(78vh,720px);border:14px solid #f3ede1;border-radius:280px 280px 6px 6px;box-shadow:0 0 0 9999px var(--cream);pointer-events:none}
-.shutter{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#f3ede1,#e8dfcf);border:1px solid #d8ccb6;transform-origin:left center;display:grid;grid-template-rows:repeat(3,1fr);gap:10px;padding:16px}
-.shutter.r{right:0;transform-origin:right center}
-.shutter i{border:2px solid #d8ccb6;border-radius:4px;background:rgba(255,255,255,.35)}
-.doors{position:absolute;width:min(78vw,560px);height:min(78vh,720px);border-radius:280px 280px 6px 6px;overflow:hidden;perspective:1400px}
-.top{position:absolute;top:24px;left:0;right:0;text-align:center;z-index:5}
-.top b{font:700 22px 'Playfair Display';letter-spacing:.5px}
-.top span{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-top:4px}
-.scrollHint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:2px;text-transform:uppercase;z-index:5}
-section{padding:100px 6vw}
-.k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-h2{font:500 clamp(36px,5vw,64px)/1.02 'Playfair Display'}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
-.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(47,74,58,.08)}
-.card .dot{width:54px;height:54px;border-radius:50%;margin-bottom:14px}
-.card h3{font:500 21px 'Playfair Display'}
-.card p{font-size:14px;margin-top:6px;line-height:1.55;color:#4b5f52}
-.order{background:var(--deep);color:var(--cream);border-radius:28px;margin:0 4vw;padding:70px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
-.order h2{color:var(--cream)}
-.opt{margin-top:18px}
-.opt label{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:transparent;border:1px solid rgba(251,247,239,.5);color:var(--cream);padding:9px 14px;border-radius:99px;font:400 14px 'Jost';cursor:pointer}
-.chips button.on{background:var(--cream);color:var(--deep)}
-input#msg{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(251,247,239,.5);background:transparent;color:var(--cream);font:400 16px 'Jost'}
-.cake{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cakeSvg{width:min(320px,80%)}
-.plaque{margin-top:10px;font:italic 500 22px 'Playfair Display';min-height:30px;text-align:center}
-.go{display:inline-block;margin-top:22px;background:var(--blush);color:var(--deep);padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:500}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
-.visit .big{font:500 34px/1.15 'Playfair Display';margin-top:8px}
-.badge{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:99px;background:#e6efe2;font-size:13px}
-footer{padding:30px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#6b7d70}
-@media(max-width:820px){.cards{grid-template-columns:1fr 1fr}.order,.visit{grid-template-columns:1fr}section{padding:70px 22px}.order{margin:0 12px;padding:50px 22px}}
+header{position:sticky;top:0;z-index:30;background:rgba(251,247,239,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 6vw}
+.logo{text-decoration:none;line-height:1}
+.logo b{display:block;font:600 21px 'Playfair Display'}
+.logo span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.links{display:flex;gap:24px;font-size:14px}
+.links a{text-decoration:none;color:#4a5a4f}
+.cta-top{background:var(--deep);color:var(--cream);text-decoration:none;padding:11px 18px;font-size:13px;font-weight:500;border-radius:99px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vh 6vw 7vh;min-height:calc(100vh - 66px)}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hero h1{font:500 clamp(48px,6.2vw,92px)/1 'Playfair Display';margin-top:16px;color:var(--deep)}
+.hero h1 i{font-style:italic}
+.lead{margin-top:20px;font-size:18px;line-height:1.6;color:#45534a;max-width:470px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}.dot.on{background:#2e9b57;box-shadow:0 0 0 4px rgba(46,155,87,.15)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:99px;border:1.5px solid var(--deep);text-decoration:none;font-size:14px;font-weight:500;color:var(--deep);background:transparent;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--deep);color:var(--cream)}
+.btn.blush{background:var(--blush);border-color:var(--blush);color:var(--deep)}
+.heroPics{position:relative;height:min(76vh,640px)}
+.heroPics .a{position:absolute;right:0;top:0;width:74%;height:82%;border-radius:220px 220px 14px 14px;overflow:hidden;box-shadow:0 30px 60px rgba(36,57,45,.18)}
+.heroPics .b{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1;border-radius:14px;overflow:hidden;border:8px solid var(--cream);box-shadow:0 20px 40px rgba(36,57,45,.18)}
+.heroPics img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;right:18px;bottom:22%;background:var(--cream);padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.badge b{font:600 16px 'Playfair Display';display:block}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);color:var(--cream)}
+.strip div{padding:22px 3vw;border-right:1px solid rgba(255,255,255,.12)}
+.strip div:last-child{border:none}
+.strip small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:5px}
+.strip b{font:500 19px 'Playfair Display'}
+section{padding:110px 6vw;scroll-margin-top:70px}
+h2{font:500 clamp(38px,4.8vw,66px)/1.02 'Playfair Display';color:var(--deep)}
+h2 i{font-style:italic}
+.sub{margin-top:14px;color:#5b685f;font-size:17px;line-height:1.6;max-width:560px}
+/* 3D window */
+.windowSec{background:var(--sage2);padding:0}
+.wStage{height:220vh;position:relative}
+.wSticky{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:0 6vw;overflow:hidden}
+.wCanvas{position:relative;height:min(78vh,680px);width:100%}
+.wCanvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.wFallback{position:absolute;inset:6% 18%;border-radius:220px 220px 10px 10px;overflow:hidden;border:12px solid #f3ede1}
+.wFallback img{width:100%;height:100%;object-fit:cover}
+.has3d .wFallback{display:none}
+.wText p{margin-top:16px;font-size:17px;line-height:1.65;color:#45534a;max-width:440px}
+.wText ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.wText li{display:flex;gap:10px;align-items:center;font-size:15px}
+.wText li span{width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+/* menu */
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
+.mcol{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(36,57,45,.06)}
+.mcol .ph{height:220px}
+.mcol .in{padding:22px 24px 10px}
+.mcol h3{font:500 26px 'Playfair Display';color:var(--deep)}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border:none}
+.it b{font-weight:500;font-size:16px}
+.it p{font-size:14px;color:#6b776f;margin-top:2px;line-height:1.45}
+.tag{display:inline-block;margin-left:6px;font-size:11px;padding:2px 7px;border-radius:99px;background:var(--sage2);color:var(--deep);vertical-align:2px}
+.fine{font-size:13px;color:#8a938c;margin-top:16px}
+/* gallery */
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -6vw 0;padding:0 6vw 10px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.g{flex:0 0 min(380px,72vw);height:440px;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.g:hover img{transform:scale(1.04)}
+.g figcaption{position:absolute;left:14px;bottom:14px;background:rgba(251,247,239,.94);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:500}
+.hintRow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#7d877f}
+/* experiences */
+.exp{background:var(--deep);color:var(--cream)}
+.exp h2{color:var(--cream)}
+.exp .sub{color:#c9d4c6}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px}
+.card .ic{font-size:30px}
+.card h3{font:500 24px 'Playfair Display';margin:14px 0 8px}
+.card p{font-size:15px;line-height:1.55;color:#d6dfd3}
+.card small{display:block;margin-top:14px;color:var(--blush);font-size:13px}
+/* hampers + cakes */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.panel{background:var(--paper);border-radius:24px;overflow:hidden;display:grid;grid-template-rows:260px auto;box-shadow:0 10px 30px rgba(36,57,45,.06)}
+.panel .in{padding:26px 28px 30px}
+.panel h3{font:500 30px 'Playfair Display';color:var(--deep)}
+.panel p{margin-top:10px;color:#5b685f;line-height:1.6}
+.panel ul{margin:14px 0 0 18px;color:#45534a;line-height:1.8;font-size:15px}
+.order{display:grid;gap:12px;margin-top:16px}
+.order label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7d877f}
+.order select,.order input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:400 16px 'Jost';color:var(--ink);-webkit-appearance:none;appearance:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* story */
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:center}
+.story .ph{border-radius:200px 200px 14px 14px;overflow:hidden;aspect-ratio:4/5}
+.story blockquote{font:italic 500 clamp(24px,2.6vw,34px)/1.4 'Playfair Display';margin-top:24px;color:var(--deep)}
+.story cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:#7d877f;letter-spacing:1px}
+.pets{display:flex;gap:16px;align-items:center;margin-top:30px;background:var(--sage2);border-radius:18px;padding:18px 20px}
+.pets span{font-size:34px}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;margin-top:40px}
+.big{font:500 30px/1.25 'Playfair Display';color:var(--deep)}
+.hrs{width:100%;border-collapse:collapse;margin-top:18px}
+.hrs td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs td:last-child{text-align:right}
+.hrs tr.today td{font-weight:600;color:var(--deep)}
+.map{min-height:380px;border-radius:20px;overflow:hidden;background:var(--sage2)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.6)}
+footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#7d877f}
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .links{display:none}
+ .bar{padding:11px 18px}
+ .hero{grid-template-columns:1fr;padding:0 0 34px;min-height:0;gap:22px}
+ .hero>div:first-child{padding:0 20px;order:2}
+ .heroPics{order:1;height:auto;aspect-ratio:4/3.4}
+ .heroPics .a{width:100%;height:100%;border-radius:0}
+ .heroPics .b{display:none}
+ .badge{right:12px;bottom:14px}
+ .hero h1{font-size:44px;margin-top:12px}
+ .lead{font-size:16px}
+ .ctas .btn{flex:1 1 auto}
+ .strip{grid-template-columns:1fr 1fr}
+ .strip div{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+ section{padding:72px 20px}
+ .wStage{height:200vh}
+ .wSticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:18px 20px 0;gap:4px;align-content:start}
+ .wCanvas{height:52vh;order:-1}
+ .wText p{font-size:15px;margin-top:8px}
+ .wText ul{display:none}
+ .menuGrid,.cards,.duo,.story,.visit{grid-template-columns:1fr}
+ .gallery{margin:30px -20px 0;padding:0 20px 8px}
+ .g{height:340px}
+ .reveal{transform:translateY(12px);transition-duration:.45s}
+ footer{padding-bottom:90px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{padding:15px 6px;text-align:center;text-decoration:none;font-size:14px;font-weight:500;border-right:1px solid var(--line)}
+ .mbar a:last-child{background:var(--deep);color:var(--cream);border:none}
+}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
- <div class="sticky">
-  <div class="top"><b>The French Window</b><span>Patisserie · Koregaon Park</span></div>
-  <div class="doors" id="doors">
-   <div class="garden" id="garden"></div>
-   <div class="inside" id="inside">
-    <h1>Breakfast in<br><i>the garden.</i></h1>
-    <p>A bungalow patisserie on Lane 5, surrounded by green. Croissants, cheesecake and slow coffee. Dogs welcome.</p>
-   </div>
-   <div class="shutter" id="L"><i></i><i></i><i></i></div>
-   <div class="shutter r" id="R"><i></i><i></i><i></i></div>
-  </div>
-  <div class="frame"></div>
-  <div class="scrollHint" id="sh">Scroll to open the windows ↓</div>
+<header>
+ <div class="bar">
+  <a class="logo" href="#top"><b>The French Window</b><span>Pâtisserie</span></a>
+  <nav class="links"><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#experiences">Workshops &amp; events</a><a href="#order">Cakes &amp; hampers</a><a href="#visit">Visit</a></nav>
+  <a class="cta-top" href="https://wa.me/919766644202?text=Hi%20French%20Window!%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener">Reserve a table</a>
  </div>
-</div>
+</header>
 
-<section>
- <div class="k">From the patisserie</div>
- <h2>Favourites at the window.</h2>
- <div class="cards">
-  <div class="card"><div class="dot" style="background:#e8c48d"></div><h3>Parisian Eggs Benedict</h3><p>Served on a butter croissant instead of a muffin.</p></div>
-  <div class="card"><div class="dot" style="background:#d79b6b"></div><h3>Apple Pie Pancakes</h3><p>Pancakes that taste like the pie.</p></div>
-  <div class="card"><div class="dot" style="background:#8d8bc4"></div><h3>Blueberry Cheesecake</h3><p>The one people order a whole of.</p></div>
-  <div class="card"><div class="dot" style="background:#6b5a4a"></div><h3>Manual brews</h3><p>Aeropress and pour-over, made slowly.</p></div>
- </div>
-</section>
-
-<div class="order">
+<div class="hero" id="top">
  <div>
-  <div class="k" style="color:var(--blush)">Celebration cakes</div>
-  <h2>Design your cake, then send it to us.</h2>
-  <div class="opt"><label>Cake</label><div class="chips" data-k="cake"><button class="on" data-v="Blueberry cheesecake" data-c="#8d8bc4">Blueberry cheesecake</button><button data-v="Chocolate truffle" data-c="#5b3a2a">Chocolate truffle</button><button data-v="Strawberry cream" data-c="#e7a1a8">Strawberry cream</button><button data-v="Lemon" data-c="#f1d77a">Lemon</button></div></div>
-  <div class="opt"><label>Size</label><div class="chips" data-k="size"><button data-v="0.5 kg">0.5 kg</button><button class="on" data-v="1 kg">1 kg</button><button data-v="2 kg">2 kg</button></div></div>
-  <div class="opt"><label>Message on the cake</label><input id="msg" maxlength="28" placeholder="Happy birthday, Meera"></div>
+  <div class="kick">Pâtisserie · Café · Koregaon Park</div>
+  <h1>A little Paris, <i>in a Pune garden.</i></h1>
+  <p class="lead">French-inspired pastries, slow brunches and good coffee, tucked away in a green garden on Lane 5. Come for a croissant, stay for the afternoon.</p>
+  <div class="chips">
+   <span class="chip"><span class="dot" id="dot"></span><span id="openTxt">…</span></span>
+   <span class="chip">🐾 Pet friendly</span>
+   <span class="chip">🌿 Garden seating</span>
+   <span class="chip">Eggless pastries</span>
+  </div>
+  <div class="ctas">
+   <a class="btn dark" href="https://wa.me/919766644202?text=Hi%20French%20Window!%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener">Reserve on WhatsApp</a>
+   <a class="btn" href="#menu">See the menu</a>
+   <a class="btn" href="#order">Order a cake</a>
+  </div>
  </div>
- <div class="cake">
-  <svg class="cakeSvg" viewBox="0 0 300 260" id="cakeSvg">
-   <ellipse cx="150" cy="236" rx="130" ry="16" fill="rgba(0,0,0,.25)"/>
-   <rect x="40" y="120" width="220" height="110" rx="14" fill="#fbf7ef"/>
-   <rect id="layer" x="40" y="120" width="220" height="40" rx="14" fill="#8d8bc4"/>
-   <ellipse cx="150" cy="120" rx="110" ry="22" id="topE" fill="#8d8bc4"/>
-   <g id="cand"><rect x="146" y="70" width="8" height="40" rx="3" fill="#e9c9bf"/><path d="M150 52 q8 12 0 18 q-8 -6 0 -18z" fill="#f2b632"/></g>
-  </svg>
-  <div class="plaque" id="plaque"></div>
-  <a class="go" id="go" target="_blank" rel="noopener">Send order on WhatsApp →</a>
+ <div class="heroPics">
+  <div class="a"><img src="latte.jpg" alt="Coffee on a French Window table"></div>
+  <div class="b"><img src="croissant.jpg" alt="Croissant with bacon and poached egg"></div>
+  <div class="badge"><b>Open every day</b>9am – 11pm</div>
  </div>
 </div>
 
-<section>
- <div class="visit">
-  <div><div class="k">Find us</div><div class="big">Bungalow 4, Lane 5,<br>Koregaon Park, Pune 411001</div><p style="margin-top:10px">Next to Malaka Spice.</p><a class="go" style="background:var(--deep);color:var(--cream)" href="https://maps.google.com/?q=The+French+Window+Patisserie+Koregaon+Park" target="_blank" rel="noopener">Directions</a></div>
-  <div><div class="k">Hours</div><div class="big">Every day, morning<br>till 11pm</div><div class="badge" id="badge">…</div><p style="margin-top:14px">📞 <a style="color:inherit" href="tel:+919766644202">+91 97666 44202</a></p></div>
+<div class="strip">
+ <div><small>Hours</small><b>Daily, 9am – 11pm</b></div>
+ <div><small>Where</small><b>Lane 5, Koregaon Park</b></div>
+ <div><small>Good to know</small><b>Pets welcome</b></div>
+ <div><small>Call</small><b><a href="tel:+919766644202" style="text-decoration:none">+91 97666 44202</a></b></div>
+</div>
+
+<section class="windowSec" id="garden">
+ <div class="wStage" id="wStage">
+  <div class="wSticky">
+   <div class="wText">
+    <div class="kick">The garden</div>
+    <h2>Open the windows <i>and step outside.</i></h2>
+    <p>The French Window is named for what you see when you arrive: tall windows opening onto a leafy garden in the middle of Koregaon Park. Keep scrolling.</p>
+    <ul><li><span>☕</span>Tables under the trees</li><li><span>🐕</span>Dogs welcome in the garden</li><li><span>🎶</span>Live music on special days</li></ul>
+   </div>
+   <div class="wCanvas" id="wCanvas"><div class="wFallback"><img src="garden.jpg" alt="The French Window garden"></div></div>
+  </div>
  </div>
 </section>
-<footer><span>The French Window Patisserie · Koregaon Park, Pune · <a style="color:inherit" href="https://www.instagram.com/thefrenchwindowpatisserie">@thefrenchwindowpatisserie</a></span><span>Concept site by Aditya. Not the official site.</span></footer>
+
+<section id="menu">
+ <div class="reveal"><div class="kick">The menu</div><h2>Pastries, brunch <i>&amp; something warm.</i></h2><p class="sub">From flaky croissants to a proper weekend brunch, with plenty of eggless options from the patisserie.</p></div>
+ <div class="menuGrid">
+  <div class="mcol reveal"><div class="ph"><img src="croissant.jpg" alt="Croissant brunch"></div><div class="in"><h3>Brunch</h3>
+   <div class="it"><b>Parisian eggs benedict</b><p>Served on a butter croissant instead of a muffin.</p></div>
+   <div class="it"><b>Croissant breakfast sandwich</b><p>Poached egg, crisp bacon, hollandaise.</p></div>
+   <div class="it"><b>Berry pancakes</b><p>Fresh berries, compote and cream.</p></div>
+   <div class="it"><b>Apple pie pancakes</b><p>Pancakes that taste like the pie.</p></div></div></div>
+  <div class="mcol reveal"><div class="ph"><img src="counter.jpg" alt="The pastry counter"></div><div class="in"><h3>Pâtisserie</h3>
+   <div class="it"><b>Croissants</b><p>The house favourite, baked fresh.</p></div>
+   <div class="it"><b>Tiramisu</b><p>Much loved, and very hard to share.</p></div>
+   <div class="it"><b>Mille-feuille</b><p>Classic layers of pastry and cream.</p></div>
+   <div class="it"><b>Noix de pécan</b><span class="tag">winter</span><p>A seasonal favourite.</p></div>
+   <div class="it"><b>Eggless pastries</b><span class="tag">eggless</span><p>Ask at the counter for today's selection.</p></div></div></div>
+  <div class="mcol reveal"><div class="ph"><img src="pslatte.jpg" alt="Pumpkin spice latte with toasted marshmallow"></div><div class="in"><h3>Coffee &amp; drinks</h3>
+   <div class="it"><b>Pumpkin spice latte</b><span class="tag">seasonal</span><p>With toasted marshmallows.</p></div>
+   <div class="it"><b>Biscoff latte</b><p>Smooth, creamy, caramelised biscuit.</p></div>
+   <div class="it"><b>Manual brews</b><p>Aeropress and pour-over, made slowly.</p></div>
+   <div class="it"><b>Classic espresso bar</b><p>Cappuccino, latte, americano and more.</p></div></div></div>
+ </div>
+ <p class="fine">Concept menu built from dishes on their Instagram. The real site would show the full menu with prices, which they could update themselves.</p>
+</section>
+
+<section id="photos" style="padding-top:0">
+ <div class="reveal"><div class="kick">From the garden</div><h2>Eat with <i>your eyes first.</i></h2></div>
+ <div class="gallery" id="gal">
+  <figure class="g"><img src="pancakes.jpg" alt="Berry pancakes"><figcaption>Berry pancakes</figcaption></figure>
+  <figure class="g"><img src="garden.jpg" alt="Garden seating"><figcaption>Saturday mornings in the garden</figcaption></figure>
+  <figure class="g"><img src="croissant.jpg" alt="Croissant sandwich"><figcaption>Croissant, egg &amp; bacon</figcaption></figure>
+  <figure class="g"><img src="pslatte.jpg" alt="Pumpkin spice latte"><figcaption>Pumpkin spice latte</figcaption></figure>
+  <figure class="g"><img src="counter.jpg" alt="Pastry counter"><figcaption>The pastry counter</figcaption></figure>
+  <figure class="g"><img src="latte.jpg" alt="Coffee"><figcaption>Coffee in the dappled light</figcaption></figure>
+ </div>
+ <div class="hintRow"><span>Swipe or scroll sideways →</span><a href="https://www.instagram.com/thefrenchwindowpatisserie" target="_blank" rel="noopener">More on Instagram (@thefrenchwindowpatisserie)</a></div>
+</section>
+
+<section class="exp" id="experiences">
+ <div class="reveal"><div class="kick" style="color:var(--blush)">More than a café</div><h2>Workshops, music <i>&amp; slow mornings.</i></h2><p class="sub">There's usually something happening at The French Window. Follow along, or message to save a spot.</p></div>
+ <div class="cards">
+  <div class="card reveal"><div class="ic">🪴</div><h3>Workshops</h3><p>Hands-on sessions in the garden. The recent terrarium workshop with Jungle in a Jar had guests building their own little biome.</p><small>Recent: Terrarium workshop · ₹1,800</small></div>
+  <div class="card reveal"><div class="ic">🎶</div><h3>Live music brunch</h3><p>Good food, live music and a long afternoon, like the Christmas brunch with a live band.</p><small>Watch Instagram for the next date</small></div>
+  <div class="card reveal"><div class="ic">🏃</div><h3>Run club mornings</h3><p>The run takes 30 minutes. The coffee afterwards takes three hours. Runners are always welcome.</p><small>Ends with coffee in the garden</small></div>
+  <div class="card reveal"><div class="ic">🍷</div><h3>Dinners at TFW</h3><p>The garden after dark, for special dinners and private evenings with the people you love.</p><small>Ask about private bookings</small></div>
+ </div>
+</section>
+
+<section id="order">
+ <div class="reveal"><div class="kick">Take some home</div><h2>Cakes, hampers <i>&amp; party platters.</i></h2></div>
+ <div class="duo">
+  <div class="panel reveal">
+   <div class="ph"><img src="counter.jpg" alt="A pastry from The French Window counter" style="object-position:50% 70%"></div>
+   <div class="in">
+    <h3>Order a celebration cake</h3>
+    <p>Tell us what you're celebrating. We'll confirm on WhatsApp with flavours, price and pickup time.</p>
+    <form class="order" id="cakeForm">
+     <div class="row2"><div><label for="ck">Cake</label><select id="ck"><option>Blueberry cheesecake</option><option>Chocolate truffle</option><option>Tiramisu</option><option>Something eggless</option></select></div>
+     <div><label for="sz">Size</label><select id="sz"><option>0.5 kg</option><option selected>1 kg</option><option>2 kg</option></select></div></div>
+     <div><label for="msg">Message on the cake (optional)</label><input id="msg" maxlength="30" placeholder="Happy birthday, Meera"></div>
+     <button class="btn dark" type="submit">Send cake order on WhatsApp</button>
+    </form>
+   </div>
+  </div>
+  <div class="panel reveal">
+   <div class="ph"><img src="gift.jpg" alt="Opening a French Window gift box"></div>
+   <div class="in">
+    <h3>Hampers &amp; platters</h3>
+    <p>Gift boxes for the festive season, and sharing platters made for house parties.</p>
+    <ul><li>Christmas gift boxes with festive treats</li><li>Diwali hampers, including the customisable Tea Pantry edition</li><li>Party platters for New Year and get-togethers</li></ul>
+    <div class="ctas"><a class="btn blush" href="https://wa.me/919766644202?text=Hi%20French%20Window!%20I%27d%20like%20to%20know%20about%20hampers%20and%20platters." target="_blank" rel="noopener">Ask about hampers</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="story">
+  <div class="ph reveal"><img src="garden.jpg" alt="Guests relaxing in The French Window garden"></div>
+  <div class="reveal">
+   <div class="kick">Our story</div>
+   <h2>A place to slow down <i>and take a breath.</i></h2>
+   <blockquote>French-inspired pastries, hearty food, and a garden where the city goes quiet for a while.</blockquote>
+   <cite>— Founder Babita's idea for The French Window</cite>
+   <p class="sub">Regulars come back for the croissants, the tiramisu and the eggless pastries. Soon there'll be art, photography and music in the garden too.</p>
+   <div class="pets"><span>🐶</span><div><b>Bring your dog.</b><br><span style="font-size:15px;color:#5b685f">The French Window is pet friendly, so four-legged regulars are welcome in the garden.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="visit" style="background:var(--paper)">
+ <div class="reveal"><div class="kick">Visit</div><h2>Find the window <i>on Lane 5.</i></h2></div>
+ <div class="visit">
+  <div class="reveal">
+   <p class="big">Bungalow 4, Lane 5,<br>Koregaon Park, Pune 411001</p>
+   <p style="margin-top:8px;color:#6b776f">Next to Malaka Spice.</p>
+   <table class="hrs" id="hrs"></table>
+   <div class="ctas"><a class="btn dark" href="https://maps.google.com/?q=The+French+Window+Patisserie+Koregaon+Park+Pune" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+919766644202">Call</a></div>
+  </div>
+  <div class="map reveal"><iframe loading="lazy" title="Map to The French Window" src="https://maps.google.com/maps?q=The%20French%20Window%20Patisserie%20Koregaon%20Park%20Pune&z=16&output=embed"></iframe></div>
+ </div>
+</section>
+
+<footer><span>The French Window Pâtisserie · Lane 5, Koregaon Park, Pune · <a href="https://www.instagram.com/thefrenchwindowpatisserie">@thefrenchwindowpatisserie</a></span><span>Concept site by Aditya. Not the official site. Photos from @thefrenchwindowpatisserie.</span></footer>
+
+<nav class="mbar"><a href="tel:+919766644202">Call</a><a href="https://maps.google.com/?q=The+French+Window+Patisserie+Koregaon+Park+Pune" target="_blank" rel="noopener">Directions</a><a href="https://wa.me/919766644202?text=Hi%20French%20Window!%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener">Reserve</a></nav>
 
 <script>
-// leaves
-const g=document.getElementById('garden');
-for(let i=0;i<26;i++){const l=document.createElement('i');l.className='leaf';const s=30+Math.random()*90;l.style.cssText=`width:${s}px;height:${s*.6}px;left:${Math.random()*100}%;top:${Math.random()*100}%;transform:rotate(${Math.random()*360}deg);background:hsl(${110+Math.random()*30},${25+Math.random()*20}%,${30+Math.random()*20}%)`;g.appendChild(l);}
-const L=document.getElementById('L'),R=document.getElementById('R'),inside=document.getElementById('inside'),sh=document.getElementById('sh');
-function open(){const st=document.getElementById('stage'),r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(st.offsetHeight-innerHeight)));const a=Math.min(1,p*1.6);
- L.style.transform=`rotateY(${-a*105}deg)`;R.style.transform=`rotateY(${a*105}deg)`;inside.style.opacity=Math.max(0,(a-.45)*2);
- g.style.transform=`scale(${1.15-a*.15})`;sh.style.opacity=1-a;}
-addEventListener('scroll',open,{passive:true});open();
-// cake builder
-const state={cake:'Blueberry cheesecake',size:'1 kg',col:'#8d8bc4'};
-document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state[c.dataset.k]=b.dataset.v;if(b.dataset.c)state.col=b.dataset.c;navigator.vibrate&&navigator.vibrate(8);draw();}));
-const msg=document.getElementById('msg');msg.addEventListener('input',draw);
-function draw(){document.getElementById('layer').setAttribute('fill',state.col);document.getElementById('topE').setAttribute('fill',state.col);
- const sc={'0.5 kg':.8,'1 kg':1,'2 kg':1.18}[state.size];document.getElementById('cakeSvg').style.transform=`scale(${sc})`;
- document.getElementById('plaque').textContent=msg.value?`“${msg.value}”`:'';
- const t=`Hi French Window! I'd like to order a ${state.size} ${state.cake} cake${msg.value?` with "${msg.value}" written on it`:''}. When can I pick it up?`;
- document.getElementById('go').href='https://wa.me/919766644202?text='+encodeURIComponent(t);}
-draw();
-const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const m=ist.getHours()*60+ist.getMinutes();
-document.getElementById('badge').textContent=(m>=540&&m<1380)?'Open now · until 11pm':'Closed right now · opens in the morning';
+const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const mm=ist.getHours()*60+ist.getMinutes(),open=mm>=540&&mm<1380;
+document.getElementById('openTxt').textContent=open?'Open now · until 11pm':(mm<540?'Opens 9am today':'Closed · opens 9am');document.getElementById('dot').classList.toggle('on',open);
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===ist.getDay()?'today':''}"><td>${days[i]}</td><td>9am – 11pm</td></tr>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('cakeForm').addEventListener('submit',e=>{e.preventDefault();const ck=document.getElementById('ck').value,sz=document.getElementById('sz').value,msg=document.getElementById('msg').value.trim();
+ const t=`Hi French Window! I'd like to order a ${sz} ${ck}${msg?` with "${msg}" written on it`:''}. When can I pick it up?`;window.open('https://wa.me/919766644202?text='+encodeURIComponent(t),'_blank');});
+// desktop: vertical wheel scroll moves the gallery sideways when hovering it
+const gal=document.getElementById('gal');
+gal.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const max=gal.scrollWidth-gal.clientWidth;if((e.deltaY>0&&gal.scrollLeft<max-2)||(e.deltaY<0&&gal.scrollLeft>2)){e.preventDefault();gal.scrollLeft+=e.deltaY;}}},{passive:false});
+
+// ---------- Three.js: the French windows open as you scroll ----------
+(function(){
+ const holder=document.getElementById('wCanvas'),stage=document.getElementById('wStage');
+ const small=matchMedia('(max-width:900px), (pointer:coarse)').matches;
+ const t=document.createElement('canvas');try{if(!(t.getContext('webgl')||t.getContext('experimental-webgl')))return;}catch(e){return;}
+ const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>{try{build();}catch(e){console.warn('3D window skipped',e);}};document.head.appendChild(sc);
+ function build(){
+  const T=window.THREE;
+  const renderer=new T.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9.4);
+  scene.add(new T.HemisphereLight(0xffffff,0x7a8a6e,.9));const key=new T.DirectionalLight(0xfff1dc,.8);key.position.set(-3,4,6);scene.add(key);
+  const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.55)=>new T.MeshStandardMaterial({color:col(h),roughness:r});
+  const W=3.0,H=4.6; // opening size
+  // arch-top shape for the opening
+  function archShape(w,h,inset=0){const s=new T.Shape();const r=w/2-inset;s.moveTo(-r,-h/2+inset);s.lineTo(r,-h/2+inset);s.lineTo(r,h/2-w/2);s.absarc(0,h/2-w/2,r,0,Math.PI,false);s.lineTo(-r,-h/2+inset);return s;}
+  // garden picture behind the window
+  const tex=new T.TextureLoader().load('garden.jpg',()=>{tex.encoding=T.sRGBEncoding;tex.needsUpdate=true;});
+  const garden=new T.Mesh(new T.ShapeGeometry(archShape(W,H)),new T.MeshBasicMaterial({map:tex}));
+  // map UVs to 0..1 across the arch bounds
+  const pos=garden.geometry.attributes.position,uv=[];for(let i=0;i<pos.count;i++){uv.push((pos.getX(i)+W/2)/W,(pos.getY(i)+H/2)/H);}garden.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  garden.position.z=-.25;scene.add(garden);
+  // frame: wall with arch hole
+  const wall=new T.Shape();wall.moveTo(-6,-5);wall.lineTo(6,-5);wall.lineTo(6,5);wall.lineTo(-6,5);wall.lineTo(-6,-5);wall.holes.push(archShape(W,H));
+  
+  const frameS=archShape(W+.36,H+.36);frameS.holes.push(archShape(W,H));
+  const frame=new T.Mesh(new T.ExtrudeGeometry(frameS,{depth:.22,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2}),M('#f6f1e6',.4));frame.position.z=.05;scene.add(frame);
+  // sill
+  const sill=new T.Mesh(new T.BoxGeometry(W+1.0,.18,.7),M('#f6f1e6',.4));sill.position.set(0,-H/2-.2,.3);scene.add(sill);
+  // a little potted plant on the sill
+  const pot=new T.Mesh(new T.CylinderGeometry(.22,.17,.34,20),M('#c98a5c',.7));pot.position.set(1.25,-H/2+.06,.35);scene.add(pot);
+  for(let i=0;i<7;i++){const lf=new T.Mesh(new T.SphereGeometry(.16,12,8),M('#4f7a4a',.6));lf.scale.set(.6,1.2,.6);const a=i/7*Math.PI*2;lf.position.set(1.25+Math.cos(a)*.13,-H/2+.36+Math.random()*.12,.35+Math.sin(a)*.13);lf.rotation.z=Math.cos(a)*.5;scene.add(lf);}
+  // two shutters, hinged on the outer edges; each is a half-arch panel with glass panes
+  function shutter(side){
+   const g=new T.Group();g.position.set(side*W/2,0,.2);scene.add(g);
+   const half=new T.Shape();const r=W/2;
+   if(side<0){half.moveTo(0,-H/2);half.lineTo(r,-H/2);half.lineTo(r,H/2);half.absarc(r,H/2-r,r,Math.PI/2,Math.PI,false);half.lineTo(0,-H/2);}
+   else{half.moveTo(0,-H/2);half.lineTo(-r,-H/2);half.lineTo(-r,H/2);half.absarc(-r,H/2-r,r,Math.PI/2,0,true);half.lineTo(0,-H/2);}
+   const panes=[[-H/2+.25,-H/2+1.55],[-H/2+1.75,-H/2+3.05]];
+   panes.forEach(([y0,y1])=>{const p=new T.Path();const x0=side<0?.22:-r+.22,x1=side<0?r-.14:-.22;p.moveTo(x0,y0);p.lineTo(x1,y0);p.lineTo(x1,y1);p.lineTo(x0,y1);p.lineTo(x0,y0);half.holes.push(p);});
+   const panel=new T.Mesh(new T.ExtrudeGeometry(half,{depth:.09,bevelEnabled:false}),M('#5f7d63',.5));g.add(panel);
+   // glass
+   panes.forEach(([y0,y1])=>{const gw=r-.36;const gl=new T.Mesh(new T.PlaneGeometry(gw,y1-y0),new T.MeshStandardMaterial({color:col('#dfeee8'),roughness:.05,metalness:.1,transparent:true,opacity:.28}));gl.position.set(side<0?.22+gw/2:-r+.22+gw/2,(y0+y1)/2,.05);g.add(gl);});
+   // brass knob
+   const knob=new T.Mesh(new T.SphereGeometry(.07,14,10),new T.MeshStandardMaterial({color:col('#c9a45c'),metalness:.8,roughness:.3}));knob.position.set(side<0?r-.12:-r+.12,-.2,.14);g.add(knob);
+   return g;}
+  const L=shutter(-1),R=shutter(1);
+  try{holder.appendChild(renderer.domElement);}catch(e){return;}
+  function size(){const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.8?11.2:9.4;cam.updateProjectionMatrix();}
+  size();addEventListener('resize',size);renderer.render(scene,cam);holder.parentElement.parentElement.classList.add('has3d');holder.classList.add('has3d');
+  let vis=false,cur=0,tt=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();}).observe(holder);
+  function prog(){const r=stage.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(stage.offsetHeight-innerHeight)));}
+  function loop(){if(!vis)return;tt+=.016;const target=Math.min(1,prog()*1.35);cur+=(target-cur)*.1;
+   const a=cur*1.9;L.rotation.y=-a;R.rotation.y=a;
+   cam.position.y=Math.sin(tt*.6)*.05;cam.position.x=(cur-.5)*.3;cam.lookAt(0,-.1,0);
+   renderer.render(scene,cam);requestAnimationFrame(loop);}
+ }
+})();
 </script>
 </body>
 </html>
