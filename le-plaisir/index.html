@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Plaisir · European bistro on Prabhat Road, Pune</title>
 <meta name="description" content="Le Plaisir, Prabhat Road, Deccan, Pune. A chef-run European bistro open every day 8am to 11pm: mains, cakes, coffee and the famous affogato. Book on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);backdro
 .strip div:last-child{border-right:none}
 .strip small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px}
 .strip b{font:600 22px 'Cormorant Garamond'}
-section{padding:110px 6vw}
+section{padding:110px 6vw;scroll-margin-top:70px}
 h2{font:500 clamp(40px,5vw,70px)/1 'Cormorant Garamond';letter-spacing:-.5px}
 h2 i{font-style:italic}
 .sub{margin-top:14px;color:#555;font-size:16px;line-height:1.6;max-width:520px}
@@ -55,6 +55,7 @@ h2 i{font-style:italic}
 .board li{list-style:none;display:flex;justify-content:space-between;font-size:27px;padding:5px 0}
 .board small{display:block;text-align:center;margin-top:14px;font-size:20px;opacity:.7}
 .w{clip-path:inset(0 100% 0 0)}
+.board.auto .w{transition:clip-path .55s ease-out}
 .cats{display:grid;gap:34px}
 .cat h3{font:600 30px 'Cormorant Garamond';padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .item{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -69,6 +70,7 @@ h2 i{font-style:italic}
 .g.ig{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;text-align:center;padding:20px}
 .g.ig b{font:500 30px/1.05 'Cormorant Garamond'}
 .g.ig span{font-size:13px;color:#bbb}
+.swipe{display:none;margin-top:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888}
 .story{background:var(--ink);color:var(--paper)}
 .storyGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:6vw;align-items:center}
 .story h2{color:var(--paper)}
@@ -95,16 +97,27 @@ h2 i{font-style:italic}
 .family{margin-top:24px;font-size:14px;color:#555;line-height:1.7}
 footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#777}
 .mbar{display:none}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cakeStage{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;margin-bottom:34px}
+.cakeStage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.cakeStage .cakeCard{position:absolute;inset:0;max-width:none}
+.has3d .cakeCard{opacity:0;pointer-events:none}
+.turnHint{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:860px){
  .links{display:none}
  .bar{padding:12px 20px}
  .book{padding:9px 14px}
- .hero{grid-template-columns:1fr;padding:28px 20px 40px;min-height:0;gap:30px}
+ .hero{grid-template-columns:1fr;padding:0 0 36px;min-height:0;gap:22px}
+ .hero>div:first-child{padding:0 20px;order:2}
+ .hero .photo{order:1;aspect-ratio:4/3}
+ .photo img,.g img{height:100%!important;transform:none!important}
+ .reveal{transform:translateY(12px);transition-duration:.45s}
+ .hero h1{margin-top:10px}
+ .ctas .btn{flex:1 1 auto;justify-content:center}
  .hero h1{font-size:54px}
  .hero p.lead{font-size:16px}
- .photo{aspect-ratio:1}
  .strip{grid-template-columns:1fr}
  .strip div{border-right:none;border-bottom:1px solid var(--line);padding:16px 20px}
  section{padding:72px 20px}
@@ -112,11 +125,14 @@ footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-co
  .boardWrap{position:relative;top:0}
  .board{min-height:0}
  .board li{font-size:23px}
- .gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 170px 170px}
- .g:first-child{grid-column:1/3;grid-row:auto}
+ .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;margin:30px -20px 0;padding:0 20px 8px;scrollbar-width:none}
+ .gallery::-webkit-scrollbar{display:none}
+ .g{flex:0 0 78%;height:300px;scroll-snap-align:center}
+ .g:first-child{grid-row:auto}
+ .swipe{display:block!important}
  .stats b{font-size:38px}
  footer{padding-bottom:90px}
- .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
  .mbar a{padding:15px 6px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;border-right:1px solid var(--line)}
  .mbar a:last-child{background:var(--ink);color:var(--paper);border:none}
 }
@@ -198,6 +214,7 @@ footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-co
   <figure class="g reveal"><img src="crew.jpg" alt="The whole Le Plaisir crew before service" data-par=".06"><figcaption>The crew before service</figcaption></figure>
   <a class="g ig reveal" href="https://www.instagram.com/leplaisirpune" target="_blank" rel="noopener"><b>16k people follow the kitchen</b><span>@leplaisirpune →</span></a>
  </div>
+ <div class="swipe">Swipe for more →</div>
 </section>
 
 <section class="story" id="story">
@@ -219,7 +236,7 @@ footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 
 <section id="cakes">
  <div class="cake">
-  <div class="cakeCard reveal"><span>Seasonal</span><b>Christmas<br>cake</b><em>₹850 · 400g</em></div>
+  <div class="cakeStage reveal" id="cakeStage"><div class="cakeCard"><span>Seasonal</span><b>Christmas<br>cake</b><em>₹850 · 400g</em></div><div class="turnHint">Scroll to turn the cake</div></div>
   <div class="reveal">
    <div class="kick">Cakes to order</div>
    <h2>The Christmas cake <i>is back.</i></h2>
@@ -258,13 +275,67 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,suf=el.dataset.suf;let t0=null;
  const step=ts=>{t0=t0||ts;const k=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);co.unobserve(el);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
-const bw=document.getElementById('boardWrap'),parts=[...bw.querySelectorAll('.w')],pars=[...document.querySelectorAll('[data-par]')];let ticking=false,best=0;
-function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{
- const r=bw.getBoundingClientRect(),vh=innerHeight;let p=Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.7)));if(best>=1)p=1;best=Math.max(best,p);const w=p*parts.length;
- parts.forEach((el,i)=>{const t=Math.max(0,Math.min(1,w-i));el.style.clipPath=`inset(0 ${100-t*100}% 0 0)`;});
- pars.forEach(img=>{const b=img.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const c=(b.top+b.height/2-vh/2)/vh;img.style.transform=`translateY(${-7+c*-100*(+img.dataset.par)}%)`;});
+const small=matchMedia('(max-width:860px), (pointer:coarse)').matches;
+const bw=document.getElementById('boardWrap'),board=bw.querySelector('.board'),parts=[...bw.querySelectorAll('.w')],pars=small?[]:[...document.querySelectorAll('[data-par]')];
+let best=0,ticking=false;
+if(small){ // phones: write the board once, on a timer, when it comes into view
+ board.classList.add('auto');
+ const bo=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;parts.forEach((el,i)=>setTimeout(()=>el.style.clipPath='inset(0 0 0 0)',150+i*260));bo.disconnect();},{threshold:.35});bo.observe(bw);
+}
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const vh=innerHeight;
+ if(!small){const r=bw.getBoundingClientRect();let p=Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.7)));if(best>=1)p=1;best=Math.max(best,p);const w=p*parts.length;
+  parts.forEach((el,i)=>{const t=Math.max(0,Math.min(1,w-i));el.style.clipPath=`inset(0 ${100-t*100}% 0 0)`;});
+  pars.forEach(img=>{const b=img.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const c=(b.top+b.height/2-vh/2)/vh;img.style.transform=`translateY(${-7+c*-100*(+img.dataset.par)}%)`;});}
  ticking=false;});}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// ---------- Three.js Christmas cake that turns with scroll ----------
+(function(){
+ const stage=document.getElementById('cakeStage');
+ const c=document.createElement('canvas');try{if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))return;}catch(e){return;}
+ const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=init;document.head.appendChild(sc);
+ function init(){try{build();}catch(e){console.warn('3D cake skipped',e);}}
+ function build(){
+  const T=window.THREE;if(!T)return;
+  const renderer=new T.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
+  
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,3.3,7.1);cam.lookAt(0,.55,0);
+  scene.add(new T.HemisphereLight(0xfff4e6,0x3a2a1e,.85));const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(4,7,5);scene.add(sun);
+  const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.6)=>new T.MeshStandardMaterial({color:col(h),roughness:r,metalness:0});
+  const cake=new T.Group();scene.add(cake);
+  // plate
+  const plate=new T.Mesh(new T.CylinderGeometry(2.25,2.05,.12,64),M('#f4efe6',.35));plate.position.y=-.06;cake.add(plate);
+  // sponge + cream layers
+  const lay=[[1.55,.42,'#4a2b1a'],[1.56,.1,'#f3e9d6'],[1.55,.42,'#563220'],[1.56,.1,'#f3e9d6']];let y=0;
+  lay.forEach(([r,h,c2])=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,h,64),M(c2,.8));m.position.y=y+h/2;cake.add(m);y+=h;});
+  // white icing top with drips
+  const top=new T.Mesh(new T.CylinderGeometry(1.6,1.6,.16,64),M('#fbf8f2',.4));top.position.y=y+.08;cake.add(top);
+  for(let i=0;i<18;i++){const a=i/18*Math.PI*2,len=.18+((i*37)%7)/18;const d=new T.Mesh(new T.CylinderGeometry(.085,.085,len,10),M('#fbf8f2',.4));const tip=new T.Mesh(new T.SphereGeometry(.085,10,8),M('#fbf8f2',.4));tip.position.y=-len/2;d.add(tip);
+   d.position.set(Math.cos(a)*1.6,y-len/2+.05,Math.sin(a)*1.6);cake.add(d);}
+  const ty=y+.17;
+  // holly leaves + berries on top
+  const leafM=M('#2f6b3c',.5),berM=M('#c0262d',.3);
+  for(let k=0;k<3;k++){const g=new T.Group();g.position.set(0,ty,0);g.rotation.y=k*2.1;
+   for(let l=0;l<2;l++){const leaf=new T.Mesh(new T.SphereGeometry(.42,16,8),leafM);leaf.scale.set(1,.12,.42);leaf.position.set(.45,.04,(l?.18:-.18));leaf.rotation.y=(l?-.5:.5);g.add(leaf);}
+   cake.add(g);}
+  [[.08,0],[-.1,.12],[.05,-.14]].forEach(([x,z])=>{const b=new T.Mesh(new T.SphereGeometry(.14,20,14),berM);b.position.set(x,ty+.12,z);cake.add(b);});
+  // little white sugar stars around the edge
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.13;const s=new T.Mesh(new T.OctahedronGeometry(.08),M('#ffffff',.2));s.position.set(Math.cos(a)*1.32,ty+.05,Math.sin(a)*1.32);cake.add(s);}
+  // candle
+  const cand=new T.Mesh(new T.CylinderGeometry(.06,.06,.55,16),M('#e9c9bf',.5));cand.position.set(-.75,ty+.28,.35);cake.add(cand);
+  const flame=new T.Mesh(new T.SphereGeometry(.07,12,10),new T.MeshBasicMaterial({color:col('#ffb84d')}));flame.scale.y=1.7;flame.position.set(-.75,ty+.66,.35);cake.add(flame);
+  try{stage.appendChild(renderer.domElement);}catch(e){return;}
+  function size(){const w=stage.clientWidth;renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();}
+  size();addEventListener('resize',size);renderer.render(scene,cam);stage.classList.add('has3d');
+  let visible=false,t=0;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)loop();},{threshold:0}).observe(stage);
+  function prog(){const r=stage.getBoundingClientRect();return (innerHeight-r.top)/(innerHeight+r.height);}
+  let rot=0;
+  function loop(){if(!visible)return;t+=.016;const target=prog()*Math.PI*2.2;rot+=(target-rot)*.12;
+   cake.rotation.y=rot+t*.08;cake.position.y=Math.sin(t*1.4)*.04;flame.scale.x=1+Math.sin(t*14)*.12;
+   renderer.render(scene,cam);requestAnimationFrame(loop);}
+ }
+})();
 </script>
 </body>
 </html>
