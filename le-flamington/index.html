@@ -2,136 +2,279 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Flamington · Croissants &amp; chocolates · Kalyani Nagar</title>
-<meta name="description" content="Le Flamington, Kalyani Nagar, Pune. Handcrafted croissants, artisanal chocolates and cheesecakes. Pre-order a box.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Flamington · French pâtisserie &amp; artisan café · Kalyani Nagar, Pune</title>
+<meta name="description" content="Le Flamington, Kalyani Nagar, Pune. French pâtisserie and artisan café: croissants, entremets and chocolate, with gluten-free and keto options.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--pink:#f7a8b8;--hot:#e8577a;--butter:#f4c77b;--crust:#b8732e;--ink:#2a1a1f;--bg:#fff5f6}
-*{box-sizing:border-box;margin:0;padding:0}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--r:2px;--heroR:4px;--dw:500;--bg:#f8f3ee;--bgGlass:rgba(248,243,238,.92);--ink:#231a1a;--line:#e7dcd3;--card:#fffaf6;--soft:#f1e4dc;--deep:#2a1d1f;--onDeep:#f8f3ee;--deepText:#2a1d1f;--accent:#b0764a;--accent2:#e8b58c;--artBg:#2a1d1f}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.S{font-family:'DM Serif Display',serif}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
-nav b{font:400 28px 'DM Serif Display'}
-nav b i{color:var(--hot)}
-nav span{font-size:13px;font-weight:600}
-.stage{height:300vh;position:relative}
-.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 6vw;gap:4vw;overflow:hidden}
-.copy h1{font:400 clamp(50px,7.5vw,110px)/.95 'DM Serif Display'}
-.copy h1 i{color:var(--hot)}
-.copy p{margin-top:18px;font-size:17px;line-height:1.6;max-width:420px}
-.steps{margin-top:24px;display:flex;gap:8px}
-.steps i{width:38px;height:6px;border-radius:99px;background:#f0d3d9;transition:background .3s}
-.steps i.on{background:var(--hot)}
-.stepTxt{margin-top:10px;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--hot);min-height:20px}
-.oven{position:relative;width:100%;aspect-ratio:1;max-width:520px;justify-self:center}
-.oven svg{width:100%;height:100%;overflow:visible}
-section{padding:90px 6vw}
-.k{font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
-h2{font:400 clamp(38px,5vw,66px)/1 'DM Serif Display'}
-.box{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;margin-top:34px;align-items:start}
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.item{background:#fff;border-radius:20px;padding:18px;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .1s;user-select:none;touch-action:manipulation}
-.item:active{transform:scale(.96)}
-.item .ic{font-size:42px}
-.item h3{font-size:15px;margin-top:8px}
-.item small{display:block;color:#8a6b73;font-size:12px;margin-top:2px}
-.pbox{background:#fff;border-radius:24px;padding:24px;position:sticky;top:20px;box-shadow:0 20px 50px rgba(232,87,122,.15)}
-.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;background:var(--pink);padding:14px;border-radius:16px}
-.cell{aspect-ratio:1;background:#fff5f6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer}
-.cell.pop{animation:pop .3s}
-@keyframes pop{50%{transform:scale(1.2)}}
-.pbox p{font-size:14px;color:#6b4e56}
-.go{display:block;text-align:center;margin-top:14px;background:var(--hot);color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:800}
-.go.off{opacity:.4;pointer-events:none}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
-.visit .big{font:400 36px/1.1 'DM Serif Display';margin-top:8px}
-.btn{display:inline-block;margin-top:16px;background:var(--ink);color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:800}
-footer{padding:30px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8a6b73}
-@media(max-width:820px){.sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:12px 22px;align-content:start}.copy h1{font-size:46px}.copy p{font-size:15px;margin-top:10px}.oven{max-width:340px}.box,.visit{grid-template-columns:1fr}section{padding:64px 20px}.pbox{position:static}}
+a{color:inherit}figure{margin:0}img{display:block}
+h1,h2,h3,.big,.logo b{font-family:'Cormorant Garamond',serif}
+header{position:sticky;top:0;z-index:30;background:var(--bgGlass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 6vw}
+.logo{text-decoration:none;line-height:1.05}.logo b{display:block;font-size:22px;font-weight:var(--dw)}.logo span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+.links{display:flex;gap:22px;font-size:14px}.links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1}
+.rt{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1.5px solid var(--deep);border-radius:99px;overflow:hidden}.lang button{background:none;border:none;padding:6px 10px;font:600 12px inherit;cursor:pointer;color:var(--deep);font-family:inherit}.lang button.on{background:var(--deep);color:var(--onDeep)}
+.cta-top{background:var(--deep);color:var(--onDeep);text-decoration:none;padding:10px 17px;font-size:13px;font-weight:600;border-radius:var(--r)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vh 6vw;min-height:calc(100vh - 66px)}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hero h1{font-size:clamp(46px,6.2vw,92px);line-height:1;margin-top:16px;font-weight:var(--dw);color:var(--deepText)}
+h1 i,h2 i{font-style:italic}
+.lead{margin-top:20px;font-size:18px;line-height:1.6;opacity:.85;max-width:480px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}.dot.on{background:#2e9b57;box-shadow:0 0 0 4px rgba(46,155,87,.15)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:var(--r);border:1.5px solid var(--deep);text-decoration:none;font-size:14px;font-weight:600;color:var(--deepText);background:transparent}
+.btn.dark{background:var(--deep);color:var(--onDeep)}
+.heroPics{position:relative;height:min(76vh,640px)}
+.heroPics .a{position:absolute;right:0;top:0;width:76%;height:84%;border-radius:var(--heroR);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.16)}
+.heroPics .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:16px;overflow:hidden;border:8px solid var(--bg);box-shadow:0 20px 40px rgba(0,0,0,.16)}
+.heroPics img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:16px;bottom:20%;background:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.12)}.badge b{display:block;font-size:15px}
+.heroArt{position:relative;height:min(74vh,620px);border-radius:var(--heroR);overflow:hidden;background:var(--artBg)}
+.heroArt canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fallbackArt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px}
+.heroArt.has3d .fallbackArt{display:none}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);color:var(--onDeep)}
+.strip div{padding:22px 3vw;border-right:1px solid rgba(255,255,255,.14)}.strip div:last-child{border:none}
+.strip small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:5px}.strip b{font-size:17px;font-weight:600}
+section{padding:110px 6vw;scroll-margin-top:70px}section.tight{padding-top:0}
+h2{font-size:clamp(36px,4.8vw,64px);line-height:1.03;font-weight:var(--dw);color:var(--deepText)}
+.sub{margin-top:14px;opacity:.8;font-size:17px;line-height:1.6;max-width:580px}
+.feat{background:var(--soft);padding:0}
+.fStage{height:220vh;position:relative}
+.fSticky{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:0 6vw;overflow:hidden}
+.fCanvas{position:relative;height:min(76vh,660px);width:100%}
+.fCanvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fFall{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:var(--heroR)}
+.fCanvas.has3d .fFall{display:none}
+.fText p{margin-top:16px;font-size:17px;line-height:1.65;opacity:.85;max-width:440px}
+.fText ul{list-style:none;margin-top:22px;display:grid;gap:10px}.fText li{display:flex;gap:10px;align-items:center;font-size:15px}
+.fText li .ico{font-style:normal;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.mcol{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05);border:1px solid var(--line)}
+.mcol .ph{height:220px}.mcol .ph img{width:100%;height:100%;object-fit:cover}
+.ph.art{display:flex;align-items:center;justify-content:center;font-size:80px}
+.mcol .in{padding:22px 24px 12px}.mcol h3{font-size:25px;font-weight:var(--dw);color:var(--deepText)}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}.it:last-child{border:none}.it b{font-weight:600;font-size:16px}
+.it p{font-size:14px;opacity:.7;margin-top:2px;line-height:1.45}
+.tag{display:inline-block;margin-left:6px;font-size:11px;font-style:normal;padding:2px 8px;border-radius:99px;background:var(--soft);vertical-align:2px}
+.fine{font-size:13px;opacity:.6;margin-top:16px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -6vw 0;padding:0 6vw 10px;scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
+.g{flex:0 0 min(380px,74vw);height:440px;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start}
+.g img{width:100%;height:100%;object-fit:cover}
+.g figcaption{position:absolute;left:14px;bottom:14px;background:var(--bgGlass);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:500}
+.hintRow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;opacity:.65;gap:10px;flex-wrap:wrap}
+.exp{background:var(--deep);color:var(--onDeep)}.exp h2{color:var(--onDeep)}.exp .kick{color:var(--accent2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px}
+.card .ic{font-size:30px}.card h3{font-size:23px;margin:14px 0 8px;font-weight:var(--dw)}.card p{font-size:15px;line-height:1.55;opacity:.85}
+.card small{display:block;margin-top:14px;color:var(--accent2);font-size:13px}
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:center}
+.story .ph{border-radius:var(--heroR);overflow:hidden;aspect-ratio:4/5}.story .ph img{width:100%;height:100%;object-fit:cover}
+.story .ph.art{font-size:110px}
+.story blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.4;margin-top:24px;color:var(--deepText)}
+.story cite{display:block;margin-top:12px;font-style:normal;font-size:13px;opacity:.6;letter-spacing:1px}
+.note{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.visitSec{background:var(--card)}
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;margin-top:40px}
+.big{font-size:28px;line-height:1.25;color:var(--deepText)}.muted{opacity:.65;margin-top:8px;font-size:15px}
+.hrs{width:100%;border-collapse:collapse;margin-top:18px}.hrs td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.hrs td:last-child{text-align:right}.hrs tr.today td{font-weight:700}
+.map{min-height:380px;border-radius:20px;overflow:hidden;background:var(--soft)}.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.7)}
+footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;opacity:.75}
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .links{display:none}.bar{padding:11px 16px}.logo b{font-size:19px}.cta-top{padding:9px 13px;font-size:12px}
+ .hero{grid-template-columns:1fr;padding:0 0 34px;min-height:0;gap:20px}
+ .hero .hl{padding:0 20px;order:2}.heroPics,.heroArt{order:1}
+ .heroPics{height:auto;aspect-ratio:4/3.3}.heroPics .a{width:100%;height:100%;border-radius:0}.heroPics .b{display:none}.badge{right:12px;bottom:14px}
+ .heroArt{height:52vh;border-radius:0}
+ .hero h1{font-size:42px;margin-top:10px}.lead{font-size:16px}.ctas .btn{flex:1 1 auto}
+ .strip{grid-template-columns:1fr 1fr}.strip div{padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+ section{padding:70px 20px}
+ .fStage{height:200vh}.fSticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:16px 20px 0;gap:4px;align-content:start}
+ .fCanvas{height:46vh;order:-1}.fText p{font-size:15px;margin-top:8px}.fText ul{display:none}
+ .menuGrid,.cards,.story,.visit{grid-template-columns:1fr}
+ .gallery{margin:30px -20px 0;padding:0 20px 8px}.g{height:340px}
+ .reveal{transform:translateY(12px);transition-duration:.45s}
+ footer{padding-bottom:90px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{padding:15px 6px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;border-right:1px solid var(--line)}
+ .mbar a:last-child{background:var(--deep);color:var(--onDeep);border:none}
+}
 </style>
 </head>
 <body>
-<nav><b>Le Flaming<i>ton</i></b><span>Kalyani Nagar · Pune</span></nav>
-
-<div class="stage" id="stage">
- <div class="sticky">
-  <div class="copy">
-   <h1>Layers of <i>butter</i> and patience.</h1>
-   <p>Handcrafted croissants, artisanal chocolates and cheesecakes, baked fresh in Kalyani Nagar. Scroll to watch one come together.</p>
-   <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
-   <div class="stepTxt" id="stepTxt">Dough</div>
-  </div>
-  <div class="oven">
-   <svg viewBox="0 0 400 400" id="svg">
-    <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="200" cy="210" r="180" fill="url(#glow)" id="g" opacity="0"/>
-    <g id="sheet"></g>
-    <g id="croi" opacity="0" transform="translate(200 220)">
-     <path id="cp" d="M-150 20 C-130 -40,-70 -70,-40 -60 C-20 -100,20 -100,40 -60 C70 -70,130 -40,150 20 C120 30,90 10,60 20 C30 40,-30 40,-60 20 C-90 10,-120 30,-150 20Z" fill="#f6e2b8" stroke="#2a1a1f" stroke-width="4"/>
-     <g stroke="#2a1a1f" stroke-width="3" fill="none" opacity=".55"><path d="M-40 -60 C-30 -10,-40 20,-50 25"/><path d="M40 -60 C30 -10,40 20,50 25"/><path d="M0 -80 C5 -30,0 10,0 32"/></g>
-    </g>
-   </svg>
-  </div>
- </div>
+<header><div class="bar"><a class="logo" href="#top"><b>Le Flamington</b><span><span >Pâtisserie · Pune</span></span></a><nav class="links"><a href="#menu"><span >Menu</span></a><a href="#feature"><span >The layers</span></a><a href="#photos"><span >Photos</span></a><a href="#more"><span >Order</span></a><a href="#visit"><span >Visit</span></a></nav><div class="rt"><a class="cta-top" href="https://wa.me/918007503355?text=Hi%20Le%20Flamington%21%20I%27d%20like%20to%20place%20a%20pre-order." target="_blank" rel="noopener"><span >Pre-order</span></a></div></div></header>
+<div class="hero" id="top"><div class="hl"><div class="kick"><span >French pâtisserie · Artisan café</span></div><h1><span >Where dessert <i>meets craft.</i></span></h1><p class="lead"><span >Croissants, entremets and chocolate, made by hand in Kalyani Nagar. Every cake is built in layers, with gluten-free and keto options for everyone at the table.</span></p>
+<div class="chips"><span class="chip"><span class="dot" id="dot"></span><span id="openTxt">…</span></span><span class="chip"><span >Gluten-free options</span></span><span class="chip"><span >Keto options</span></span><span class="chip"><span >Croissants daily</span></span></div>
+<div class="ctas"><a class="btn dark" href="https://wa.me/918007503355?text=Hi%20Le%20Flamington%21%20I%27d%20like%20to%20place%20a%20pre-order." target="_blank" rel="noopener"><span >Pre-order on WhatsApp</span></a><a class="btn" href="#menu"><span >See the menu</span></a><a class="btn" href="https://maps.google.com/?q=Le%20Flamington%20Kalyani%20Nagar%20Pune" target="_blank" rel="noopener"><span >Directions</span></a></div></div><div class="heroPics"><div class="a"><img src="img/noir.jpg" alt=""></div><div class="b"><img src="img/lemontart.jpg" alt=""></div><div class="badge"><b >Noir</b><span >Black velvet entremet</span></div></div></div>
+<div class="strip"><div><small><span >Open</span></small><b><span >Tuesday to Sunday</span></b></div><div><small><span >Closed</span></small><b><span >Mondays</span></b></div><div><small><span >Where</span></small><b><span >East Avenue, Kalyani Nagar</span></b></div><div><small><span >Call</span></small><b><span >+91 80075 03355</span></b></div></div>
+<section class="feat" id="feature"><div class="fStage" id="fStage"><div class="fSticky">
+<div class="fText"><div class="kick"><span >Inside an entremet</span></div><h2><span >Every cake is <i>built in layers.</i></span></h2><p><span >Shortbread, chocolate mousse, sponge, yuzu gelée and Earl Grey chantilly. Scroll to pull the layers apart and see how one is made.</span></p><ul><li><i class="ico">🍫</i><span >Chocolate made in-house</span></li><li><i class="ico">🍋</i><span >Bright fruit gelées</span></li><li><i class="ico">🌾</i><span >Gluten-free bakes</span></li></ul></div>
+<div class="fCanvas" id="fCanvas"><img class="fFall" src="img/entremet.jpg" alt=""></div></div></div></section>
+<section id="menu"><div class="reveal"><div class="kick"><span >The pâtisserie</span></div><h2><span >Entremets, tarts <i>&amp; viennoiserie.</i></span></h2><p class="sub"><span >A rotating counter of French classics and Le Flamington originals.</span></p></div><div class="menuGrid"><div class="mcol reveal"><div class="ph"><img src="img/noir.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >Entremets</span></h3><div class="it"><b><span >Noir</span></b><p><span >Black velvet entremet with dark chocolate.</span></p></div><div class="it"><b><span >Maa</span></b> <em class=tag><span >seasonal</span></em><p><span >A Bengali-inspired French entremet.</span></p></div><div class="it"><b><span >Earl Grey & yuzu</span></b><p><span >Yuzu gelée, Earl Grey chantilly, chocolate mousse.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/sainthonore.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >Tarts & pastries</span></h3><div class="it"><b><span >Saint-Honoré tarte</span></b> <em class=tag><span >new</span></em><p><span >A classic with a little rebellion.</span></p></div><div class="it"><b><span >Lemon, blueberry & lavender tart</span></b><p><span >Lemon curd, blueberry compote, torched meringue.</span></p></div><div class="it"><b><span >Croissants</span></b><p><span >Buttery, flaky, baked daily.</span></p></div><div class="it"><b><span >Quiche</span></b><p><span >Deeply savoury, for evenings.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/bbc.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >Cookies & more</span></h3><div class="it"><b><span >The BBC</span></b><p><span >Badam, brown butter and caramel cookie.</span></p></div><div class="it"><b><span >Quinoa banana chocolate chip cake</span></b> <em class=tag><span >GF</span></em><p><span >Gluten-free pound cake.</span></p></div><div class="it"><b><span >Artisan granola</span></b><p><span >In a kraft gift pack.</span></p></div><div class="it"><b><span >Yule log</span></b> <em class=tag><span >festive</span></em><p><span >For the festive season.</span></p></div></div></div></div><p class="fine"><span >Concept menu built from their Instagram posts. The real site would list the current counter and prices.</span></p></section>
+<section id="photos" class="tight"><div class="reveal"><div class="kick"><span >From the counter</span></div><h2><span >Made to be <i>looked at first.</i></span></h2></div>
+<div class="gallery" id="gal"><figure class="g"><img src="img/noir.jpg" alt="" loading="lazy"><figcaption><span >Noir</span></figcaption></figure><figure class="g"><img src="img/lemontart.jpg" alt="" loading="lazy"><figcaption><span >Lemon, blueberry & lavender</span></figcaption></figure><figure class="g"><img src="img/sainthonore.jpg" alt="" loading="lazy"><figcaption><span >Saint-Honoré tarte</span></figcaption></figure><figure class="g"><img src="img/entremet.jpg" alt="" loading="lazy"><figcaption><span >Earl Grey & yuzu, inside</span></figcaption></figure><figure class="g"><img src="img/bbc.jpg" alt="" loading="lazy"><figcaption><span >The BBC cookie</span></figcaption></figure></div><div class="hintRow"><span >Swipe or scroll sideways →</span><a href="https://www.instagram.com/leflamington/" target="_blank" rel="noopener"><span >More on Instagram</span></a></div></section>
+<section class="exp" id="more"><div class="reveal"><div class="kick"><span >Take it home</span></div><h2><span >Celebration cakes, <i>hampers &amp; pre-orders.</i></span></h2><p class="sub"><span >Message on WhatsApp with the date and the occasion, and the team will confirm flavours, size and pickup.</span></p></div><div class="cards"><div class="card reveal"><div class="ic">🎂</div><h3><span >Celebration cakes</span></h3><p><span >Entremets and cakes for birthdays and anniversaries.</span></p><small><span >Order 2–3 days ahead</span></small></div><div class="card reveal"><div class="ic">🎁</div><h3><span >Festive hampers</span></h3><p><span >Granola, cookies and chocolates for Diwali and Christmas.</span></p><small><span >Seasonal</span></small></div><div class="card reveal"><div class="ic">🥐</div><h3><span >Box of pastries</span></h3><p><span >A mixed box of croissants and tarts for the office or home.</span></p><small><span >Pre-order on WhatsApp</span></small></div><div class="card reveal"><div class="ic">🌾</div><h3><span >Dietary options</span></h3><p><span >Gluten-free and keto versions of selected bakes.</span></p><small><span >Ask what’s in today</span></small></div></div></section>
+<section id="story"><div class="story"><div class="ph reveal"><img src="img/entremet.jpg" alt=""></div><div class="reveal"><div class="kick"><span >Our craft</span></div><h2><span >Precision, patience <i>and a lot of butter.</i></span></h2><blockquote><span >Where dessert meets craft.</span></blockquote><cite><span >— Le Flamington</span></cite><p class="sub"><span >Every entremet is built layer by layer, and every croissant is laminated by hand. Le Flamington brings French technique to Pune, with flavours from home mixed in.</span></p></div></div></section>
+<section id="visit" class="visitSec"><div class="reveal"><div class="kick"><span >Visit</span></div><h2><span >Come for a <i>croissant.</i></span></h2></div>
+<div class="visit"><div class="reveal"><p class="big"><span >Plot 88, East Avenue, Palace View Society,<br>Kalyani Nagar, Pune 411014</span></p><p class="muted"><span >Closed on Mondays.</span></p><table class="hrs" id="hrs"></table><p class="muted" style="margin-top:10px"><span >Check Instagram for today’s timings.</span></p>
+<div class="ctas"><a class="btn dark" href="https://maps.google.com/?q=Le%20Flamington%20Kalyani%20Nagar%20Pune" target="_blank" rel="noopener"><span >Get directions</span></a><a class="btn" href="https://wa.me/918007503355?text=Hi%20Le%20Flamington%21%20I%27d%20like%20to%20place%20a%20pre-order." target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918007503355"><span >Call</span></a></div>
 </div>
+<div class="map reveal"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=Le%20Flamington%20Kalyani%20Nagar%20Pune&z=16&output=embed"></iframe></div></div></section>
+<footer><span>Le Flamington · <span >Kalyani Nagar, Pune</span> · <a href="https://www.instagram.com/leflamington/">@leflamington</a></span><span><span >Concept site by Aditya. Not the official site.</span> <span >Photos from @leflamington.</span></span></footer>
+<nav class="mbar"><a href="tel:+918007503355"><span >Call</span></a><a href="https://maps.google.com/?q=Le%20Flamington%20Kalyani%20Nagar%20Pune" target="_blank" rel="noopener"><span >Directions</span></a><a href="https://wa.me/918007503355?text=Hi%20Le%20Flamington%21%20I%27d%20like%20to%20place%20a%20pre-order." target="_blank" rel="noopener"><span >Pre-order</span></a></nav>
+<script>// Scroll-driven Three.js scenes. Each module: (T, scene, cam, col, M) => ({update(p,t)})
+window.MODS={
+// ---- Chafa: a bowl that fills with ingredients as you scroll
+bowl(T,scene,cam,col,M){
+  cam.position.set(0,4.2,7.2);cam.lookAt(0,.4,0);
+  const g=new T.Group();scene.add(g);
+  const pts=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;pts.push(new T.Vector2(Math.sin(a)*2.1+.05,-Math.cos(a)*1.25+1.25));}
+  const bowl=new T.Mesh(new T.LatheGeometry(pts,64),new T.MeshStandardMaterial({color:col('#f5efe6'),roughness:.45,side:T.DoubleSide}));g.add(bowl);
+  const rim=new T.Mesh(new T.TorusGeometry(2.15,.06,10,80),M('#2f8f5b',.4));rim.rotation.x=Math.PI/2;rim.position.y=1.25;g.add(rim);
+  const base=new T.Mesh(new T.CylinderGeometry(2,2,.05,64),M('#e9dfcf',.9));base.position.y=1.0;g.add(base);
+  const items=[];const kinds=[['#7fb069',.42,'avo'],['#f2d45c',.28,'egg'],['#e2533b',.22,'tom'],['#8b5e3c',.2,'seed'],['#c4e538',.3,'leaf'],['#ffffff',.26,'feta']];
+  for(let i=0;i<16;i++){const k=kinds[i%kinds.length];let geo=k[2]==='leaf'?new T.SphereGeometry(k[1],12,8):k[2]==='feta'?new T.BoxGeometry(k[1],k[1],k[1]):new T.SphereGeometry(k[1],16,12);
+    const m=new T.Mesh(geo,M(k[0],.5));if(k[2]==='avo'){m.scale.set(1.5,.5,.9);}if(k[2]==='leaf'){m.scale.set(1.6,.18,.9);}
+    const a=i*2.399,r=.25+Math.sqrt(i/16)*1.45;m.userData={tx:Math.cos(a)*r,tz:Math.sin(a)*r,ty:1.12+(i%3)*.12,d:i/16,rx:Math.random()*3};g.add(m);items.push(m);}
+  return{update(p,t){g.rotation.y=t*.15+p*2.2;items.forEach(m=>{const u=m.userData;const k=Math.max(0,Math.min(1,(p*1.25-u.d*.9)*3));m.visible=k>0;
+    m.position.set(u.tx,u.ty+(1-k)*4.5,u.tz);m.rotation.set(u.rx*(1-k),u.rx,0);});}};
+},
+// ---- Le Flamington: an entremet whose layers separate (exploded view) on scroll
+layers(T,scene,cam,col,M){
+  cam.position.set(0,4.4,10.5);cam.lookAt(0,2.1,0);
+  const g=new T.Group();scene.add(g);
+  const spec=[['#e9c27a',.22,1.55,'Shortbread'],['#6b3f2a',.55,1.5,'Chocolate mousse'],['#f1d49a',.38,1.1,'Sponge'],['#f29c2b',.18,1.0,'Yuzu gelée'],['#5b3a2a',.5,1.5,'Chocolate mousse'],['#efe3cc',.0,1.5,'Earl Grey chantilly']];
+  const L=[];let y=0;
+  spec.forEach((s,i)=>{let mesh;if(i===spec.length-1){mesh=new T.Group();for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const b=new T.Mesh(new T.SphereGeometry(.22,14,10),M(s[0],.55));b.scale.y=1.4;b.position.set(Math.cos(a)*1.25,.2,Math.sin(a)*1.25);mesh.add(b);}}
+   else{mesh=new T.Mesh(new T.CylinderGeometry(s[2],s[2],s[1],64),new T.MeshStandardMaterial({color:col(s[0]),roughness:i===3?.15:.6,metalness:0}));}
+   mesh.userData={y0:y+s[1]/2,i};g.add(mesh);L.push(mesh);y+=s[1];});
+  const gold=new T.Mesh(new T.CircleGeometry(1.9,48),new T.MeshStandardMaterial({color:col('#d9b25a'),metalness:.7,roughness:.35}));gold.rotation.x=-Math.PI/2;gold.position.y=-.01;g.add(gold);
+  return{update(p,t){g.rotation.y=t*.2+p*1.6;const e=Math.sin(Math.min(1,p*1.3)*Math.PI);L.forEach(m=>{m.position.y=m.userData.y0+m.userData.i*e*.55;});}};
+},
+// ---- Godaam: a cube croissant with laminated layers that rotates + splits
+cube(T,scene,cam,col,M){
+  cam.position.set(0,2.6,7.6);cam.lookAt(0,.2,0);
+  const g=new T.Group();scene.add(g);const N=9,S=2.2,h=S/N;const sl=[];
+  for(let i=0;i<N;i++){const c=i%2?'#e0a45a':'#f0c27e';const m=new T.Mesh(new T.BoxGeometry(S,h*.92,S),new T.MeshStandardMaterial({color:col(c),roughness:.6}));m.userData={y:-S/2+h*(i+.5),i};g.add(m);sl.push(m);}
+  const top=new T.Mesh(new T.BoxGeometry(S*1.01,.06,S*1.01),M('#b8732e',.5));g.add(top);
+  const sugar=[];for(let i=0;i<40;i++){const s=new T.Mesh(new T.BoxGeometry(.05,.05,.05),M('#ffffff',.3));s.position.set((Math.random()-.5)*S,S/2+.06,(Math.random()-.5)*S);g.add(s);sugar.push(s);}
+  return{update(p,t){g.rotation.y=t*.25+p*3.2;g.rotation.x=.35;const e=Math.sin(Math.min(1,p*1.2)*Math.PI)*.22;sl.forEach(m=>{m.position.y=m.userData.y+(m.userData.i-N/2)*e;});
+   top.position.y=S/2+.03+(N/2)*e;sugar.forEach(s=>s.position.y=S/2+.09+(N/2)*e);}};
+},
+// ---- Orchid: an orchid blooms in the cloud-forest mist
+orchid(T,scene,cam,col,M){
+  cam.position.set(0,0,7);cam.lookAt(0,0,0);
+  const g=new T.Group();scene.add(g);
+  const petalShape=new T.Shape();petalShape.moveTo(0,0);petalShape.bezierCurveTo(.9,.5,.8,1.9,0,2.3);petalShape.bezierCurveTo(-.8,1.9,-.9,.5,0,0);
+  const geo=new T.ShapeGeometry(petalShape,24);const P=[];
+  for(let i=0;i<5;i++){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:col(i===4?'#8f2f80':'#d77cc4'),roughness:.55,side:T.DoubleSide}));const piv=new T.Group();piv.rotation.z=[-.0,1.25,2.5,-1.25,-2.5][i];piv.add(m);g.add(piv);P.push(m);}
+  const lip=new T.Mesh(new T.SphereGeometry(.45,20,14),M('#b24fa0',.5));lip.scale.set(1,.8,.6);lip.position.set(0,-.35,.25);g.add(lip);
+  const core=new T.Mesh(new T.SphereGeometry(.22,16,12),M('#f7e27a',.4));core.position.z=.35;g.add(core);
+  const stem=new T.Mesh(new T.CylinderGeometry(.05,.07,6,8),M('#2f6b4f',.6));stem.position.set(0,-3.4,-.3);g.add(stem);
+  const mist=[];
+  return{update(p,t){const b=Math.min(1,p*1.5);P.forEach((m,i)=>{m.rotation.x=(1-b)*1.35;m.scale.setScalar(.35+b*.65);});g.rotation.z=Math.sin(t*.5)*.05;g.rotation.y=Math.sin(t*.3)*.2;
+}};
+},
+// ---- Sunrise: the sun rises over a rolling ocean as you scroll
+sun(T,scene,cam,col,M){
+  cam.position.set(0,1.5,8);cam.lookAt(0,1.6,-10);
+  const geo=new T.PlaneGeometry(140,70,90,45);geo.rotateX(-Math.PI/2);const sea=new T.Mesh(geo,new T.MeshStandardMaterial({color:col('#1d7f8c'),roughness:.35,metalness:.1,flatShading:true}));sea.position.z=-27;scene.add(sea);
+  const sun=new T.Mesh(new T.SphereGeometry(5,32,20),new T.MeshBasicMaterial({color:col('#ffb347')}));sun.position.set(0,-4,-60);scene.add(sun);
+  const glow=new T.Mesh(new T.CircleGeometry(11,48),new T.MeshBasicMaterial({color:col('#ffd9a0'),transparent:true,opacity:.35}));glow.position.copy(sun.position);glow.position.z-=.1;scene.add(glow);
+  const pos=geo.attributes.position;const base=pos.array.slice();
+  return{update(p,t){sun.position.y=-5+p*17;glow.position.y=sun.position.y;scene.background=null;
+   for(let i=0;i<pos.count;i++){const x=base[i*3],z=base[i*3+2];pos.array[i*3+1]=Math.sin(x*.35+t*1.1)*.22+Math.cos(z*.5+t)*.18;}pos.needsUpdate=true;geo.computeVertexNormals();}};
+},
+// ---- bread what what: a poppy-seed bagel that flips with scroll
+bagel(T,scene,cam,col,M){
+  cam.position.set(0,2.6,10.5);cam.lookAt(0,.3,0);
+  const g=new T.Group();scene.add(g);
+  const b=new T.Mesh(new T.TorusGeometry(1.5,.78,32,80),new T.MeshStandardMaterial({color:col('#d9954a'),roughness:.55}));b.scale.z=.8;g.add(b);
+  const seedM=M('#2a2320',.6);for(let i=0;i<220;i++){const u=Math.random()*Math.PI*2,v=Math.random()*Math.PI*.9-Math.PI*.45;const R=1.5,r=.79;
+   const x=(R+r*Math.cos(v))*Math.cos(u),y=(R+r*Math.cos(v))*Math.sin(u),z=r*Math.sin(v)*.8;if(z<0)continue;const s=new T.Mesh(new T.SphereGeometry(.035,6,4),seedM);s.position.set(x,y,z+.01);s.scale.set(1.3,.7,.7);s.rotation.z=u;g.add(s);}
+  g.rotation.x=-Math.PI/2.3;
+  return{update(p,t){g.rotation.z=t*.3;g.rotation.x=-Math.PI/2.3+p*Math.PI*2;g.position.y=Math.sin(p*Math.PI)*1.1;}};
+},
+// ---- Sloffee: low-poly Arenal volcano with drifting steam; camera orbits on scroll
+volcano(T,scene,cam,col,M){
+  const g=new T.Group();scene.add(g);
+  const v=new T.Mesh(new T.ConeGeometry(3,3.4,9,4,true),new T.MeshStandardMaterial({color:col('#6d6f63'),roughness:.9,flatShading:true}));v.position.y=1.7;g.add(v);
+  const ground=new T.Mesh(new T.CylinderGeometry(5.5,5.5,.3,24),new T.MeshStandardMaterial({color:col('#3d8b4f'),roughness:.9,flatShading:true}));ground.position.y=-.15;g.add(ground);
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2+Math.random()*.2,r=3.4+Math.random()*1.7;const t=new T.Mesh(new T.ConeGeometry(.3+Math.random()*.2,.9+Math.random()*.6,6),new T.MeshStandardMaterial({color:col(i%2?'#2f6b43':'#1f5134'),flatShading:true,roughness:.8}));t.position.set(Math.cos(a)*r,.5,Math.sin(a)*r);g.add(t);}
+  const steam=[];const sm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false});
+  for(let i=0;i<14;i++){const s=new T.Mesh(new T.SphereGeometry(.35,10,8),sm.clone());s.userData={o:i/14};g.add(s);steam.push(s);}
+  // a tiny sloth on a branch
+  const br=new T.Mesh(new T.CylinderGeometry(.05,.05,1.6,6),M('#4a3a2a',.8));br.rotation.z=Math.PI/2;br.position.set(3.6,1.6,1.2);g.add(br);
+  const sl=new T.Mesh(new T.SphereGeometry(.28,14,10),M('#8b6b4a',.8));sl.scale.set(1.2,.9,.9);sl.position.set(3.6,1.35,1.2);g.add(sl);
+  return{update(p,t){const a=-.6+p*2.4;cam.position.set(Math.sin(a)*14,3.6+p*1.4,Math.cos(a)*14);cam.lookAt(0,2,0);
+   steam.forEach(s=>{const k=(s.userData.o+t*.08)%1;s.position.set(Math.sin(k*6)*.3+k*1.2,3.5+k*2.6,0);s.scale.setScalar(.6+k*1.8);s.material.opacity=.55*(1-k);});}};
+},
+// ---- Cafe Social: plates arrive on the table as you scroll
+table(T,scene,cam,col,M){
+  cam.position.set(0,6,6.5);cam.lookAt(0,0,0);
+  const top=new T.Mesh(new T.CylinderGeometry(3,3,.2,64),M('#b77a45',.6));scene.add(top);
+  const leg=new T.Mesh(new T.CylinderGeometry(.25,.4,3,16),M('#7a4d2b',.6));leg.position.y=-1.6;scene.add(leg);
+  const dishes=[['#f2d45c'],['#e89a5b'],['#7fb069'],['#f5f0e8'],['#c0392b'],['#8b5e3c']];const P=[];
+  dishes.forEach((d,i)=>{const gp=new T.Group();const plate=new T.Mesh(new T.CylinderGeometry(.55,.45,.06,32),M('#ffffff',.3));gp.add(plate);
+   const food=new T.Mesh(new T.SphereGeometry(.32,20,12),M(d[0],.6));food.scale.y=.45;food.position.y=.1;gp.add(food);
+   const a=i/dishes.length*Math.PI*2;gp.userData={x:Math.cos(a)*1.9,z:Math.sin(a)*1.9,d:i/dishes.length};scene.add(gp);P.push(gp);});
+  const cup=new T.Mesh(new T.CylinderGeometry(.22,.18,.35,20),M('#2f7a4f',.4));cup.position.set(0,.28,0);scene.add(cup);
+  return{update(p,t){top.rotation.y=t*.1;P.forEach(gp=>{const u=gp.userData;const k=Math.max(0,Math.min(1,(p*1.3-u.d*.8)*3.5));gp.visible=k>0;gp.position.set(u.x*(0.4+.6*k),.12+(1-k)*3,u.z*(0.4+.6*k));});}};
+}
+};
+window.mount3D=function(holder,stage,modName,onReady){
+ const small=matchMedia('(max-width:900px), (pointer:coarse)').matches;
+ const c=document.createElement('canvas');try{if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))return;}catch(e){return;}
+ const go=()=>{try{
+  const T=window.THREE;const renderer=new T.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);
+  scene.add(new T.HemisphereLight(0xfff6ea,0x55606a,.9));const d=new T.DirectionalLight(0xffffff,.85);d.position.set(4,7,5);scene.add(d);
+  const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.6)=>new T.MeshStandardMaterial({color:col(h),roughness:r});
+  const mod=window.MODS[modName](T,scene,cam,col,M);
+  holder.appendChild(renderer.domElement);
+  const size=()=>{const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  size();addEventListener('resize',size);mod.update(0,0);renderer.render(scene,cam);holder.classList.add('has3d');onReady&&onReady();
+  let vis=false,t=0,cur=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();}).observe(holder);
+  const prog=()=>{const r=stage.getBoundingClientRect();const span=Math.max(1,stage.offsetHeight-innerHeight);return stage.offsetHeight>innerHeight*1.2?Math.max(0,Math.min(1,-r.top/span)):Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));};
+  function loop(){if(!vis)return;t+=.016;cur+=(prog()-cur)*.1;mod.update(cur,t);renderer.render(scene,cam);requestAnimationFrame(loop);}
+ }catch(e){console.warn('3D skipped',e);}};
+ if(window.THREE)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=go;document.head.appendChild(s);}
+};
 
-<section>
- <div class="k">Pre-order</div>
- <h2>Fill a box of six.</h2>
- <div class="box">
-  <div class="shelf" id="shelf">
-   <div class="item" data-i="🥐" data-n="Butter croissant"><div class="ic">🥐</div><h3>Butter croissant</h3><small>beurre sec</small></div>
-   <div class="item" data-i="🍫" data-n="Chocolate croissant"><div class="ic">🍫</div><h3>Chocolate croissant</h3><small>pain au chocolat</small></div>
-   <div class="item" data-i="🍋" data-n="Lemon tart"><div class="ic">🍋</div><h3>Lemon tart</h3><small>bright and sharp</small></div>
-   <div class="item" data-i="🍰" data-n="Biscoff cheesecake"><div class="ic">🍰</div><h3>Biscoff cheesecake</h3><small>slice</small></div>
-   <div class="item" data-i="🥪" data-n="Croque Monsieur"><div class="ic">🥪</div><h3>Croque Monsieur</h3><small>for lunch</small></div>
-   <div class="item" data-i="🍬" data-n="Artisanal chocolates"><div class="ic">🍬</div><h3>Chocolates</h3><small>handmade</small></div>
-  </div>
-  <div class="pbox">
-   <b>Your box</b>
-   <div class="grid6" id="grid"></div>
-   <p id="count">Tap items to add them. Tap a box slot to remove.</p>
-   <a class="go off" id="go" target="_blank" rel="noopener">Pre-order on WhatsApp</a>
-  </div>
- </div>
- <p style="margin-top:14px;font-size:13px;color:#8a6b73">Items based on what guests mention most. The real site would list your current menu.</p>
-</section>
 
-<section>
- <div class="visit">
-  <div><div class="k">Find us</div><div class="big">Plot 88, East Avenue,<br>Kalyani Nagar, Pune 411014</div><a class="btn" href="https://maps.google.com/?q=Le+Flamington+Kalyani+Nagar+Pune" target="_blank" rel="noopener">Directions</a></div>
-  <div><div class="k">Hours</div><div class="big">Tuesday to Sunday<br>Closed Mondays</div><p id="open" style="margin-top:12px;font-weight:800"></p><p style="margin-top:8px">📞 <a style="color:inherit" href="tel:+918007503355">+91 80075 03355</a></p></div>
- </div>
-</section>
-<footer><span>Le Flamington · Kalyani Nagar, Pune · <a style="color:inherit" href="https://www.instagram.com/leflamington">@leflamington</a></span><span>Concept site by Aditya. Not the official site.</span></footer>
-
-<script>
-// laminating sheet
-const sheet=document.getElementById('sheet');const layers=[];
-for(let i=0;i<9;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',60);r.setAttribute('width',280);r.setAttribute('height',14);r.setAttribute('rx',7);r.setAttribute('fill',i%2?'#f4c77b':'#f6e2b8');r.setAttribute('stroke','#2a1a1f');r.setAttribute('stroke-width',2);sheet.appendChild(r);layers.push(r);}
-const croi=document.getElementById('croi'),cp=document.getElementById('cp'),glow=document.getElementById('g'),steps=[...document.querySelectorAll('#steps i')],stepTxt=document.getElementById('stepTxt');
-const names=['Dough','Butter, folded in','Rolled and shaped','Baked golden'];
-const lerp=(a,b,t)=>a+(b-a)*t;const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const A=p(c1),B=p(c2);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')+')';};
-let lastS=-1;
-function bake(){const st=document.getElementById('stage'),r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(st.offsetHeight-innerHeight)));
- const s=Math.min(3,Math.floor(p*4));
- const lam=Math.min(1,p/0.5);layers.forEach((l,i)=>{const shown=i<=Math.floor(lam*8);l.setAttribute('y',lerp(170,120+i*16*(1-Math.min(1,Math.max(0,(p-.5)/.15))*.6),1));l.style.opacity=shown?(p<.6?1:Math.max(0,1-(p-.6)/.1)):0;});
- const shape=Math.min(1,Math.max(0,(p-.55)/.15));croi.setAttribute('opacity',shape);croi.setAttribute('transform',`translate(200 220) scale(${.7+shape*.3})`);
- const b=Math.min(1,Math.max(0,(p-.7)/.3));cp.setAttribute('fill',b<.5?mix('#f6e2b8','#e9b064',b*2):mix('#e9b064','#b8732e',(b-.5)*2));glow.setAttribute('opacity',b);
- steps.forEach((x,i)=>x.classList.toggle('on',i<=s));if(s!==lastS){lastS=s;stepTxt.textContent=names[s];if(s===3&&navigator.vibrate)navigator.vibrate([20,30,20]);}}
-addEventListener('scroll',bake,{passive:true});bake();
-// box
-const box=[];const grid=document.getElementById('grid'),go=document.getElementById('go'),count=document.getElementById('count');
-function draw(){grid.innerHTML='';for(let i=0;i<6;i++){const c=document.createElement('div');c.className='cell';c.textContent=box[i]?box[i].i:'';c.onclick=()=>{if(box[i]){box.splice(i,1);draw();}};grid.appendChild(c);}
- count.textContent=box.length===6?'Box full. Ready to pre-order!':`${box.length} of 6 added. Tap a slot to remove.`;
- go.classList.toggle('off',!box.length);
- const tally={};box.forEach(b=>tally[b.n]=(tally[b.n]||0)+1);
- go.href='https://wa.me/918007503355?text='+encodeURIComponent('Hi Le Flamington! I\'d like to pre-order: '+Object.entries(tally).map(([n,q])=>q+' x '+n).join(', ')+'. When can I pick up?');}
-document.getElementById('shelf').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it||box.length>=6)return;box.push({i:it.dataset.i,n:it.dataset.n});draw();grid.children[box.length-1].classList.add('pop');navigator.vibrate&&navigator.vibrate(10);});
-draw();
-const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));document.getElementById('open').textContent=ist.getDay()===1?'● Closed today (Monday)':'● Open today';
+(function(){
+const BI=false;let L='en';
+if(BI){document.querySelectorAll('[data-es]').forEach(e=>e.dataset.en=e.innerHTML);
+ document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;document.documentElement.lang=L;
+  document.querySelectorAll('[data-es]').forEach(x=>x.innerHTML=x.dataset[L]);document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));hours();};}
+const H=[1, null, 1, 1, 1, 1, 1];
+function fmt(m){const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm');}
+function hours(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+ const N=L==='es'?['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const closed=L==='es'?'Cerrado':'Closed';
+ document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${N[i]}</td><td>${H[i]===1?(L==='es'?'Abierto':'Open'):H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):closed}</td></tr>`).join('');
+ const t=H[d];if(t===1){document.getElementById('dot').classList.add('on');document.getElementById('openTxt').textContent=L==='es'?'Abierto hoy':'Open today';return;}if(t===null&&H.some(x=>x===1)){document.getElementById('openTxt').textContent=L==='es'?'Cerrado hoy':'Closed today';return;}const o=t&&m>=t[0]&&m<t[1];document.getElementById('dot').classList.toggle('on',!!o);
+ let txt;if(o)txt=(L==='es'?'Abierto ahora · hasta ':'Open now · until ')+fmt(t[1]);
+ else if(t&&m<t[0])txt=(L==='es'?'Abre hoy a las ':'Opens today ')+fmt(t[0]);
+ else{let j=d,k=0;do{j=(j+1)%7;k++}while(!H[j]&&k<8);txt=(L==='es'?'Cerrado · abre ':'Closed · opens ')+(k===1?(L==='es'?'mañana ':'tomorrow '):N[j]+' ')+(H[j]?fmt(H[j][0]):'');}
+ document.getElementById('openTxt').textContent=txt;}
+hours();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const gal=document.getElementById('gal');
+if(gal)gal.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const max=gal.scrollWidth-gal.clientWidth;if((e.deltaY>0&&gal.scrollLeft<max-2)||(e.deltaY<0&&gal.scrollLeft>2)){e.preventDefault();gal.scrollLeft+=e.deltaY;}}},{passive:false});
+if(false){const h=document.getElementById('heroArt');mount3D(h,h,'layers');}
+else{mount3D(document.getElementById('fCanvas'),document.getElementById('fStage'),'layers');}
+})();
 </script>
-</body>
-</html>
+</body></html>
