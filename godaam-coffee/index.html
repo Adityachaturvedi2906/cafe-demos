@@ -3,278 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Godaam Coffee Co. · Specialty coffee &amp; all-day breakfast · Model Colony, Pune</title>
-<meta name="description" content="Godaam Coffee Co., Model Colony, Pune. Specialty coffee, good food and all-day breakfast. Pet friendly, with workshops, gigs and community events. Open 8:30am to 10pm.">
+<title>Godaam Speciality Coffee Co. · Coffee, cube croissants & a space to work · Model Colony, Pune</title>
+<meta name="description" content="Godaam Speciality Coffee Co., 1120 Model Colony Road, Pune. Estate coffee brewed on Origami and Kalita, India's first London-style cube croissants, coworking and an event space. Open 8:30am to 10pm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--r:10px;--heroR:18px;--dw:800;--bg:#f3ece2;--bgGlass:rgba(243,236,226,.92);--ink:#1f1a14;--line:#ddd2c2;--card:#fbf7f1;--soft:#e8dccb;--deep:#1f4d4f;--onDeep:#f3ece2;--deepText:#1f1a14;--accent:#c8361d;--accent2:#e8b07a;--artBg:#e8dccb}
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--kraft:#d9c4a1;--kraft2:#cdb38a;--ink:#1d1b18;--teal:#1f4d4f;--red:#c8361d;--paper:#f1e8d8;--line:rgba(29,27,24,.18)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:inherit}figure{margin:0}img{display:block}
-h1,h2,h3,.big,.logo b{font-family:'Bricolage Grotesque',sans-serif}
-header{position:sticky;top:0;z-index:30;background:var(--bgGlass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 6vw}
-.logo{text-decoration:none;line-height:1.05}.logo b{display:block;font-size:22px;font-weight:var(--dw)}.logo span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
-.links{display:flex;gap:22px;font-size:14px}.links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1}
-.rt{display:flex;align-items:center;gap:10px}
-.lang{display:flex;border:1.5px solid var(--deep);border-radius:99px;overflow:hidden}.lang button{background:none;border:none;padding:6px 10px;font:600 12px inherit;cursor:pointer;color:var(--deep);font-family:inherit}.lang button.on{background:var(--deep);color:var(--onDeep)}
-.cta-top{background:var(--deep);color:var(--onDeep);text-decoration:none;padding:10px 17px;font-size:13px;font-weight:600;border-radius:var(--r)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vh 6vw;min-height:calc(100vh - 66px)}
-.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600}
-.hero h1{font-size:clamp(46px,6.2vw,92px);line-height:1;margin-top:16px;font-weight:var(--dw);color:var(--deepText)}
-h1 i,h2 i{font-style:italic}
-.lead{margin-top:20px;font-size:18px;line-height:1.6;opacity:.85;max-width:480px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500}
-.dot{width:8px;height:8px;border-radius:50%;background:#aaa}.dot.on{background:#2e9b57;box-shadow:0 0 0 4px rgba(46,155,87,.15)}
+body{background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.st{font-family:'Big Shoulders Stencil Display',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.88}
+.mono{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .box{width:34px;height:34px;border:2px solid var(--kraft);display:grid;place-items:center;font-family:'Big Shoulders Stencil Display';font-size:20px;color:var(--kraft)}
+.logo b{font-family:'Big Shoulders Stencil Display';font-size:24px;letter-spacing:.04em}
+nav.l{display:flex;gap:22px}nav.l a{text-decoration:none;opacity:.75}nav.l a:hover{opacity:1;color:var(--kraft)}
+.book{background:var(--red);color:#fff;text-decoration:none;padding:10px 16px;font-weight:700;font-size:13px}
+/* HERO as a shipping crate */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:calc(100vh - 58px);border-bottom:3px solid var(--ink)}
+.hl{padding:7vh 4vw;display:flex;flex-direction:column;justify-content:center;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.035) 118px 120px),var(--kraft)}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:6px 12px;transform:rotate(-4deg);font-family:'Big Shoulders Stencil Display';font-size:20px;letter-spacing:.08em;align-self:flex-start}
+.hl h1{font-size:clamp(72px,10vw,170px);margin-top:22px}
+.hl h1 span{color:var(--teal)}
+.hl p{max-width:480px;font-size:18px;line-height:1.55;margin-top:22px}
+.manifest{margin-top:26px;border-top:2px dashed var(--ink);padding-top:16px;display:grid;grid-template-columns:repeat(3,auto);gap:6px 28px;max-width:560px}
+.manifest div small{display:block;opacity:.6}.manifest div b{font-size:16px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:var(--r);border:1.5px solid var(--deep);text-decoration:none;font-size:14px;font-weight:600;color:var(--deepText);background:transparent}
-.btn.dark{background:var(--deep);color:var(--onDeep)}
-.heroPics{position:relative;height:min(76vh,640px)}
-.heroPics .a{position:absolute;right:0;top:0;width:76%;height:84%;border-radius:var(--heroR);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.16)}
-.heroPics .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:16px;overflow:hidden;border:8px solid var(--bg);box-shadow:0 20px 40px rgba(0,0,0,.16)}
-.heroPics img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;right:16px;bottom:20%;background:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.12)}.badge b{display:block;font-size:15px}
-.heroArt{position:relative;height:min(74vh,620px);border-radius:var(--heroR);overflow:hidden;background:var(--artBg)}
-.heroArt canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.fallbackArt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px}
-.heroArt.has3d .fallbackArt{display:none}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);color:var(--onDeep)}
-.strip div{padding:22px 3vw;border-right:1px solid rgba(255,255,255,.14)}.strip div:last-child{border:none}
-.strip small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:5px}.strip b{font-size:17px;font-weight:600}
-section{padding:110px 6vw;scroll-margin-top:70px}section.tight{padding-top:0}
-h2{font-size:clamp(36px,4.8vw,64px);line-height:1.03;font-weight:var(--dw);color:var(--deepText)}
-.sub{margin-top:14px;opacity:.8;font-size:17px;line-height:1.6;max-width:580px}
-.feat{background:var(--soft);padding:0}
-.fStage{height:220vh;position:relative}
-.fSticky{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:0 6vw;overflow:hidden}
-.fCanvas{position:relative;height:min(76vh,660px);width:100%}
-.fCanvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.fFall{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:var(--heroR)}
-.fCanvas.has3d .fFall{display:none}
-.fText p{margin-top:16px;font-size:17px;line-height:1.65;opacity:.85;max-width:440px}
-.fText ul{list-style:none;margin-top:22px;display:grid;gap:10px}.fText li{display:flex;gap:10px;align-items:center;font-size:15px}
-.fText li .ico{font-style:normal;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
-.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
-.mcol{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05);border:1px solid var(--line)}
-.mcol .ph{height:220px}.mcol .ph img{width:100%;height:100%;object-fit:cover}
-.ph.art{display:flex;align-items:center;justify-content:center;font-size:80px}
-.mcol .in{padding:22px 24px 12px}.mcol h3{font-size:25px;font-weight:var(--dw);color:var(--deepText)}
-.it{padding:12px 0;border-bottom:1px solid var(--line)}.it:last-child{border:none}.it b{font-weight:600;font-size:16px}
-.it p{font-size:14px;opacity:.7;margin-top:2px;line-height:1.45}
-.tag{display:inline-block;margin-left:6px;font-size:11px;font-style:normal;padding:2px 8px;border-radius:99px;background:var(--soft);vertical-align:2px}
-.fine{font-size:13px;opacity:.6;margin-top:16px}
-.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -6vw 0;padding:0 6vw 10px;scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
-.g{flex:0 0 min(380px,74vw);height:440px;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start}
-.g img{width:100%;height:100%;object-fit:cover}
-.g figcaption{position:absolute;left:14px;bottom:14px;background:var(--bgGlass);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:500}
-.hintRow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;opacity:.65;gap:10px;flex-wrap:wrap}
-.exp{background:var(--deep);color:var(--onDeep)}.exp h2{color:var(--onDeep)}.exp .kick{color:var(--accent2)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px}
-.card .ic{font-size:30px}.card h3{font-size:23px;margin:14px 0 8px;font-weight:var(--dw)}.card p{font-size:15px;line-height:1.55;opacity:.85}
-.card small{display:block;margin-top:14px;color:var(--accent2);font-size:13px}
-.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:center}
-.story .ph{border-radius:var(--heroR);overflow:hidden;aspect-ratio:4/5}.story .ph img{width:100%;height:100%;object-fit:cover}
-.story .ph.art{font-size:110px}
-.story blockquote{font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.4;margin-top:24px;color:var(--deepText)}
-.story cite{display:block;margin-top:12px;font-style:normal;font-size:13px;opacity:.6;letter-spacing:1px}
-.note{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
-.visitSec{background:var(--card)}
-.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;margin-top:40px}
-.big{font-size:28px;line-height:1.25;color:var(--deepText)}.muted{opacity:.65;margin-top:8px;font-size:15px}
-.hrs{width:100%;border-collapse:collapse;margin-top:18px}.hrs td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.hrs td:last-child{text-align:right}.hrs tr.today td{font-weight:700}
-.map{min-height:380px;border-radius:20px;overflow:hidden;background:var(--soft)}.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.7)}
-footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;opacity:.75}
+.btn{padding:15px 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.btn.dark{background:var(--ink);color:var(--paper)}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.hr{position:relative;background:var(--ink);overflow:hidden}
+.hr img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.open{position:absolute;left:20px;top:20px;background:var(--paper);padding:10px 14px;display:flex;gap:9px;align-items:center;font-weight:700;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#999}.dot.on{background:#2e9b57}
+.label{position:absolute;right:20px;bottom:20px;background:var(--paper);padding:14px 16px;max-width:240px;border:2px solid var(--ink)}
+.label b{display:block;font-family:'Big Shoulders Stencil Display';font-size:22px}
+/* CRATE 3D */
+.crate{background:var(--ink);color:var(--paper)}
+.cStage{height:260vh;position:relative}
+.cSticky{position:sticky;top:58px;height:calc(100vh - 58px);display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:4vw;padding:0 4vw;overflow:hidden}
+.cSticky h2{font-size:clamp(52px,6.4vw,110px);color:var(--kraft)}
+.cSticky p{margin-top:18px;font-size:17px;line-height:1.6;opacity:.85;max-width:430px}
+.steps3{display:grid;gap:8px;margin-top:22px}
+.steps3 div{display:flex;gap:12px;align-items:center;opacity:.35;transition:opacity .4s}.steps3 div.on{opacity:1}
+.steps3 i{font-style:normal;width:28px;height:28px;border:2px solid var(--kraft);display:grid;place-items:center;font-family:'Space Mono';font-size:12px}
+#crate{width:100%;height:min(80vh,700px);display:block}
+.cFall{display:none;width:100%;max-width:520px;aspect-ratio:1;object-fit:cover}
+.crate.no3d #crate{display:none}.crate.no3d .cFall{display:block}
+/* BREW BAR */
+section{padding:110px 4vw;scroll-margin-top:60px}
+h2.big{font-size:clamp(56px,7vw,120px)}
+.brew{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:46px;align-items:stretch}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{border:2px solid var(--ink);padding:20px;cursor:pointer;background:var(--paper);text-align:left;font:inherit;transition:background .2s}
+.m.on{background:var(--ink);color:var(--paper)}
+.m b{display:block;font-family:'Big Shoulders Stencil Display';font-size:30px}.m small{opacity:.7}
+.recipe{background:var(--teal);color:var(--paper);padding:34px;display:flex;flex-direction:column}
+.recipe h3{font-family:'Big Shoulders Stencil Display';font-size:46px;text-transform:uppercase}
+.recipe p{margin-top:12px;line-height:1.6;opacity:.9}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.gauge div{border:1px solid rgba(255,255,255,.3);padding:12px}.gauge small{display:block;opacity:.7}.gauge b{font-size:20px}
+.timer{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:16px}
+.timer .bar{flex:1;height:10px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}.timer .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--kraft);transition:width .25s linear}
+.timer button{background:var(--kraft);border:0;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+.fine{font-size:12px;opacity:.6;margin-top:12px}
+/* MENU as a packing list */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;border:2px solid var(--ink)}
+.col{border-right:2px solid var(--ink)}.col:last-child{border:0}
+.col .ph{aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink)}.col .ph img{width:100%;height:100%;object-fit:cover}
+.col h3{font-family:'Big Shoulders Stencil Display';font-size:34px;text-transform:uppercase;padding:18px 20px 6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px dashed var(--line)}
+.row b{font-weight:600}.row span{font-family:'Space Mono';font-size:11px;opacity:.6;text-align:right}
+/* SPACE */
+.space{background:var(--kraft)}
+.sgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;margin-top:46px}
+.sgrid .ph{border:3px solid var(--ink);overflow:hidden;min-height:420px}.sgrid .ph img{width:100%;height:100%;object-fit:cover}
+.form{background:var(--paper);border:3px solid var(--ink);padding:28px}
+.form h3{font-family:'Big Shoulders Stencil Display';font-size:38px;text-transform:uppercase}
+.seg{display:flex;border:2px solid var(--ink);margin-top:16px}.seg button{flex:1;background:none;border:0;padding:12px 6px;font:inherit;font-weight:600;cursor:pointer;border-right:2px solid var(--ink)}.seg button:last-child{border:0}.seg button.on{background:var(--ink);color:var(--paper)}
+.form label{display:block;margin-top:16px;font-size:13px;font-weight:600}
+.form input,.form select{width:100%;margin-top:6px;padding:13px;border:2px solid var(--ink);background:#fff;font:inherit}
+.form .btn{width:100%;margin-top:20px}
+/* EVENTS board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.note{background:#fff;padding:22px;border:2px solid var(--ink);transform:rotate(var(--r));box-shadow:6px 6px 0 var(--ink)}
+.note .pin{width:14px;height:14px;border-radius:50%;background:var(--red);margin:-30px auto 14px;border:2px solid var(--ink)}
+.note b{font-family:'Big Shoulders Stencil Display';font-size:28px;text-transform:uppercase;display:block}
+.note p{margin-top:8px;font-size:14px;line-height:1.5}
+/* VISIT */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:4vw;margin-top:40px}
+table{width:100%;border-collapse:collapse;margin-top:18px}td{padding:10px 0;border-bottom:1px dashed var(--line)}td:last-child{text-align:right;font-family:'Space Mono';font-size:13px}tr.today td{font-weight:700;color:var(--red)}
+.map{border:3px solid var(--ink);min-height:400px}.map iframe{width:100%;height:100%;min-height:400px;border:0;filter:sepia(.35)}
+footer{background:var(--ink);color:var(--paper);padding:34px 4vw 44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;opacity:.95}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .mbar{display:none}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:900px){
- .links{display:none}.bar{padding:11px 16px}.logo b{font-size:19px}.cta-top{padding:9px 13px;font-size:12px}
- .hero{grid-template-columns:1fr;padding:0 0 34px;min-height:0;gap:20px}
- .hero .hl{padding:0 20px;order:2}.heroPics,.heroArt{order:1}
- .heroPics{height:auto;aspect-ratio:4/3.3}.heroPics .a{width:100%;height:100%;border-radius:0}.heroPics .b{display:none}.badge{right:12px;bottom:14px}
- .heroArt{height:52vh;border-radius:0}
- .hero h1{font-size:42px;margin-top:10px}.lead{font-size:16px}.ctas .btn{flex:1 1 auto}
- .strip{grid-template-columns:1fr 1fr}.strip div{padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
- section{padding:70px 20px}
- .fStage{height:200vh}.fSticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:16px 20px 0;gap:4px;align-content:start}
- .fCanvas{height:46vh;order:-1}.fText p{font-size:15px;margin-top:8px}.fText ul{display:none}
- .menuGrid,.cards,.story,.visit{grid-template-columns:1fr}
- .gallery{margin:30px -20px 0;padding:0 20px 8px}.g{height:340px}
- .reveal{transform:translateY(12px);transition-duration:.45s}
- footer{padding-bottom:90px}
- .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
- .mbar a{padding:15px 6px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;border-right:1px solid var(--line)}
- .mbar a:last-child{background:var(--deep);color:var(--onDeep);border:none}
+ nav.l{display:none}header{padding:10px 14px}
+ .hero{grid-template-columns:1fr}.hr{order:-1;height:52vh}.label{display:none}
+ .hl{padding:34px 20px}.hl h1{font-size:74px}.hl p{font-size:16px}.manifest{grid-template-columns:1fr 1fr}
+ .cStage{height:220vh}.cSticky{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;padding:18px 20px 0;gap:6px}
+ #crate{height:46vh;order:-1}.cSticky h2{font-size:48px}.cSticky p{font-size:15px;margin-top:8px}.steps3{display:none}
+ section{padding:72px 20px}.brew,.sgrid,.visit{grid-template-columns:1fr}.menu{grid-template-columns:1fr}.col{border-right:0;border-bottom:2px solid var(--ink)}
+ .board{grid-template-columns:1fr 1fr}.sgrid .ph{min-height:260px}
+ .btn{flex:1}
+ footer{padding-bottom:96px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;inset:auto 0 0;z-index:50;background:var(--paper);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{padding:15px 4px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;border-right:2px solid var(--ink)}.mbar a:last-child{background:var(--red);color:#fff;border:0}
 }
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="#top"><b>Godaam</b><span><span >Coffee Co.</span></span></a><nav class="links"><a href="#menu"><span >Menu</span></a><a href="#feature"><span >Cube croissant</span></a><a href="#photos"><span >Photos</span></a><a href="#more"><span >Events</span></a><a href="#visit"><span >Visit</span></a></nav><div class="rt"><a class="cta-top" href="https://wa.me/918698060708?text=Hi%20Godaam%21%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener"><span >Book a table</span></a></div></div></header>
-<div class="hero" id="top"><div class="hl"><div class="kick"><span >Specialty coffee · Model Colony</span></div><h1><span >Specialty coffee, good food, <i>good people.</i></span></h1><p class="lead"><span >A coffee warehouse in Model Colony with all-day breakfast, pour-overs, a leafy courtyard and something happening most weekends. Dogs welcome.</span></p>
-<div class="chips"><span class="chip"><span class="dot" id="dot"></span><span id="openTxt">…</span></span><span class="chip"><span >🥐 All-day breakfast</span></span><span class="chip"><span >🐾 Pet friendly</span></span><span class="chip"><span >🎸 Gigs & workshops</span></span></div>
-<div class="ctas"><a class="btn dark" href="https://wa.me/918698060708?text=Hi%20Godaam%21%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener"><span >Book on WhatsApp</span></a><a class="btn" href="#menu"><span >See the menu</span></a><a class="btn" href="https://maps.google.com/?q=Godaam%20Speciality%20Coffee%20Model%20Colony%20Pune" target="_blank" rel="noopener"><span >Directions</span></a></div></div><div class="heroPics"><div class="a"><img src="img/breakfast.jpg" alt=""></div><div class="b"><img src="img/pourover.jpg" alt=""></div><div class="badge"><b >Open daily</b><span >8:30am – 10pm</span></div></div></div>
-<div class="strip"><div><small><span >Open</span></small><b><span >Every day, 8:30am – 10pm</span></b></div><div><small><span >Where</span></small><b><span >Model Colony, Pune</span></b></div><div><small><span >Good to know</span></small><b><span >Pets welcome</span></b></div><div><small><span >Call</span></small><b><span >+91 86980 60708</span></b></div></div>
-<section class="feat" id="feature"><div class="fStage" id="fStage"><div class="fSticky">
-<div class="fText"><div class="kick"><span >The cube croissant</span></div><h2><span >Laminated, square <i>and very photographed.</i></span></h2><p><span >Layers of butter and dough, baked into a cube. Scroll to spin it and see every layer.</span></p><ul><li><i class="ico">☕</i><span >Pour-overs on Origami and Kalita</span></li><li><i class="ico">🍳</i><span >Breakfast all day</span></li><li><i class="ico">🌿</i><span >Courtyard seating</span></li></ul></div>
-<div class="fCanvas" id="fCanvas"><img class="fFall" src="img/croissants.jpg" alt=""></div></div></div></section>
-<section id="menu"><div class="reveal"><div class="kick"><span >The menu</span></div><h2><span >Breakfast all day, <i>coffee all the time.</i></span></h2><p class="sub"><span >Simple food done well, with specialty coffee to go with it.</span></p></div><div class="menuGrid"><div class="mcol reveal"><div class="ph"><img src="img/breakfast.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >All-day breakfast</span></h3><div class="it"><b><span >Eggs & toast</span></b><p><span >Scrambled or fried, with buttered toast.</span></p></div><div class="it"><b><span >Egg akuri with salli</span></b><p><span >Parsi-style spiced scramble with potato straws.</span></p></div><div class="it"><b><span >Chutney sandwich</span></b><p><span >Grilled, with green chutney and chips.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/pourover.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >Coffee bar</span></h3><div class="it"><b><span >Pour-over</span></b><p><span >Origami and Kalita brews, made slowly.</span></p></div><div class="it"><b><span >Cappuccino & flat white</span></b><p><span >Classic espresso drinks, done right.</span></p></div><div class="it"><b><span >Coffee workshops</span></b> <em class=tag><span >events</span></em><p><span >Learn to brew at home.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/croissants.jpg" alt="" loading="lazy"></div><div class="in"><h3><span >Sweet side</span></h3><div class="it"><b><span >Cube croissants</span></b><p><span >Sweet and savoury fillings.</span></p></div><div class="it"><b><span >Croissants with fruit</span></b><p><span >Strawberry, banana and chocolate.</span></p></div><div class="it"><b><span >Chocolate pie</span></b><p><span >A slice with your cappuccino.</span></p></div><div class="it"><b><span >Crispy burger</span></b><p><span >For lunch, with chips and salad.</span></p></div></div></div></div><p class="fine"><span >Concept menu built from their Instagram. The real site would show the full menu and prices.</span></p></section>
-<section id="photos" class="tight"><div class="reveal"><div class="kick"><span >Inside the godaam</span></div><h2><span >Come for coffee, <i>stay all afternoon.</i></span></h2></div>
-<div class="gallery" id="gal"><figure class="g"><img src="img/breakfast.jpg" alt="" loading="lazy"><figcaption><span >Eggs, toast & a flat white</span></figcaption></figure><figure class="g"><img src="img/courtyard.jpg" alt="" loading="lazy"><figcaption><span >The courtyard</span></figcaption></figure><figure class="g"><img src="img/croissants.jpg" alt="" loading="lazy"><figcaption><span >The sweet side of Godaam</span></figcaption></figure><figure class="g"><img src="img/pourover.jpg" alt="" loading="lazy"><figcaption><span >Pour-over</span></figcaption></figure><figure class="g"><img src="img/cakecoffee.jpg" alt="" loading="lazy"><figcaption><span >Chocolate pie & cappuccino</span></figcaption></figure><figure class="g"><img src="img/burger.jpg" alt="" loading="lazy"><figcaption><span >Lunch</span></figcaption></figure></div><div class="hintRow"><span >Swipe or scroll sideways →</span><a href="https://www.instagram.com/godaamcoffeeco/" target="_blank" rel="noopener"><span >More on Instagram</span></a></div></section>
-<section class="exp" id="more"><div class="reveal"><div class="kick"><span >Community</span></div><h2><span >Gigs, workshops <i>&amp; good company.</i></span></h2><p class="sub"><span >Follow along on Instagram, or message to save a spot.</span></p></div><div class="cards"><div class="card reveal"><div class="ic">🎸</div><h3><span >Live gigs</span></h3><p><span >Music nights in the café.</span></p><small><span >Watch Instagram for dates</span></small></div><div class="card reveal"><div class="ic">☕</div><h3><span >Coffee workshops</span></h3><p><span >Learn brewing from the Godaam team.</span></p><small><span >Small groups</span></small></div><div class="card reveal"><div class="ic">🎨</div><h3><span >Workshops</span></h3><p><span >Art and craft sessions for the community.</span></p><small><span >Message to join</span></small></div><div class="card reveal"><div class="ic">🐶</div><h3><span >Pet friendly</span></h3><p><span >Bring your dog to the courtyard.</span></p><small><span >Water bowls ready</span></small></div></div></section>
-<section id="story"><div class="story"><div class="ph reveal"><img src="img/courtyard.jpg" alt=""></div><div class="reveal"><div class="kick"><span >Our story</span></div><h2><span >A warehouse <i>full of good things.</i></span></h2><p class="sub"><span >Godaam means warehouse. Ours is stocked with specialty coffee, all-day breakfast and a courtyard where people bring laptops, friends and dogs. The “Humans of Godaam” on Instagram are the best part.</span></p></div></div></section>
-<section id="visit" class="visitSec"><div class="reveal"><div class="kick"><span >Visit</span></div><h2><span >Find the <i>godaam.</i></span></h2></div>
-<div class="visit"><div class="reveal"><p class="big"><span >1120 Model Colony Road,<br>Shivajinagar, Pune 411016</span></p><p class="muted"><span >In the heart of Model Colony.</span></p><table class="hrs" id="hrs"></table>
-<div class="ctas"><a class="btn dark" href="https://maps.google.com/?q=Godaam%20Speciality%20Coffee%20Model%20Colony%20Pune" target="_blank" rel="noopener"><span >Get directions</span></a><a class="btn" href="https://wa.me/918698060708?text=Hi%20Godaam%21%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918698060708"><span >Call</span></a></div>
+<header>
+ <a class="logo" href="#top"><span class="box">G</span><b>GODAAM</b></a>
+ <nav class="l mono"><a href="#crate">Cube croissant</a><a href="#brew">Brew bar</a><a href="#menu">Menu</a><a href="#space">Work &amp; events</a><a href="#visit">Visit</a></nav>
+ <a class="book" href="#space">Book the space</a>
+</header>
+
+<div class="hero" id="top">
+ <div class="hl">
+  <span class="stamp rv">Pune’s first speciality coffee shop</span>
+  <h1 class="st rv">Stocked with <span>good coffee.</span></h1>
+  <p class="rv">Godaam means warehouse. Ours holds estate coffee from South India, brewed on Origami and Kalita, India’s first London-style cube croissants, and a room full of laptops, dogs and people who stayed longer than they planned.</p>
+  <div class="manifest mono rv"><div><small>Open</small><b>8:30am–10pm</b></div><div><small>Where</small><b>Model Colony</b></div><div><small>Cost for two</small><b>~₹700</b></div></div>
+  <div class="ctas rv"><a class="btn red" href="#space">Book a desk or event</a><a class="btn" href="#menu">See the menu</a><a class="btn dark" href="https://maps.google.com/?q=Godaam+Speciality+Coffee+Model+Colony+Pune" target="_blank" rel="noopener">Directions</a></div>
+ </div>
+ <div class="hr">
+  <img src="img/breakfast.jpg" alt="Eggs, toast and a flat white at Godaam">
+  <div class="open"><span class="dot" id="dot"></span><span id="st">…</span></div>
+  <div class="label mono"><b>Item 001</b>Eggs, toast &amp; a flat white. Breakfast runs all day.</div>
+ </div>
 </div>
-<div class="map reveal"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=Godaam%20Speciality%20Coffee%20Model%20Colony%20Pune&z=16&output=embed"></iframe></div></div></section>
-<footer><span>Godaam · <span >Model Colony, Pune</span> · <a href="https://www.instagram.com/godaamcoffeeco/">@godaamcoffeeco</a></span><span><span >Concept site by Aditya. Not the official site.</span> <span >Photos from @godaamcoffeeco.</span></span></footer>
-<nav class="mbar"><a href="tel:+918698060708"><span >Call</span></a><a href="https://maps.google.com/?q=Godaam%20Speciality%20Coffee%20Model%20Colony%20Pune" target="_blank" rel="noopener"><span >Directions</span></a><a href="https://wa.me/918698060708?text=Hi%20Godaam%21%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener"><span >Book a table</span></a></nav>
-<script>// Scroll-driven Three.js scenes. Each module: (T, scene, cam, col, M) => ({update(p,t)})
-window.MODS={
-// ---- Chafa: a bowl that fills with ingredients as you scroll
-bowl(T,scene,cam,col,M){
-  cam.position.set(0,4.2,7.2);cam.lookAt(0,.4,0);
-  const g=new T.Group();scene.add(g);
-  const pts=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;pts.push(new T.Vector2(Math.sin(a)*2.1+.05,-Math.cos(a)*1.25+1.25));}
-  const bowl=new T.Mesh(new T.LatheGeometry(pts,64),new T.MeshStandardMaterial({color:col('#f5efe6'),roughness:.45,side:T.DoubleSide}));g.add(bowl);
-  const rim=new T.Mesh(new T.TorusGeometry(2.15,.06,10,80),M('#2f8f5b',.4));rim.rotation.x=Math.PI/2;rim.position.y=1.25;g.add(rim);
-  const base=new T.Mesh(new T.CylinderGeometry(2,2,.05,64),M('#e9dfcf',.9));base.position.y=1.0;g.add(base);
-  const items=[];const kinds=[['#7fb069',.42,'avo'],['#f2d45c',.28,'egg'],['#e2533b',.22,'tom'],['#8b5e3c',.2,'seed'],['#c4e538',.3,'leaf'],['#ffffff',.26,'feta']];
-  for(let i=0;i<16;i++){const k=kinds[i%kinds.length];let geo=k[2]==='leaf'?new T.SphereGeometry(k[1],12,8):k[2]==='feta'?new T.BoxGeometry(k[1],k[1],k[1]):new T.SphereGeometry(k[1],16,12);
-    const m=new T.Mesh(geo,M(k[0],.5));if(k[2]==='avo'){m.scale.set(1.5,.5,.9);}if(k[2]==='leaf'){m.scale.set(1.6,.18,.9);}
-    const a=i*2.399,r=.25+Math.sqrt(i/16)*1.45;m.userData={tx:Math.cos(a)*r,tz:Math.sin(a)*r,ty:1.12+(i%3)*.12,d:i/16,rx:Math.random()*3};g.add(m);items.push(m);}
-  return{update(p,t){g.rotation.y=t*.15+p*2.2;items.forEach(m=>{const u=m.userData;const k=Math.max(0,Math.min(1,(p*1.25-u.d*.9)*3));m.visible=k>0;
-    m.position.set(u.tx,u.ty+(1-k)*4.5,u.tz);m.rotation.set(u.rx*(1-k),u.rx,0);});}};
-},
-// ---- Le Flamington: an entremet whose layers separate (exploded view) on scroll
-layers(T,scene,cam,col,M){
-  cam.position.set(0,4.4,10.5);cam.lookAt(0,2.1,0);
-  const g=new T.Group();scene.add(g);
-  const spec=[['#e9c27a',.22,1.55,'Shortbread'],['#6b3f2a',.55,1.5,'Chocolate mousse'],['#f1d49a',.38,1.1,'Sponge'],['#f29c2b',.18,1.0,'Yuzu gelée'],['#5b3a2a',.5,1.5,'Chocolate mousse'],['#efe3cc',.0,1.5,'Earl Grey chantilly']];
-  const L=[];let y=0;
-  spec.forEach((s,i)=>{let mesh;if(i===spec.length-1){mesh=new T.Group();for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const b=new T.Mesh(new T.SphereGeometry(.22,14,10),M(s[0],.55));b.scale.y=1.4;b.position.set(Math.cos(a)*1.25,.2,Math.sin(a)*1.25);mesh.add(b);}}
-   else{mesh=new T.Mesh(new T.CylinderGeometry(s[2],s[2],s[1],64),new T.MeshStandardMaterial({color:col(s[0]),roughness:i===3?.15:.6,metalness:0}));}
-   mesh.userData={y0:y+s[1]/2,i};g.add(mesh);L.push(mesh);y+=s[1];});
-  const gold=new T.Mesh(new T.CircleGeometry(1.9,48),new T.MeshStandardMaterial({color:col('#d9b25a'),metalness:.7,roughness:.35}));gold.rotation.x=-Math.PI/2;gold.position.y=-.01;g.add(gold);
-  return{update(p,t){g.rotation.y=t*.2+p*1.6;const e=Math.sin(Math.min(1,p*1.3)*Math.PI);L.forEach(m=>{m.position.y=m.userData.y0+m.userData.i*e*.55;});}};
-},
-// ---- Godaam: a cube croissant with laminated layers that rotates + splits
-cube(T,scene,cam,col,M){
-  cam.position.set(0,2.6,7.6);cam.lookAt(0,.2,0);
-  const g=new T.Group();scene.add(g);const N=9,S=2.2,h=S/N;const sl=[];
-  for(let i=0;i<N;i++){const c=i%2?'#e0a45a':'#f0c27e';const m=new T.Mesh(new T.BoxGeometry(S,h*.92,S),new T.MeshStandardMaterial({color:col(c),roughness:.6}));m.userData={y:-S/2+h*(i+.5),i};g.add(m);sl.push(m);}
-  const top=new T.Mesh(new T.BoxGeometry(S*1.01,.06,S*1.01),M('#b8732e',.5));g.add(top);
-  const sugar=[];for(let i=0;i<40;i++){const s=new T.Mesh(new T.BoxGeometry(.05,.05,.05),M('#ffffff',.3));s.position.set((Math.random()-.5)*S,S/2+.06,(Math.random()-.5)*S);g.add(s);sugar.push(s);}
-  return{update(p,t){g.rotation.y=t*.25+p*3.2;g.rotation.x=.35;const e=Math.sin(Math.min(1,p*1.2)*Math.PI)*.22;sl.forEach(m=>{m.position.y=m.userData.y+(m.userData.i-N/2)*e;});
-   top.position.y=S/2+.03+(N/2)*e;sugar.forEach(s=>s.position.y=S/2+.09+(N/2)*e);}};
-},
-// ---- Orchid: an orchid blooms in the cloud-forest mist
-orchid(T,scene,cam,col,M){
-  cam.position.set(0,0,7);cam.lookAt(0,0,0);
-  const g=new T.Group();scene.add(g);
-  const petalShape=new T.Shape();petalShape.moveTo(0,0);petalShape.bezierCurveTo(.9,.5,.8,1.9,0,2.3);petalShape.bezierCurveTo(-.8,1.9,-.9,.5,0,0);
-  const geo=new T.ShapeGeometry(petalShape,24);const P=[];
-  for(let i=0;i<5;i++){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:col(i===4?'#8f2f80':'#d77cc4'),roughness:.55,side:T.DoubleSide}));const piv=new T.Group();piv.rotation.z=[-.0,1.25,2.5,-1.25,-2.5][i];piv.add(m);g.add(piv);P.push(m);}
-  const lip=new T.Mesh(new T.SphereGeometry(.45,20,14),M('#b24fa0',.5));lip.scale.set(1,.8,.6);lip.position.set(0,-.35,.25);g.add(lip);
-  const core=new T.Mesh(new T.SphereGeometry(.22,16,12),M('#f7e27a',.4));core.position.z=.35;g.add(core);
-  const stem=new T.Mesh(new T.CylinderGeometry(.05,.07,6,8),M('#2f6b4f',.6));stem.position.set(0,-3.4,-.3);g.add(stem);
-  const mist=[];
-  return{update(p,t){const b=Math.min(1,p*1.5);P.forEach((m,i)=>{m.rotation.x=(1-b)*1.35;m.scale.setScalar(.35+b*.65);});g.rotation.z=Math.sin(t*.5)*.05;g.rotation.y=Math.sin(t*.3)*.2;
-}};
-},
-// ---- Sunrise: the sun rises over a rolling ocean as you scroll
-sun(T,scene,cam,col,M){
-  cam.position.set(0,1.5,8);cam.lookAt(0,1.6,-10);
-  const geo=new T.PlaneGeometry(140,70,90,45);geo.rotateX(-Math.PI/2);const sea=new T.Mesh(geo,new T.MeshStandardMaterial({color:col('#1d7f8c'),roughness:.35,metalness:.1,flatShading:true}));sea.position.z=-27;scene.add(sea);
-  const sun=new T.Mesh(new T.SphereGeometry(5,32,20),new T.MeshBasicMaterial({color:col('#ffb347')}));sun.position.set(0,-4,-60);scene.add(sun);
-  const glow=new T.Mesh(new T.CircleGeometry(11,48),new T.MeshBasicMaterial({color:col('#ffd9a0'),transparent:true,opacity:.35}));glow.position.copy(sun.position);glow.position.z-=.1;scene.add(glow);
-  const pos=geo.attributes.position;const base=pos.array.slice();
-  return{update(p,t){sun.position.y=-5+p*17;glow.position.y=sun.position.y;scene.background=null;
-   for(let i=0;i<pos.count;i++){const x=base[i*3],z=base[i*3+2];pos.array[i*3+1]=Math.sin(x*.35+t*1.1)*.22+Math.cos(z*.5+t)*.18;}pos.needsUpdate=true;geo.computeVertexNormals();}};
-},
-// ---- bread what what: a poppy-seed bagel that flips with scroll
-bagel(T,scene,cam,col,M){
-  cam.position.set(0,2.6,10.5);cam.lookAt(0,.3,0);
-  const g=new T.Group();scene.add(g);
-  const b=new T.Mesh(new T.TorusGeometry(1.5,.78,32,80),new T.MeshStandardMaterial({color:col('#d9954a'),roughness:.55}));b.scale.z=.8;g.add(b);
-  const seedM=M('#2a2320',.6);for(let i=0;i<220;i++){const u=Math.random()*Math.PI*2,v=Math.random()*Math.PI*.9-Math.PI*.45;const R=1.5,r=.79;
-   const x=(R+r*Math.cos(v))*Math.cos(u),y=(R+r*Math.cos(v))*Math.sin(u),z=r*Math.sin(v)*.8;if(z<0)continue;const s=new T.Mesh(new T.SphereGeometry(.035,6,4),seedM);s.position.set(x,y,z+.01);s.scale.set(1.3,.7,.7);s.rotation.z=u;g.add(s);}
-  g.rotation.x=-Math.PI/2.3;
-  return{update(p,t){g.rotation.z=t*.3;g.rotation.x=-Math.PI/2.3+p*Math.PI*2;g.position.y=Math.sin(p*Math.PI)*1.1;}};
-},
-// ---- Sloffee: low-poly Arenal volcano with drifting steam; camera orbits on scroll
-volcano(T,scene,cam,col,M){
-  const g=new T.Group();scene.add(g);
-  const v=new T.Mesh(new T.ConeGeometry(3,3.4,9,4,true),new T.MeshStandardMaterial({color:col('#6d6f63'),roughness:.9,flatShading:true}));v.position.y=1.7;g.add(v);
-  const ground=new T.Mesh(new T.CylinderGeometry(5.5,5.5,.3,24),new T.MeshStandardMaterial({color:col('#3d8b4f'),roughness:.9,flatShading:true}));ground.position.y=-.15;g.add(ground);
-  for(let i=0;i<22;i++){const a=i/22*Math.PI*2+Math.random()*.2,r=3.4+Math.random()*1.7;const t=new T.Mesh(new T.ConeGeometry(.3+Math.random()*.2,.9+Math.random()*.6,6),new T.MeshStandardMaterial({color:col(i%2?'#2f6b43':'#1f5134'),flatShading:true,roughness:.8}));t.position.set(Math.cos(a)*r,.5,Math.sin(a)*r);g.add(t);}
-  const steam=[];const sm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false});
-  for(let i=0;i<14;i++){const s=new T.Mesh(new T.SphereGeometry(.35,10,8),sm.clone());s.userData={o:i/14};g.add(s);steam.push(s);}
-  // a tiny sloth on a branch
-  const br=new T.Mesh(new T.CylinderGeometry(.05,.05,1.6,6),M('#4a3a2a',.8));br.rotation.z=Math.PI/2;br.position.set(3.6,1.6,1.2);g.add(br);
-  const sl=new T.Mesh(new T.SphereGeometry(.28,14,10),M('#8b6b4a',.8));sl.scale.set(1.2,.9,.9);sl.position.set(3.6,1.35,1.2);g.add(sl);
-  return{update(p,t){const a=-.6+p*2.4;cam.position.set(Math.sin(a)*14,3.6+p*1.4,Math.cos(a)*14);cam.lookAt(0,2,0);
-   steam.forEach(s=>{const k=(s.userData.o+t*.08)%1;s.position.set(Math.sin(k*6)*.3+k*1.2,3.5+k*2.6,0);s.scale.setScalar(.6+k*1.8);s.material.opacity=.55*(1-k);});}};
-},
-// ---- Cafe Social: plates arrive on the table as you scroll
-table(T,scene,cam,col,M){
-  cam.position.set(0,6,6.5);cam.lookAt(0,0,0);
-  const top=new T.Mesh(new T.CylinderGeometry(3,3,.2,64),M('#b77a45',.6));scene.add(top);
-  const leg=new T.Mesh(new T.CylinderGeometry(.25,.4,3,16),M('#7a4d2b',.6));leg.position.y=-1.6;scene.add(leg);
-  const dishes=[['#f2d45c'],['#e89a5b'],['#7fb069'],['#f5f0e8'],['#c0392b'],['#8b5e3c']];const P=[];
-  dishes.forEach((d,i)=>{const gp=new T.Group();const plate=new T.Mesh(new T.CylinderGeometry(.55,.45,.06,32),M('#ffffff',.3));gp.add(plate);
-   const food=new T.Mesh(new T.SphereGeometry(.32,20,12),M(d[0],.6));food.scale.y=.45;food.position.y=.1;gp.add(food);
-   const a=i/dishes.length*Math.PI*2;gp.userData={x:Math.cos(a)*1.9,z:Math.sin(a)*1.9,d:i/dishes.length};scene.add(gp);P.push(gp);});
-  const cup=new T.Mesh(new T.CylinderGeometry(.22,.18,.35,20),M('#2f7a4f',.4));cup.position.set(0,.28,0);scene.add(cup);
-  return{update(p,t){top.rotation.y=t*.1;P.forEach(gp=>{const u=gp.userData;const k=Math.max(0,Math.min(1,(p*1.3-u.d*.8)*3.5));gp.visible=k>0;gp.position.set(u.x*(0.4+.6*k),.12+(1-k)*3,u.z*(0.4+.6*k));});}};
-}
-};
-window.mount3D=function(holder,stage,modName,onReady){
- const small=matchMedia('(max-width:900px), (pointer:coarse)').matches;
- const c=document.createElement('canvas');try{if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))return;}catch(e){return;}
- const go=()=>{try{
-  const T=window.THREE;const renderer=new T.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
-  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);
-  scene.add(new T.HemisphereLight(0xfff6ea,0x55606a,.9));const d=new T.DirectionalLight(0xffffff,.85);d.position.set(4,7,5);scene.add(d);
-  const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.6)=>new T.MeshStandardMaterial({color:col(h),roughness:r});
-  const mod=window.MODS[modName](T,scene,cam,col,M);
-  holder.appendChild(renderer.domElement);
-  const size=()=>{const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
-  size();addEventListener('resize',size);mod.update(0,0);renderer.render(scene,cam);holder.classList.add('has3d');onReady&&onReady();
-  let vis=false,t=0,cur=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();}).observe(holder);
-  const prog=()=>{const r=stage.getBoundingClientRect();const span=Math.max(1,stage.offsetHeight-innerHeight);return stage.offsetHeight>innerHeight*1.2?Math.max(0,Math.min(1,-r.top/span)):Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));};
-  function loop(){if(!vis)return;t+=.016;cur+=(prog()-cur)*.1;mod.update(cur,t);renderer.render(scene,cam);requestAnimationFrame(loop);}
- }catch(e){console.warn('3D skipped',e);}};
- if(window.THREE)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=go;document.head.appendChild(s);}
-};
 
+<section class="crate" id="crate-sec" style="padding:0">
+ <div class="cStage" id="cStage"><div class="cSticky">
+  <div>
+   <div class="mono" style="color:var(--kraft)">Special delivery · Item 002</div>
+   <h2 class="st">India’s first cube <span style="color:var(--paper)">croissant.</span></h2>
+   <p>The London cube croissant, done in Pune for the first time. Scroll to open the crate.</p>
+   <div class="steps3" id="s3"><div class="on"><i>01</i>Crate arrives</div><div><i>02</i>Lid comes off</div><div><i>03</i>Laminated, layer after layer</div><div><i>04</i>Sweet or savoury filling</div></div>
+  </div>
+  <div style="display:grid;place-items:center"><canvas id="crate" aria-label="A crate opening to reveal a cube croissant"></canvas><img class="cFall" src="img/croissants.jpg" alt="Croissants at Godaam"></div>
+ </div></div>
+</section>
 
-(function(){
-const BI=false;let L='en';
-if(BI){document.querySelectorAll('[data-es]').forEach(e=>e.dataset.en=e.innerHTML);
- document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;document.documentElement.lang=L;
-  document.querySelectorAll('[data-es]').forEach(x=>x.innerHTML=x.dataset[L]);document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));hours();};}
-const H=[[510, 1320], [510, 1320], [510, 1320], [510, 1320], [510, 1320], [510, 1320], [510, 1320]];
-function fmt(m){const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm');}
-function hours(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
- const N=L==='es'?['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
- const closed=L==='es'?'Cerrado':'Closed';
- document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${N[i]}</td><td>${H[i]===1?(L==='es'?'Abierto':'Open'):H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):closed}</td></tr>`).join('');
- const t=H[d];if(t===1){document.getElementById('dot').classList.add('on');document.getElementById('openTxt').textContent=L==='es'?'Abierto hoy':'Open today';return;}if(t===null&&H.some(x=>x===1)){document.getElementById('openTxt').textContent=L==='es'?'Cerrado hoy':'Closed today';return;}const o=t&&m>=t[0]&&m<t[1];document.getElementById('dot').classList.toggle('on',!!o);
- let txt;if(o)txt=(L==='es'?'Abierto ahora · hasta ':'Open now · until ')+fmt(t[1]);
- else if(t&&m<t[0])txt=(L==='es'?'Abre hoy a las ':'Opens today ')+fmt(t[0]);
- else{let j=d,k=0;do{j=(j+1)%7;k++}while(!H[j]&&k<8);txt=(L==='es'?'Cerrado · abre ':'Closed · opens ')+(k===1?(L==='es'?'mañana ':'tomorrow '):N[j]+' ')+(H[j]?fmt(H[j][0]):'');}
- document.getElementById('openTxt').textContent=txt;}
-hours();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const gal=document.getElementById('gal');
-if(gal)gal.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const max=gal.scrollWidth-gal.clientWidth;if((e.deltaY>0&&gal.scrollLeft<max-2)||(e.deltaY<0&&gal.scrollLeft>2)){e.preventDefault();gal.scrollLeft+=e.deltaY;}}},{passive:false});
-if(false){const h=document.getElementById('heroArt');mount3D(h,h,'cube');}
-else{mount3D(document.getElementById('fCanvas'),document.getElementById('fStage'),'cube');}
-})();
+<section id="brew">
+ <div class="mono rv" style="color:var(--red)">The brew bar</div>
+ <h2 class="st big rv">Pick your <span style="color:var(--teal)">brew.</span></h2>
+ <p class="rv" style="max-width:560px;margin-top:14px;line-height:1.6">Tap a method to see how the Godaam baristas think about it, then start the timer and watch a brew play out. Great for first-timers who don’t know what to order.</p>
+ <div class="brew">
+  <div class="methods rv" id="methods">
+   <button class="m on" data-k="0"><b>Origami</b><small>Pour-over · bright &amp; clean</small></button>
+   <button class="m" data-k="1"><b>Kalita</b><small>Flat-bed pour-over · balanced</small></button>
+   <button class="m" data-k="2"><b>Espresso</b><small>House blend · on the rocks</small></button>
+   <button class="m" data-k="3"><b>Vietnamese</b><small>Strong, sweet, iced</small></button>
+  </div>
+  <div class="recipe rv" id="recipe"></div>
+ </div>
+ <p class="fine rv">Brewing numbers are a general guide for the concept. Godaam would set its own recipes and beans of the week.</p>
+</section>
+
+<section id="menu" style="padding-top:0">
+ <div class="mono rv" style="color:var(--red)">Packing list</div>
+ <h2 class="st big rv">What’s on the <span style="color:var(--teal)">shelves.</span></h2>
+ <div class="menu rv">
+  <div class="col"><div class="ph"><img src="img/breakfast.jpg" alt="" loading="lazy"></div><h3>All-day breakfast</h3>
+   <div class="row"><b>Eggs &amp; toast</b><span>Scrambled or fried</span></div><div class="row"><b>Granola bowl</b><span>Regular favourite</span></div><div class="row"><b>Green apple toastie</b><span>Sweet-savoury</span></div><div class="row"><b>Pita with falafel</b><span>Filling</span></div></div>
+  <div class="col"><div class="ph"><img src="img/burger.jpg" alt="" loading="lazy"></div><h3>Lunch &amp; plates</h3>
+   <div class="row"><b>Hand-rolled pasta</b><span>Made in-house</span></div><div class="row"><b>Roasted pumpkin feta salad</b><span>Light</span></div><div class="row"><b>Crispy burger</b><span>With chips</span></div><div class="row"><b>Peri peri potato wedges</b><span>To share</span></div></div>
+  <div class="col"><div class="ph"><img src="img/croissants.jpg" alt="" loading="lazy"></div><h3>Coffee &amp; bakes</h3>
+   <div class="row"><b>Pour-overs</b><span>Origami · Kalita</span></div><div class="row"><b>Vietnamese coffee</b><span>Iced</span></div><div class="row"><b>Spiced kairi kombucha</b><span>Not coffee</span></div><div class="row"><b>Cube croissants</b><span>Sweet &amp; savoury</span></div></div>
+ </div>
+ <p class="fine rv">Concept menu from reviews and Godaam’s Instagram. The live site would list prices, and Godaam could update it themselves.</p>
+</section>
+
+<section class="space" id="space">
+ <div class="mono rv" style="color:var(--red)">Work · meet · host</div>
+ <h2 class="st big rv">A godaam for <span style="color:var(--teal)">your plans.</span></h2>
+ <p class="rv" style="max-width:600px;margin-top:14px;line-height:1.6">Reviewers call it a superb co-working and event space. Right now the only way to book it is a DM. This form sends a complete enquiry to WhatsApp in one tap.</p>
+ <div class="sgrid">
+  <div class="ph rv"><img src="img/courtyard.jpg" alt="Godaam courtyard seating" loading="lazy"></div>
+  <div class="form rv">
+   <h3>Send an enquiry</h3>
+   <div class="seg" id="kind"><button class="on">Work day</button><button>Meeting</button><button>Workshop</button><button>Private event</button></div>
+   <label>Date<input type="date" id="edate"></label>
+   <label>How many people?<select id="eppl"><option>1–2</option><option selected>3–8</option><option>9–20</option><option>20+</option></select></label>
+   <label>Your name<input id="ename" placeholder="Name"></label>
+   <a class="btn red" id="esend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+   <p class="fine">Concept flow. It would go to Godaam’s number. For now it opens their listed number.</p>
+  </div>
+ </div>
+</section>
+
+<section id="events">
+ <div class="mono rv" style="color:var(--red)">Notice board</div>
+ <h2 class="st big rv">What’s <span style="color:var(--teal)">happening.</span></h2>
+ <p class="rv" style="max-width:560px;margin-top:14px;line-height:1.6">Events currently live on a separate Instagram page. Here they’d sit on the website, where people searching Google can actually find them.</p>
+ <div class="board">
+  <div class="note rv" style="--r:-2deg"><div class="pin"></div><b>Live gigs</b><p>Music nights in the café. Dates posted on the events page.</p></div>
+  <div class="note rv" style="--r:1.5deg"><div class="pin"></div><b>Coffee workshops</b><p>Learn to brew at home with the Godaam baristas.</p></div>
+  <div class="note rv" style="--r:-1deg"><div class="pin"></div><b>Community meetups</b><p>Small events, meetups and workshops in the space.</p></div>
+  <div class="note rv" style="--r:2deg"><div class="pin"></div><b>Dogs welcome</b><p>Pet-friendly, always. Water bowls are ready.</p></div>
+ </div>
+ <div class="ctas rv"><a class="btn dark" href="https://www.instagram.com/whats_happening_at_godaam/" target="_blank" rel="noopener">See this month’s events</a></div>
+</section>
+
+<section id="visit" style="background:var(--kraft)">
+ <div class="mono rv" style="color:var(--red)">Delivery address</div>
+ <h2 class="st big rv">1120 Model <span style="color:var(--teal)">Colony Rd.</span></h2>
+ <div class="visit">
+  <div class="rv"><p style="font-size:20px;line-height:1.5">1120 Model Colony Road, Shivajinagar, Pune 411016</p><table id="hrs"></table>
+   <div class="ctas"><a class="btn dark" href="https://maps.google.com/?q=Godaam+Speciality+Coffee+Model+Colony+Pune" target="_blank" rel="noopener">Directions</a><a class="btn" href="tel:+918698060708">Call</a><a class="btn" href="https://www.instagram.com/godaamcoffeeco/" target="_blank" rel="noopener">Instagram</a></div></div>
+  <div class="map rv"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=Godaam%20Speciality%20Coffee%20Model%20Colony%20Pune&z=16&output=embed"></iframe></div>
+ </div>
+</section>
+<footer><span>Godaam Speciality Coffee Co. · Model Colony, Pune · Photos from @godaamcoffeeco</span><span>Concept site by Aditya Chaturvedi. Not the official Godaam site.</span></footer>
+<nav class="mbar"><a href="tel:+918698060708">Call</a><a href="https://maps.google.com/?q=Godaam+Speciality+Coffee+Model+Colony+Pune" target="_blank" rel="noopener">Directions</a><a href="#space">Book space</a></nav>
+
+<script>
+const WA='918698060708';
+const f=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')};
+(function(){const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+hrs.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${N[i]}</td><td>8:30am – 10pm</td></tr>`).join('');const o=m>=510&&m<1320;dot.classList.toggle('on',o);st.textContent=o?'Open now · until 10pm':(m<510?'Opens today 8:30am':'Closed · opens 8:30am');})();
+// brew
+const B=[{h:'Origami',p:'A cone dripper with deep ribs that lets water flow fast, so the cup comes out bright and clean. Good for lighter, fruitier estate coffees.',g:[['Dose','15 g'],['Water','250 ml'],['Time','2:45']],s:165},
+{h:'Kalita',p:'A flat-bed dripper with three small holes. The water sits a little longer, so the cup is rounder and more balanced. A forgiving first pour-over.',g:[['Dose','16 g'],['Water','256 ml'],['Time','3:15']],s:195},
+{h:'Espresso',p:'Godaam’s house espresso blend. Try it “on the rocks”, the café’s own speciality: a short shot poured over ice.',g:[['Dose','18 g'],['Yield','36 g'],['Time','0:28']],s:28},
+{h:'Vietnamese',p:'Slow-dripped strong coffee over condensed milk, then ice. Sweet, dark and the drink reviewers keep naming as their highlight.',g:[['Coffee','Strong'],['Sweet','Condensed milk'],['Drip','~4:00']],s:240}];
+let tm,cur=0;function showB(k){cur=k;const b=B[k];recipe.innerHTML=`<div class="mono" style="opacity:.75">Method 0${+k+1}</div><h3>${b.h}</h3><p>${b.p}</p><div class="gauge">${b.g.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div><div class="timer"><div class="bar"><i id="tb"></i></div><span class="mono" id="tt">0:00</span><button id="go">Start brew</button></div>`;
+document.querySelectorAll('.m').forEach(m=>m.classList.toggle('on',m.dataset.k==k));go.onclick=()=>{clearInterval(tm);let t=0;const dur=b.s,speed=Math.max(1,dur/12);tm=setInterval(()=>{t+=speed;const p=Math.min(1,t/dur);tb.style.width=p*100+'%';const s=Math.round(p*dur);tt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(p>=1){clearInterval(tm);go.textContent='Enjoy ☕'}},100);};}
+methods.onclick=e=>{const b=e.target.closest('.m');if(b){clearInterval(tm);showB(b.dataset.k)}};showB(0);
+// enquiry
+let kind='Work day';document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#kind button').forEach(x=>x.classList.toggle('on',x===b));kind=b.textContent;eu()});
+[edate,eppl,ename].forEach(x=>x.oninput=eu);function eu(){const t=`Hi Godaam! Enquiry: ${kind}\nDate: ${edate.value||'TBC'}\nPeople: ${eppl.value}\nName: ${ename.value||''}`;esend.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}eu();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// 3D crate -> cube croissant
+(function(){const sec=document.getElementById('crate-sec');const small=matchMedia('(max-width:900px),(pointer:coarse)').matches;try{const c=document.createElement('canvas');if(!(c.getContext('webgl')))throw 0}catch(e){sec.classList.add('no3d');return}
+const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onerror=()=>sec.classList.add('no3d');s.onload=()=>{try{
+const T=THREE,cv=document.getElementById('crate');const r=new T.WebGLRenderer({canvas:cv,antialias:!small,alpha:true});r.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio));r.outputEncoding=T.sRGBEncoding;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,60);cam.position.set(7,6.8,10);cam.lookAt(0,1,0);
+sc.add(new T.HemisphereLight(0xfff3dd,0x333333,.85));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(4,8,3);sc.add(dl);
+const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.7)=>new T.MeshStandardMaterial({color:col(h),roughness:r});
+const wood=M('#b98a55',.85),wood2=M('#9c7042',.85);
+const crate=new T.Group();sc.add(crate);const S=3.2,th=.18;
+// 4 walls made of planks
+function wall(){const g=new T.Group();for(let i=0;i<4;i++){const p=new T.Mesh(new T.BoxGeometry(S,S/4-.05,th),i%2?wood:wood2);p.position.y=-S/2+S/8+i*S/4;g.add(p);}const br=new T.Mesh(new T.BoxGeometry(S*1.1,.16,th*1.2),wood2);br.rotation.z=.75;g.add(br);return g;}
+const walls=[],hinges=[],wallMeshes=[];for(let i=0;i<4;i++){const piv=new T.Group();const hg=new T.Group();const w=wall();w.position.set(0,S/2,0);hg.add(w);piv.add(hg);hinges.push(hg);wallMeshes.push(w);const a=i*Math.PI/2;piv.position.set(Math.sin(a)*S/2,0,Math.cos(a)*S/2);piv.rotation.y=a;crate.add(piv);walls.push(piv);}
+const floor=new T.Mesh(new T.BoxGeometry(S,th,S),wood2);floor.position.y=th/2;crate.add(floor);
+const lid=new T.Group();for(let i=0;i<4;i++){const p=new T.Mesh(new T.BoxGeometry(S+.2,th,S/4-.04),i%2?wood:wood2);p.position.z=-S/2+S/8+i*S/4;lid.add(p);}lid.position.y=S+th/2;crate.add(lid);
+// stencil label on front
+const cnv=document.createElement('canvas');cnv.width=512;cnv.height=256;const x=cnv.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.fillRect(0,0,512,256);x.fillStyle='#1d1b18';x.font='900 96px Impact,sans-serif';x.textAlign='center';x.fillText('GODAAM',256,120);x.font='bold 40px monospace';x.fillText('FRAGILE · 001',256,190);
+const lab=new T.Mesh(new T.PlaneGeometry(2.2,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(cnv),transparent:true}));lab.position.set(0,S/2,th/2+.01);wallMeshes[0].add(lab);
+// cube croissant
+const cube=new T.Group();const N=8,C=1.5,h=C/N;for(let i=0;i<N;i++){const m=new T.Mesh(new T.BoxGeometry(C,h*.9,C),M(i%2?'#d9953f':'#f0c27a',.55));m.userData.y=h*(i+.5);cube.add(m);}
+const top=new T.Mesh(new T.BoxGeometry(C*1.02,.06,C*1.02),M('#a8621f',.45));cube.add(top);
+const filling=new T.Mesh(new T.SphereGeometry(.34,20,14),M('#5a2e1a',.35));filling.scale.y=.5;cube.add(filling);
+cube.position.y=th;crate.add(cube);
+const size=()=>{const w=cv.clientWidth,hh=cv.clientHeight;r.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const stage=document.getElementById('cStage'),steps=[...document.querySelectorAll('#s3 div')];
+const prog=()=>{const rr=stage.getBoundingClientRect();return Math.max(0,Math.min(1,-rr.top/(stage.offsetHeight-innerHeight)))};
+let vis=false,t=0,p=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(cv);
+const cl=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+function loop(){if(!vis)return;t+=.016;p+=(prog()-p)*.1;
+ const lidP=cl(p,.08,.3);lid.position.y=S+th/2+lidP*3;lid.rotation.z=lidP*.9;lid.position.x=lidP*2.6;
+ const wallP=cl(p,.3,.55);hinges.forEach(h=>h.rotation.x=wallP*1.25);
+ const rise=cl(p,.5,.7);cube.position.y=th+rise*1.2;const split=Math.sin(cl(p,.68,1)*Math.PI)*.22;
+ cube.children.forEach(m=>{if(m.userData.y!==undefined)m.position.y=m.userData.y+(m.userData.y/C-.5)*split*N*.5});
+ top.position.y=C+.03+split*N*.25;filling.position.y=C/2;filling.visible=p>.8;filling.scale.setScalar(p>.8?1:0.001);
+ cube.rotation.y=t*.3+p*3;crate.rotation.y=-.3+p*.6;
+ steps.forEach((s,i)=>s.classList.toggle('on',p>=[0,.1,.5,.8][i]));
+ r.render(sc,cam);requestAnimationFrame(loop);}
+r.render(sc,cam);
+}catch(e){console.warn(e);sec.classList.add('no3d')}};document.head.appendChild(s);})();
 </script>
-</body></html>
+</body>
+</html>
