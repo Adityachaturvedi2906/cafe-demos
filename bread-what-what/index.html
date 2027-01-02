@@ -2,124 +2,279 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bread what what · Puerto Viejo</title>
-<meta name="description" content="bread what what, Puerto Viejo de Talamanca. Vegan gallo pinto, Caribbean bagels, banana waffles and big smoothies.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>bread what what · Bagels, brunch &amp; coffee · Puerto Viejo</title>
+<meta name="description" content="bread what what, Puerto Viejo de Talamanca. Bagels, French toast, vegan gallo pinto, layered lattes and happy hour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--teal:#00a8a8;--lime:#c4e538;--mango:#ffb627;--hib:#ff4f79;--ink:#18242a;--cream:#fffaf0}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Rubik',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.F{font-family:'Bagel Fat One',cursive}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw}
-nav b{font:400 26px 'Bagel Fat One';color:var(--hib)}
-.lang{display:flex;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden}
-.lang button{background:none;border:none;padding:6px 12px;font:800 12px 'Rubik';cursor:pointer}
-.lang button.on{background:var(--ink);color:#fff}
-.hero{padding:4vh 5vw 8vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-.hero h1{font:400 clamp(60px,10vw,160px)/.85 'Bagel Fat One';color:var(--ink)}
-.hero h1 span{display:inline-block;color:var(--teal);animation:wob 2s ease-in-out infinite}
-.hero h1 span:nth-child(2){color:var(--hib);animation-delay:.3s}
-@keyframes wob{50%{transform:rotate(-6deg) translateY(-6px)}}
-.hero p{margin-top:16px;font-size:18px;max-width:420px;line-height:1.5}
-.bagelZone{display:flex;flex-direction:column;align-items:center}
-.bagel{width:min(320px,70vw);cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.reveal{margin-top:16px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 20px;text-align:center;min-height:86px;box-shadow:6px 6px 0 var(--ink);max-width:340px}
-.reveal b{display:block;font:400 26px 'Bagel Fat One';color:var(--hib)}
-.blend{background:var(--teal);color:#fff;margin:0 3vw;border-radius:36px;padding:60px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-.blend h2{font:400 clamp(40px,5.5vw,76px)/.95 'Bagel Fat One'}
-.picker{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.picker button{border:3px solid #fff;background:transparent;color:#fff;padding:10px 16px;border-radius:99px;font:800 15px 'Rubik';cursor:pointer}
-.picker button.on{background:#fff;color:var(--teal)}
-.blender{display:flex;flex-direction:column;align-items:center}
-.jar{width:170px;height:240px;border:6px solid #fff;border-top:none;border-radius:0 0 40px 40px;position:relative;overflow:hidden;background:rgba(255,255,255,.15)}
-.liq{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .2s,background .4s}
-.chunk{position:absolute;width:26px;height:26px;border-radius:6px}
-.hold{margin-top:20px;background:var(--mango);border:none;color:var(--ink);padding:16px 26px;border-radius:99px;font:800 17px 'Rubik';cursor:pointer;user-select:none;touch-action:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}
-.hold:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.blendTxt{margin-top:12px;font-weight:600;min-height:22px}
-section{padding:90px 5vw}
-h2.t{font:400 clamp(40px,5.5vw,76px)/.95 'Bagel Fat One'}
-.k{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--hib);margin-bottom:10px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:26px}
-.day{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 6px;text-align:center}
-.day b{display:block;font:400 20px 'Bagel Fat One'}
-.day small{font-size:12px}
-.day.off{background:#eee;opacity:.6}
-.day.today{background:var(--lime)}
-.btn{display:inline-block;margin-top:18px;background:var(--hib);color:#fff;padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:800;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-footer{padding:30px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#5d6b70}
-@media(max-width:820px){.hero,.blend{grid-template-columns:1fr}.hero h1{font-size:68px}.days{grid-template-columns:repeat(4,1fr)}section{padding:64px 20px}.blend{padding:44px 22px}}
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--r:99px;--heroR:32px;--dw:400;--bg:#fffaf0;--bgGlass:rgba(255,250,240,.92);--ink:#18242a;--line:#efe4d0;--card:#ffffff;--soft:#ffe9c2;--deep:#00898a;--onDeep:#fffaf0;--deepText:#18242a;--accent:#ff4f79;--accent2:#ffd166;--artBg:#ffe9c2}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}figure{margin:0}img{display:block}
+h1,h2,h3,.big,.logo b{font-family:'Bagel Fat One',cursive}
+header{position:sticky;top:0;z-index:30;background:var(--bgGlass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 6vw}
+.logo{text-decoration:none;line-height:1.05}.logo b{display:block;font-size:22px;font-weight:var(--dw)}.logo span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+.links{display:flex;gap:22px;font-size:14px}.links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1}
+.rt{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1.5px solid var(--deep);border-radius:99px;overflow:hidden}.lang button{background:none;border:none;padding:6px 10px;font:600 12px inherit;cursor:pointer;color:var(--deep);font-family:inherit}.lang button.on{background:var(--deep);color:var(--onDeep)}
+.cta-top{background:var(--deep);color:var(--onDeep);text-decoration:none;padding:10px 17px;font-size:13px;font-weight:600;border-radius:var(--r)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vh 6vw;min-height:calc(100vh - 66px)}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hero h1{font-size:clamp(46px,6.2vw,92px);line-height:1;margin-top:16px;font-weight:var(--dw);color:var(--deepText)}
+h1 i,h2 i{font-style:italic}
+.lead{margin-top:20px;font-size:18px;line-height:1.6;opacity:.85;max-width:480px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}.dot.on{background:#2e9b57;box-shadow:0 0 0 4px rgba(46,155,87,.15)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:var(--r);border:1.5px solid var(--deep);text-decoration:none;font-size:14px;font-weight:600;color:var(--deepText);background:transparent}
+.btn.dark{background:var(--deep);color:var(--onDeep)}
+.heroPics{position:relative;height:min(76vh,640px)}
+.heroPics .a{position:absolute;right:0;top:0;width:76%;height:84%;border-radius:var(--heroR);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.16)}
+.heroPics .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:16px;overflow:hidden;border:8px solid var(--bg);box-shadow:0 20px 40px rgba(0,0,0,.16)}
+.heroPics img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:16px;bottom:20%;background:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.12)}.badge b{display:block;font-size:15px}
+.heroArt{position:relative;height:min(74vh,620px);border-radius:var(--heroR);overflow:hidden;background:var(--artBg)}
+.heroArt canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fallbackArt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px}
+.heroArt.has3d .fallbackArt{display:none}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);color:var(--onDeep)}
+.strip div{padding:22px 3vw;border-right:1px solid rgba(255,255,255,.14)}.strip div:last-child{border:none}
+.strip small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:5px}.strip b{font-size:17px;font-weight:600}
+section{padding:110px 6vw;scroll-margin-top:70px}section.tight{padding-top:0}
+h2{font-size:clamp(36px,4.8vw,64px);line-height:1.03;font-weight:var(--dw);color:var(--deepText)}
+.sub{margin-top:14px;opacity:.8;font-size:17px;line-height:1.6;max-width:580px}
+.feat{background:var(--soft);padding:0}
+.fStage{height:220vh;position:relative}
+.fSticky{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:0 6vw;overflow:hidden}
+.fCanvas{position:relative;height:min(76vh,660px);width:100%}
+.fCanvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fFall{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:var(--heroR)}
+.fCanvas.has3d .fFall{display:none}
+.fText p{margin-top:16px;font-size:17px;line-height:1.65;opacity:.85;max-width:440px}
+.fText ul{list-style:none;margin-top:22px;display:grid;gap:10px}.fText li{display:flex;gap:10px;align-items:center;font-size:15px}
+.fText li .ico{font-style:normal;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.mcol{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05);border:1px solid var(--line)}
+.mcol .ph{height:220px}.mcol .ph img{width:100%;height:100%;object-fit:cover}
+.ph.art{display:flex;align-items:center;justify-content:center;font-size:80px}
+.mcol .in{padding:22px 24px 12px}.mcol h3{font-size:25px;font-weight:var(--dw);color:var(--deepText)}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}.it:last-child{border:none}.it b{font-weight:600;font-size:16px}
+.it p{font-size:14px;opacity:.7;margin-top:2px;line-height:1.45}
+.tag{display:inline-block;margin-left:6px;font-size:11px;font-style:normal;padding:2px 8px;border-radius:99px;background:var(--soft);vertical-align:2px}
+.fine{font-size:13px;opacity:.6;margin-top:16px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -6vw 0;padding:0 6vw 10px;scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
+.g{flex:0 0 min(380px,74vw);height:440px;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start}
+.g img{width:100%;height:100%;object-fit:cover}
+.g figcaption{position:absolute;left:14px;bottom:14px;background:var(--bgGlass);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:500}
+.hintRow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;opacity:.65;gap:10px;flex-wrap:wrap}
+.exp{background:var(--deep);color:var(--onDeep)}.exp h2{color:var(--onDeep)}.exp .kick{color:var(--accent2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px}
+.card .ic{font-size:30px}.card h3{font-size:23px;margin:14px 0 8px;font-weight:var(--dw)}.card p{font-size:15px;line-height:1.55;opacity:.85}
+.card small{display:block;margin-top:14px;color:var(--accent2);font-size:13px}
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:center}
+.story .ph{border-radius:var(--heroR);overflow:hidden;aspect-ratio:4/5}.story .ph img{width:100%;height:100%;object-fit:cover}
+.story .ph.art{font-size:110px}
+.story blockquote{font-family:'Bagel Fat One',cursive;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.4;margin-top:24px;color:var(--deepText)}
+.story cite{display:block;margin-top:12px;font-style:normal;font-size:13px;opacity:.6;letter-spacing:1px}
+.note{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.visitSec{background:var(--card)}
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;margin-top:40px}
+.big{font-size:28px;line-height:1.25;color:var(--deepText)}.muted{opacity:.65;margin-top:8px;font-size:15px}
+.hrs{width:100%;border-collapse:collapse;margin-top:18px}.hrs td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.hrs td:last-child{text-align:right}.hrs tr.today td{font-weight:700}
+.map{min-height:380px;border-radius:20px;overflow:hidden;background:var(--soft)}.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.7)}
+footer{padding:40px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;opacity:.75}
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .links{display:none}.bar{padding:11px 16px}.logo b{font-size:19px}.cta-top{padding:9px 13px;font-size:12px}
+ .hero{grid-template-columns:1fr;padding:0 0 34px;min-height:0;gap:20px}
+ .hero .hl{padding:0 20px;order:2}.heroPics,.heroArt{order:1}
+ .heroPics{height:auto;aspect-ratio:4/3.3}.heroPics .a{width:100%;height:100%;border-radius:0}.heroPics .b{display:none}.badge{right:12px;bottom:14px}
+ .heroArt{height:52vh;border-radius:0}
+ .hero h1{font-size:42px;margin-top:10px}.lead{font-size:16px}.ctas .btn{flex:1 1 auto}
+ .strip{grid-template-columns:1fr 1fr}.strip div{padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+ section{padding:70px 20px}
+ .fStage{height:200vh}.fSticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:16px 20px 0;gap:4px;align-content:start}
+ .fCanvas{height:46vh;order:-1}.fText p{font-size:15px;margin-top:8px}.fText ul{display:none}
+ .menuGrid,.cards,.story,.visit{grid-template-columns:1fr}
+ .gallery{margin:30px -20px 0;padding:0 20px 8px}.g{height:340px}
+ .reveal{transform:translateY(12px);transition-duration:.45s}
+ footer{padding-bottom:90px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{padding:15px 6px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;border-right:1px solid var(--line)}
+ .mbar a:last-child{background:var(--deep);color:var(--onDeep);border:none}
+}
 </style>
 </head>
 <body>
-<nav><b>bread what what</b><div class="lang"><button class="on" data-l="en">EN</button><button data-l="es">ES</button></div></nav>
-
-<div class="hero">
- <div>
-  <h1><span>bread</span><br><span>what</span><br>what?!</h1>
-  <p data-es="Desayuno caribeño, bagels y batidos enormes en Puerto Viejo. El gallo pinto vegano del que todos hablan.">Caribbean breakfast, bagels and huge smoothies in Puerto Viejo. Home of the vegan gallo pinto everyone talks about.</p>
- </div>
- <div class="bagelZone">
-  <svg class="bagel" id="bagel" viewBox="0 0 200 200">
-   <defs><radialGradient id="bg" cx="40%" cy="35%"><stop offset="0" stop-color="#f3c27a"/><stop offset="1" stop-color="#c37a35"/></radialGradient></defs>
-   <circle cx="100" cy="100" r="88" fill="url(#bg)" stroke="#18242a" stroke-width="6"/>
-   <circle cx="100" cy="100" r="28" fill="#fffaf0" stroke="#18242a" stroke-width="6"/>
-   <g fill="#fffaf0"><ellipse cx="60" cy="55" rx="5" ry="2.5" transform="rotate(30 60 55)"/><ellipse cx="140" cy="60" rx="5" ry="2.5" transform="rotate(-20 140 60)"/><ellipse cx="150" cy="120" rx="5" ry="2.5"/><ellipse cx="70" cy="150" rx="5" ry="2.5" transform="rotate(50 70 150)"/><ellipse cx="45" cy="105" rx="5" ry="2.5" transform="rotate(80 45 105)"/><ellipse cx="115" cy="160" rx="5" ry="2.5" transform="rotate(10 115 160)"/></g>
-  </svg>
-  <div class="reveal" id="reveal"><span data-es="¡Toque el bagel para lanzarlo!">Tap the bagel to flip it!</span></div>
- </div>
+<header><div class="bar"><a class="logo" href="#top"><b>bread what what</b><span><span data-es="Puerto Viejo" >Puerto Viejo</span></span></a><nav class="links"><a href="#menu"><span data-es="Menú" >Menu</span></a><a href="#photos"><span data-es="Fotos" >Photos</span></a><a href="#more"><span data-es="Happy hour" >Happy hour</span></a><a href="#visit"><span data-es="Visítenos" >Visit</span></a></nav><div class="rt"><div class="lang"><button class="on" data-l="en">EN</button><button data-l="es">ES</button></div><a class="cta-top" href="https://wa.me/50688148984?text=Hi%20bread%20what%20what%21%20Quick%20question%3A" target="_blank" rel="noopener"><span data-es="WhatsApp" >WhatsApp</span></a></div></div></header>
+<div class="hero" id="top"><div class="hl"><div class="kick"><span data-es="Bagels · Brunch · Café" >Bagels · Brunch · Coffee</span></div><h1><span data-es="bread what what?!" >bread what what?!</span></h1><p class="lead"><span data-es="Brunch caribeño y bagels de verdad en Puerto Viejo. Bagels de salmón, tostadas francesas con fruta fresca, gallo pinto vegano y lattes en capas, y happy hour más tarde." >Caribbean brunch and proper bagels in Puerto Viejo. Salmon bagels, French toast with fresh fruit, vegan gallo pinto and layered lattes, plus happy hour later on.</span></p>
+<div class="chips"><span class="chip"><span class="dot" id="dot"></span><span id="openTxt">…</span></span><span class="chip"><span data-es="🥯 Bagels" >🥯 Bagels</span></span><span class="chip"><span data-es="🌱 Opciones veganas" >🌱 Vegan options</span></span><span class="chip"><span data-es="🍹 Happy hour" >🍹 Happy hour</span></span></div>
+<div class="ctas"><a class="btn dark" href="https://wa.me/50688148984?text=Hi%20bread%20what%20what%21%20Quick%20question%3A" target="_blank" rel="noopener"><span data-es="Escríbanos por WhatsApp" >Message on WhatsApp</span></a><a class="btn" href="#menu"><span data-es="Ver el menú" >See the menu</span></a><a class="btn" href="https://maps.google.com/?q=bread%20what%20what%20Puerto%20Viejo%20Costa%20Rica" target="_blank" rel="noopener"><span data-es="Cómo llegar" >Directions</span></a></div></div><div class="heroPics"><div class="a"><img src="img/salmonbagel.jpg" alt=""></div><div class="b"><img src="img/latte.jpg" alt=""></div><div class="badge"><b data-es="Cerrado los martes" >Closed Tuesdays</b><span data-es="Abierto el resto de la semana" >Open the rest of the week</span></div></div></div>
+<div class="strip"><div><small><span data-es="Horario" >Open</span></small><b><span data-es="Miércoles – Lunes" >Wed – Mon</span></b></div><div><small><span data-es="Cerrado" >Closed</span></small><b><span data-es="Martes" >Tuesdays</span></b></div><div><small><span data-es="Dónde" >Where</span></small><b><span data-es="Puerto Viejo" >Puerto Viejo</span></b></div><div><small><span data-es="WhatsApp" >WhatsApp</span></small><b><span data-es="+506 8814 8984" >+506 8814 8984</span></b></div></div>
+<section class="feat" id="feature"><div class="fStage" id="fStage"><div class="fSticky">
+<div class="fText"><div class="kick"><span data-es="El bagel" >The bagel</span></div><h2><span data-es="Déle vuelta. &lt;i&gt;Y cómaselo.&lt;/i&gt;" >Flip it. <i>Then eat it.</i></span></h2><p><span data-es="Semillas de amapola arriba, suave por dentro y bien tostado. Desplácese para darle vuelta." >Poppy seeds on top, soft inside, toasted just right. Scroll to flip one.</span></p><ul><li><i class="ico">🥯</i><span data-es="Bagels todos los días" >Bagels every day</span></li><li><i class="ico">🍓</i><span data-es="Fruta tropical fresca" >Fresh tropical fruit</span></li><li><i class="ico">☕</i><span data-es="Lattes en capas" >Layered lattes</span></li></ul></div>
+<div class="fCanvas" id="fCanvas"><img class="fFall" src="img/bagel.jpg" alt=""></div></div></div></section>
+<section id="menu"><div class="reveal"><div class="kick"><span data-es="El menú" >The menu</span></div><h2><span data-es="Bagels, brunch &lt;i&gt;y más.&lt;/i&gt;" >Bagels, brunch <i>&amp; more.</i></span></h2><p class="sub"><span data-es="Todo viene con un poco de fruta y mucho color." >Everything comes with a little fruit and a lot of colour.</span></p></div><div class="menuGrid"><div class="mcol reveal"><div class="ph"><img src="img/salmonbagel.jpg" alt="" loading="lazy"></div><div class="in"><h3><span data-es="Bagels" >Bagels</span></h3><div class="it"><b><span data-es="Bagel de salmón" >Salmon bagel</span></b><p><span data-es="Salmón, aguacate, lechuga y cebolla encurtida." >Salmon, avocado, lettuce and pickled onion.</span></p></div><div class="it"><b><span data-es="Bagel de desayuno" >Breakfast bagel</span></b><p><span data-es="Huevo, espinaca y queso en bagel de amapola." >Egg, spinach and cheese on a poppy-seed bagel.</span></p></div><div class="it"><b><span data-es="Atún o pollo" >Tuna or chicken</span></b><p><span data-es="¿Este o aquel? Usted elige." >This or that? You pick.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/frenchtoast.jpg" alt="" loading="lazy"></div><div class="in"><h3><span data-es="Platos de brunch" >Brunch plates</span></h3><div class="it"><b><span data-es="Tostadas francesas" >French toast</span></b><p><span data-es="Con fresas, fruta y sirope." >With strawberries, fruit and syrup.</span></p></div><div class="it"><b><span data-es="Gallo pinto vegano" >Vegan gallo pinto</span></b> <em class=tag><span data-es="vegano" >vegan</span></em><p><span data-es="Un clásico caribeño, versión vegana." >A Caribbean classic, made vegan.</span></p></div><div class="it"><b><span data-es="Arroz con pollo" >Arroz con pollo</span></b> <em class=tag><span data-es="nuevo" >new</span></em><p><span data-es="En el nuevo menú." >On the new menu.</span></p></div></div></div><div class="mcol reveal"><div class="ph"><img src="img/latte.jpg" alt="" loading="lazy"></div><div class="in"><h3><span data-es="Café y bebidas" >Coffee & drinks</span></h3><div class="it"><b><span data-es="Latte en capas" >Layered latte</span></b><p><span data-es="Hecho con amor, literalmente." >Made with love, literally.</span></p></div><div class="it"><b><span data-es="Batidos" >Smoothies</span></b><p><span data-es="Tropicales y frescos." >Tropical and fresh.</span></p></div><div class="it"><b><span data-es="Happy hour" >Happy hour</span></b><p><span data-es="Cervezas, cócteles y shots." >Beers, cocktails and shots.</span></p></div></div></div></div><p class="fine"><span data-es="Menú de muestra basado en su Instagram. El sitio real mostraría el menú completo y los precios." >Concept menu built from their Instagram. The real site would show the full menu and prices.</span></p></section>
+<section id="photos" class="tight"><div class="reveal"><div class="kick"><span data-es="Desde la cocina" >From the kitchen</span></div><h2><span data-es="Brillante, fresco &lt;i&gt;y muy caribeño.&lt;/i&gt;" >Bright, fresh <i>&amp; very Caribbean.</i></span></h2></div>
+<div class="gallery" id="gal"><figure class="g"><img src="img/salmonbagel.jpg" alt="" loading="lazy"><figcaption><span data-es="Bagel de salmón" >Salmon bagel</span></figcaption></figure><figure class="g"><img src="img/frenchtoast.jpg" alt="" loading="lazy"><figcaption><span data-es="Tostadas francesas" >French toast</span></figcaption></figure><figure class="g"><img src="img/bagel.jpg" alt="" loading="lazy"><figcaption><span data-es="Bagel de desayuno" >Breakfast bagel</span></figcaption></figure><figure class="g"><img src="img/latte.jpg" alt="" loading="lazy"><figcaption><span data-es="Latte en capas" >Layered latte</span></figcaption></figure></div><div class="hintRow"><span data-es="Deslice hacia un lado →" >Swipe or scroll sideways →</span><a href="https://www.instagram.com/breadwhatwhatcoffee/" target="_blank" rel="noopener"><span data-es="Más en Instagram" >More on Instagram</span></a></div></section>
+<section class="exp" id="more"><div class="reveal"><div class="kick"><span data-es="Después del brunch" >After brunch</span></div><h2><span data-es="Happy hour, cenas &lt;i&gt;y partidos.&lt;/i&gt;" >Happy hour, dinners <i>&amp; game days.</i></span></h2><p class="sub"><span data-es="Siga su Instagram para ver qué hay esta semana." >Follow on Instagram for what’s on this week.</span></p></div><div class="cards"><div class="card reveal"><div class="ic">🍹</div><h3><span data-es="Happy hour" >Happy hour</span></h3><p><span data-es="Bebidas y bocas por la tarde." >Drinks and snacks in the afternoon.</span></p></div><div class="card reveal"><div class="ic">📺</div><h3><span data-es="Partidos en pantalla" >Watch parties</span></h3><p><span data-es="Partidos grandes con cervezas, cócteles y shots." >Big games with beers, cocktails and shots.</span></p></div><div class="card reveal"><div class="ic">🍽️</div><h3><span data-es="Cenas" >Dinners</span></h3><p><span data-es="Noches de cena especiales." >Special dinner nights.</span></p><small><span data-es="Revise Instagram" >Check Instagram</span></small></div><div class="card reveal"><div class="ic">🐱</div><h3><span data-es="Ayudando" >Giving back</span></h3><p><span data-es="Apoyando al refugio local de gatitos." >Supporting the local cat rescue.</span></p></div></div></section>
+<section id="story"><div class="story"><div class="ph reveal"><img src="img/frenchtoast.jpg" alt=""></div><div class="reveal"><div class="kick"><span data-es="La vibra" >The vibe</span></div><h2><span data-es="La felicidad, &lt;i&gt;servida en un bagel.&lt;/i&gt;" >Happiness, <i>served on a bagel.</i></span></h2><p class="sub"><span data-es="Un lugar colorido en Puerto Viejo para desayunar, almorzar y disfrutar el happy hour, con fruta fresca en cada plato y un menú que siempre trae cosas nuevas." >A colourful little spot in Puerto Viejo for breakfast, brunch and happy hour, with fresh fruit on every plate and a menu that keeps getting new things.</span></p></div></div></section>
+<section id="visit" class="visitSec"><div class="reveal"><div class="kick"><span data-es="Visítenos" >Visit</span></div><h2><span data-es="Venga a decir &lt;i&gt;what what.&lt;/i&gt;" >Come say <i>what what.</i></span></h2></div>
+<div class="visit"><div class="reveal"><p class="big"><span data-es="Diagonal a Veterinaria Solano,&lt;br&gt;Puerto Viejo, Limón" >Diagonal to Veterinaria Solano,<br>Puerto Viejo, Limón</span></p><p class="muted"><span data-es="Cerrado los martes." >Closed on Tuesdays.</span></p><table class="hrs" id="hrs"></table><p class="muted" style="margin-top:10px"><span data-es="Revise Instagram para el horario de hoy." >Check Instagram for today’s hours.</span></p>
+<div class="ctas"><a class="btn dark" href="https://maps.google.com/?q=bread%20what%20what%20Puerto%20Viejo%20Costa%20Rica" target="_blank" rel="noopener"><span data-es="Cómo llegar" >Get directions</span></a><a class="btn" href="https://wa.me/50688148984?text=Hi%20bread%20what%20what%21%20Quick%20question%3A" target="_blank" rel="noopener">WhatsApp</a></div>
 </div>
+<div class="map reveal"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=bread%20what%20what%20Puerto%20Viejo%20Costa%20Rica&z=16&output=embed"></iframe></div></div></section>
+<footer><span>bread what what · <span data-es="Puerto Viejo, Costa Rica" >Puerto Viejo, Costa Rica</span> · <a href="https://www.instagram.com/breadwhatwhatcoffee/">@breadwhatwhatcoffee</a></span><span><span data-es="Sitio de muestra hecho por Aditya. No es el sitio oficial." >Concept site by Aditya. Not the official site.</span> <span data-es="Fotos de @breadwhatwhatcoffee." >Photos from @breadwhatwhatcoffee.</span></span></footer>
+<nav class="mbar"><a href="#menu"><span data-es="Menú" >Menu</span></a><a href="https://maps.google.com/?q=bread%20what%20what%20Puerto%20Viejo%20Costa%20Rica" target="_blank" rel="noopener"><span data-es="Cómo llegar" >Directions</span></a><a href="https://wa.me/50688148984?text=Hi%20bread%20what%20what%21%20Quick%20question%3A" target="_blank" rel="noopener"><span data-es="WhatsApp" >WhatsApp</span></a></nav>
+<script>// Scroll-driven Three.js scenes. Each module: (T, scene, cam, col, M) => ({update(p,t)})
+window.MODS={
+// ---- Chafa: a bowl that fills with ingredients as you scroll
+bowl(T,scene,cam,col,M){
+  cam.position.set(0,4.2,7.2);cam.lookAt(0,.4,0);
+  const g=new T.Group();scene.add(g);
+  const pts=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;pts.push(new T.Vector2(Math.sin(a)*2.1+.05,-Math.cos(a)*1.25+1.25));}
+  const bowl=new T.Mesh(new T.LatheGeometry(pts,64),new T.MeshStandardMaterial({color:col('#f5efe6'),roughness:.45,side:T.DoubleSide}));g.add(bowl);
+  const rim=new T.Mesh(new T.TorusGeometry(2.15,.06,10,80),M('#2f8f5b',.4));rim.rotation.x=Math.PI/2;rim.position.y=1.25;g.add(rim);
+  const base=new T.Mesh(new T.CylinderGeometry(2,2,.05,64),M('#e9dfcf',.9));base.position.y=1.0;g.add(base);
+  const items=[];const kinds=[['#7fb069',.42,'avo'],['#f2d45c',.28,'egg'],['#e2533b',.22,'tom'],['#8b5e3c',.2,'seed'],['#c4e538',.3,'leaf'],['#ffffff',.26,'feta']];
+  for(let i=0;i<16;i++){const k=kinds[i%kinds.length];let geo=k[2]==='leaf'?new T.SphereGeometry(k[1],12,8):k[2]==='feta'?new T.BoxGeometry(k[1],k[1],k[1]):new T.SphereGeometry(k[1],16,12);
+    const m=new T.Mesh(geo,M(k[0],.5));if(k[2]==='avo'){m.scale.set(1.5,.5,.9);}if(k[2]==='leaf'){m.scale.set(1.6,.18,.9);}
+    const a=i*2.399,r=.25+Math.sqrt(i/16)*1.45;m.userData={tx:Math.cos(a)*r,tz:Math.sin(a)*r,ty:1.12+(i%3)*.12,d:i/16,rx:Math.random()*3};g.add(m);items.push(m);}
+  return{update(p,t){g.rotation.y=t*.15+p*2.2;items.forEach(m=>{const u=m.userData;const k=Math.max(0,Math.min(1,(p*1.25-u.d*.9)*3));m.visible=k>0;
+    m.position.set(u.tx,u.ty+(1-k)*4.5,u.tz);m.rotation.set(u.rx*(1-k),u.rx,0);});}};
+},
+// ---- Le Flamington: an entremet whose layers separate (exploded view) on scroll
+layers(T,scene,cam,col,M){
+  cam.position.set(0,4.4,10.5);cam.lookAt(0,2.1,0);
+  const g=new T.Group();scene.add(g);
+  const spec=[['#e9c27a',.22,1.55,'Shortbread'],['#6b3f2a',.55,1.5,'Chocolate mousse'],['#f1d49a',.38,1.1,'Sponge'],['#f29c2b',.18,1.0,'Yuzu gelée'],['#5b3a2a',.5,1.5,'Chocolate mousse'],['#efe3cc',.0,1.5,'Earl Grey chantilly']];
+  const L=[];let y=0;
+  spec.forEach((s,i)=>{let mesh;if(i===spec.length-1){mesh=new T.Group();for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const b=new T.Mesh(new T.SphereGeometry(.22,14,10),M(s[0],.55));b.scale.y=1.4;b.position.set(Math.cos(a)*1.25,.2,Math.sin(a)*1.25);mesh.add(b);}}
+   else{mesh=new T.Mesh(new T.CylinderGeometry(s[2],s[2],s[1],64),new T.MeshStandardMaterial({color:col(s[0]),roughness:i===3?.15:.6,metalness:0}));}
+   mesh.userData={y0:y+s[1]/2,i};g.add(mesh);L.push(mesh);y+=s[1];});
+  const gold=new T.Mesh(new T.CircleGeometry(1.9,48),new T.MeshStandardMaterial({color:col('#d9b25a'),metalness:.7,roughness:.35}));gold.rotation.x=-Math.PI/2;gold.position.y=-.01;g.add(gold);
+  return{update(p,t){g.rotation.y=t*.2+p*1.6;const e=Math.sin(Math.min(1,p*1.3)*Math.PI);L.forEach(m=>{m.position.y=m.userData.y0+m.userData.i*e*.55;});}};
+},
+// ---- Godaam: a cube croissant with laminated layers that rotates + splits
+cube(T,scene,cam,col,M){
+  cam.position.set(0,2.6,7.6);cam.lookAt(0,.2,0);
+  const g=new T.Group();scene.add(g);const N=9,S=2.2,h=S/N;const sl=[];
+  for(let i=0;i<N;i++){const c=i%2?'#e0a45a':'#f0c27e';const m=new T.Mesh(new T.BoxGeometry(S,h*.92,S),new T.MeshStandardMaterial({color:col(c),roughness:.6}));m.userData={y:-S/2+h*(i+.5),i};g.add(m);sl.push(m);}
+  const top=new T.Mesh(new T.BoxGeometry(S*1.01,.06,S*1.01),M('#b8732e',.5));g.add(top);
+  const sugar=[];for(let i=0;i<40;i++){const s=new T.Mesh(new T.BoxGeometry(.05,.05,.05),M('#ffffff',.3));s.position.set((Math.random()-.5)*S,S/2+.06,(Math.random()-.5)*S);g.add(s);sugar.push(s);}
+  return{update(p,t){g.rotation.y=t*.25+p*3.2;g.rotation.x=.35;const e=Math.sin(Math.min(1,p*1.2)*Math.PI)*.22;sl.forEach(m=>{m.position.y=m.userData.y+(m.userData.i-N/2)*e;});
+   top.position.y=S/2+.03+(N/2)*e;sugar.forEach(s=>s.position.y=S/2+.09+(N/2)*e);}};
+},
+// ---- Orchid: an orchid blooms in the cloud-forest mist
+orchid(T,scene,cam,col,M){
+  cam.position.set(0,0,7);cam.lookAt(0,0,0);
+  const g=new T.Group();scene.add(g);
+  const petalShape=new T.Shape();petalShape.moveTo(0,0);petalShape.bezierCurveTo(.9,.5,.8,1.9,0,2.3);petalShape.bezierCurveTo(-.8,1.9,-.9,.5,0,0);
+  const geo=new T.ShapeGeometry(petalShape,24);const P=[];
+  for(let i=0;i<5;i++){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:col(i===4?'#8f2f80':'#d77cc4'),roughness:.55,side:T.DoubleSide}));const piv=new T.Group();piv.rotation.z=[-.0,1.25,2.5,-1.25,-2.5][i];piv.add(m);g.add(piv);P.push(m);}
+  const lip=new T.Mesh(new T.SphereGeometry(.45,20,14),M('#b24fa0',.5));lip.scale.set(1,.8,.6);lip.position.set(0,-.35,.25);g.add(lip);
+  const core=new T.Mesh(new T.SphereGeometry(.22,16,12),M('#f7e27a',.4));core.position.z=.35;g.add(core);
+  const stem=new T.Mesh(new T.CylinderGeometry(.05,.07,6,8),M('#2f6b4f',.6));stem.position.set(0,-3.4,-.3);g.add(stem);
+  const mist=[];
+  return{update(p,t){const b=Math.min(1,p*1.5);P.forEach((m,i)=>{m.rotation.x=(1-b)*1.35;m.scale.setScalar(.35+b*.65);});g.rotation.z=Math.sin(t*.5)*.05;g.rotation.y=Math.sin(t*.3)*.2;
+}};
+},
+// ---- Sunrise: the sun rises over a rolling ocean as you scroll
+sun(T,scene,cam,col,M){
+  cam.position.set(0,1.5,8);cam.lookAt(0,1.6,-10);
+  const geo=new T.PlaneGeometry(140,70,90,45);geo.rotateX(-Math.PI/2);const sea=new T.Mesh(geo,new T.MeshStandardMaterial({color:col('#1d7f8c'),roughness:.35,metalness:.1,flatShading:true}));sea.position.z=-27;scene.add(sea);
+  const sun=new T.Mesh(new T.SphereGeometry(5,32,20),new T.MeshBasicMaterial({color:col('#ffb347')}));sun.position.set(0,-4,-60);scene.add(sun);
+  const glow=new T.Mesh(new T.CircleGeometry(11,48),new T.MeshBasicMaterial({color:col('#ffd9a0'),transparent:true,opacity:.35}));glow.position.copy(sun.position);glow.position.z-=.1;scene.add(glow);
+  const pos=geo.attributes.position;const base=pos.array.slice();
+  return{update(p,t){sun.position.y=-5+p*17;glow.position.y=sun.position.y;scene.background=null;
+   for(let i=0;i<pos.count;i++){const x=base[i*3],z=base[i*3+2];pos.array[i*3+1]=Math.sin(x*.35+t*1.1)*.22+Math.cos(z*.5+t)*.18;}pos.needsUpdate=true;geo.computeVertexNormals();}};
+},
+// ---- bread what what: a poppy-seed bagel that flips with scroll
+bagel(T,scene,cam,col,M){
+  cam.position.set(0,2.6,10.5);cam.lookAt(0,.3,0);
+  const g=new T.Group();scene.add(g);
+  const b=new T.Mesh(new T.TorusGeometry(1.5,.78,32,80),new T.MeshStandardMaterial({color:col('#d9954a'),roughness:.55}));b.scale.z=.8;g.add(b);
+  const seedM=M('#2a2320',.6);for(let i=0;i<220;i++){const u=Math.random()*Math.PI*2,v=Math.random()*Math.PI*.9-Math.PI*.45;const R=1.5,r=.79;
+   const x=(R+r*Math.cos(v))*Math.cos(u),y=(R+r*Math.cos(v))*Math.sin(u),z=r*Math.sin(v)*.8;if(z<0)continue;const s=new T.Mesh(new T.SphereGeometry(.035,6,4),seedM);s.position.set(x,y,z+.01);s.scale.set(1.3,.7,.7);s.rotation.z=u;g.add(s);}
+  g.rotation.x=-Math.PI/2.3;
+  return{update(p,t){g.rotation.z=t*.3;g.rotation.x=-Math.PI/2.3+p*Math.PI*2;g.position.y=Math.sin(p*Math.PI)*1.1;}};
+},
+// ---- Sloffee: low-poly Arenal volcano with drifting steam; camera orbits on scroll
+volcano(T,scene,cam,col,M){
+  const g=new T.Group();scene.add(g);
+  const v=new T.Mesh(new T.ConeGeometry(3,3.4,9,4,true),new T.MeshStandardMaterial({color:col('#6d6f63'),roughness:.9,flatShading:true}));v.position.y=1.7;g.add(v);
+  const ground=new T.Mesh(new T.CylinderGeometry(5.5,5.5,.3,24),new T.MeshStandardMaterial({color:col('#3d8b4f'),roughness:.9,flatShading:true}));ground.position.y=-.15;g.add(ground);
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2+Math.random()*.2,r=3.4+Math.random()*1.7;const t=new T.Mesh(new T.ConeGeometry(.3+Math.random()*.2,.9+Math.random()*.6,6),new T.MeshStandardMaterial({color:col(i%2?'#2f6b43':'#1f5134'),flatShading:true,roughness:.8}));t.position.set(Math.cos(a)*r,.5,Math.sin(a)*r);g.add(t);}
+  const steam=[];const sm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false});
+  for(let i=0;i<14;i++){const s=new T.Mesh(new T.SphereGeometry(.35,10,8),sm.clone());s.userData={o:i/14};g.add(s);steam.push(s);}
+  // a tiny sloth on a branch
+  const br=new T.Mesh(new T.CylinderGeometry(.05,.05,1.6,6),M('#4a3a2a',.8));br.rotation.z=Math.PI/2;br.position.set(3.6,1.6,1.2);g.add(br);
+  const sl=new T.Mesh(new T.SphereGeometry(.28,14,10),M('#8b6b4a',.8));sl.scale.set(1.2,.9,.9);sl.position.set(3.6,1.35,1.2);g.add(sl);
+  return{update(p,t){const a=-.6+p*2.4;cam.position.set(Math.sin(a)*14,3.6+p*1.4,Math.cos(a)*14);cam.lookAt(0,2,0);
+   steam.forEach(s=>{const k=(s.userData.o+t*.08)%1;s.position.set(Math.sin(k*6)*.3+k*1.2,3.5+k*2.6,0);s.scale.setScalar(.6+k*1.8);s.material.opacity=.55*(1-k);});}};
+},
+// ---- Cafe Social: plates arrive on the table as you scroll
+table(T,scene,cam,col,M){
+  cam.position.set(0,6,6.5);cam.lookAt(0,0,0);
+  const top=new T.Mesh(new T.CylinderGeometry(3,3,.2,64),M('#b77a45',.6));scene.add(top);
+  const leg=new T.Mesh(new T.CylinderGeometry(.25,.4,3,16),M('#7a4d2b',.6));leg.position.y=-1.6;scene.add(leg);
+  const dishes=[['#f2d45c'],['#e89a5b'],['#7fb069'],['#f5f0e8'],['#c0392b'],['#8b5e3c']];const P=[];
+  dishes.forEach((d,i)=>{const gp=new T.Group();const plate=new T.Mesh(new T.CylinderGeometry(.55,.45,.06,32),M('#ffffff',.3));gp.add(plate);
+   const food=new T.Mesh(new T.SphereGeometry(.32,20,12),M(d[0],.6));food.scale.y=.45;food.position.y=.1;gp.add(food);
+   const a=i/dishes.length*Math.PI*2;gp.userData={x:Math.cos(a)*1.9,z:Math.sin(a)*1.9,d:i/dishes.length};scene.add(gp);P.push(gp);});
+  const cup=new T.Mesh(new T.CylinderGeometry(.22,.18,.35,20),M('#2f7a4f',.4));cup.position.set(0,.28,0);scene.add(cup);
+  return{update(p,t){top.rotation.y=t*.1;P.forEach(gp=>{const u=gp.userData;const k=Math.max(0,Math.min(1,(p*1.3-u.d*.8)*3.5));gp.visible=k>0;gp.position.set(u.x*(0.4+.6*k),.12+(1-k)*3,u.z*(0.4+.6*k));});}};
+}
+};
+window.mount3D=function(holder,stage,modName,onReady){
+ const small=matchMedia('(max-width:900px), (pointer:coarse)').matches;
+ const c=document.createElement('canvas');try{if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))return;}catch(e){return;}
+ const go=()=>{try{
+  const T=window.THREE;const renderer=new T.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(small?1.5:2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);
+  scene.add(new T.HemisphereLight(0xfff6ea,0x55606a,.9));const d=new T.DirectionalLight(0xffffff,.85);d.position.set(4,7,5);scene.add(d);
+  const col=h=>new T.Color(h).convertSRGBToLinear();const M=(h,r=.6)=>new T.MeshStandardMaterial({color:col(h),roughness:r});
+  const mod=window.MODS[modName](T,scene,cam,col,M);
+  holder.appendChild(renderer.domElement);
+  const size=()=>{const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  size();addEventListener('resize',size);mod.update(0,0);renderer.render(scene,cam);holder.classList.add('has3d');onReady&&onReady();
+  let vis=false,t=0,cur=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();}).observe(holder);
+  const prog=()=>{const r=stage.getBoundingClientRect();const span=Math.max(1,stage.offsetHeight-innerHeight);return stage.offsetHeight>innerHeight*1.2?Math.max(0,Math.min(1,-r.top/span)):Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));};
+  function loop(){if(!vis)return;t+=.016;cur+=(prog()-cur)*.1;mod.update(cur,t);renderer.render(scene,cam);requestAnimationFrame(loop);}
+ }catch(e){console.warn('3D skipped',e);}};
+ if(window.THREE)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=go;document.head.appendChild(s);}
+};
 
-<div class="blend">
- <div>
-  <h2 data-es="Haga su batido.">Blend a smoothie.</h2>
-  <p style="margin-top:12px;font-size:17px" data-es="Elija uno y mantenga presionado el botón.">Pick one, then press and hold to blend.</p>
-  <div class="picker" id="picker"><button class="on" data-s="dragon">Dragon Fire 🔥</button><button data-s="charger">Charger ⚡</button></div>
- </div>
- <div class="blender">
-  <div class="jar" id="jar"><div class="liq" id="liq"></div></div>
-  <button class="hold" id="hold" data-es="Mantenga para licuar">Hold to blend</button>
-  <div class="blendTxt" id="blendTxt"></div>
- </div>
-</div>
 
-<section>
- <div class="k" data-es="¿Cuándo vengo?">When can I come?</div>
- <h2 class="t" data-es="Abierto casi siempre.">Open most days.</h2>
- <div class="days" id="days"></div>
- <p style="margin-top:18px;font-size:16px" data-es="Puerto Viejo de Talamanca, Limón">Puerto Viejo de Talamanca, Limón</p>
- <a class="btn" href="https://wa.me/50688148984" target="_blank" rel="noopener" data-es="Escríbanos por WhatsApp">Message us on WhatsApp</a>
-</section>
-<footer><span>bread what what · Puerto Viejo · <a style="color:inherit" href="https://instagram.com/breadwhatwhatcoffee">@breadwhatwhatcoffee</a></span><span data-es="Sitio de muestra hecho por Aditya. No es el sitio oficial.">Concept site by Aditya. Not the official site.</span></footer>
-
-<script>
-let L='en';document.querySelectorAll('[data-es]').forEach(e=>e.dataset.en=e.innerHTML);
-function setL(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(e=>e.innerHTML=e.dataset[l]);document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));days();}
-document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l);};
-// bagel flip
-const items=[{en:['Vegan gallo pinto','The most-praised plate in the house.'],es:['Gallo pinto vegano','El plato más elogiado de la casa.']},{en:['Caribbean bagel','Puerto Viejo flavours on a fresh bagel.'],es:['Bagel caribeño','Sabores de Puerto Viejo en un bagel fresco.']},{en:['NY-style bagels','Chewy, golden and stacked high.'],es:['Bagels estilo Nueva York','Masticables, dorados y bien cargados.']},{en:['Banana waffles','Sweet, warm, very Caribbean.'],es:['Waffles de banano','Dulces, calientes, muy caribeños.']}];
-let flips=0,ang=0;const bagel=document.getElementById('bagel'),rev=document.getElementById('reveal');
-bagel.addEventListener('click',()=>{ang+=540;bagel.style.transform=`translateY(-30px) rotateY(${ang}deg)`;setTimeout(()=>bagel.style.transform=`rotateY(${ang}deg)`,350);
- const it=items[flips%items.length][L];flips++;setTimeout(()=>{rev.innerHTML=`<b>${it[0]}</b>${it[1]}`;},400);navigator.vibrate&&navigator.vibrate(15);});
-// blender
-const S={dragon:{c:'#ff4f79',bits:['#ff4f79','#ffffff','#b0004b'],en:'Dragon Fire',es:'Dragon Fire'},charger:{c:'#ffb627',bits:['#ffb627','#c4e538','#ff8c00'],en:'Charger',es:'Charger'}};
-let cur='dragon',lvl=0,holding=false,timer;const jar=document.getElementById('jar'),liq=document.getElementById('liq'),txt=document.getElementById('blendTxt');
-function chunks(){jar.querySelectorAll('.chunk').forEach(c=>c.remove());S[cur].bits.forEach((c,i)=>{for(let k=0;k<3;k++){const d=document.createElement('i');d.className='chunk';d.style.cssText=`background:${c};left:${15+Math.random()*110}px;bottom:${8+Math.random()*60}px;transform:rotate(${Math.random()*90}deg)`;jar.appendChild(d);}});}
-function reset(){lvl=0;liq.style.height='0';liq.style.background=S[cur].c;txt.textContent='';chunks();}
-document.getElementById('picker').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#picker button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.s;reset();};
-const hold=document.getElementById('hold');
-hold.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;timer=setInterval(()=>{if(!holding)return;lvl=Math.min(100,lvl+3);liq.style.height=lvl+'%';jar.style.transform=`translateX(${(Math.random()-.5)*6}px)`;
- jar.querySelectorAll('.chunk').forEach(c=>{c.style.opacity=1-lvl/70;c.style.transform=`rotate(${Math.random()*360}deg) scale(${1-lvl/120})`;});
- if(navigator.vibrate)navigator.vibrate(12);if(lvl>=100){clearInterval(timer);holding=false;jar.style.transform='';txt.textContent=(L==='en'?'Your ':'Su ')+S[cur][L]+(L==='en'?' is ready! 🎉':' está listo! 🎉');}},60);});
-addEventListener('pointerup',()=>{holding=false;clearInterval(timer);jar.style.transform='';});
-reset();
-// week
-function days(){const cr=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));const td=cr.getDay();
- const N=L==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];const H=['8–3','8–3',null,'8–4','8–4','8–4','8–4'];
- document.getElementById('days').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="day ${H[i]?'':'off'} ${i===td?'today':''}"><b>${N[i]}</b><small>${H[i]||(L==='en'?'closed':'cerrado')}</small></div>`).join('');}
-days();
+(function(){
+const BI=true;let L='en';
+if(BI){document.querySelectorAll('[data-es]').forEach(e=>e.dataset.en=e.innerHTML);
+ document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;document.documentElement.lang=L;
+  document.querySelectorAll('[data-es]').forEach(x=>x.innerHTML=x.dataset[L]);document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));hours();};}
+const H=[1, 1, null, 1, 1, 1, 1];
+function fmt(m){const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm');}
+function hours(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+ const N=L==='es'?['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const closed=L==='es'?'Cerrado':'Closed';
+ document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${N[i]}</td><td>${H[i]===1?(L==='es'?'Abierto':'Open'):H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):closed}</td></tr>`).join('');
+ const t=H[d];if(t===1){document.getElementById('dot').classList.add('on');document.getElementById('openTxt').textContent=L==='es'?'Abierto hoy':'Open today';return;}if(t===null&&H.some(x=>x===1)){document.getElementById('openTxt').textContent=L==='es'?'Cerrado hoy':'Closed today';return;}const o=t&&m>=t[0]&&m<t[1];document.getElementById('dot').classList.toggle('on',!!o);
+ let txt;if(o)txt=(L==='es'?'Abierto ahora · hasta ':'Open now · until ')+fmt(t[1]);
+ else if(t&&m<t[0])txt=(L==='es'?'Abre hoy a las ':'Opens today ')+fmt(t[0]);
+ else{let j=d,k=0;do{j=(j+1)%7;k++}while(!H[j]&&k<8);txt=(L==='es'?'Cerrado · abre ':'Closed · opens ')+(k===1?(L==='es'?'mañana ':'tomorrow '):N[j]+' ')+(H[j]?fmt(H[j][0]):'');}
+ document.getElementById('openTxt').textContent=txt;}
+hours();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const gal=document.getElementById('gal');
+if(gal)gal.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const max=gal.scrollWidth-gal.clientWidth;if((e.deltaY>0&&gal.scrollLeft<max-2)||(e.deltaY<0&&gal.scrollLeft>2)){e.preventDefault();gal.scrollLeft+=e.deltaY;}}},{passive:false});
+if(false){const h=document.getElementById('heroArt');mount3D(h,h,'bagel');}
+else{mount3D(document.getElementById('fCanvas'),document.getElementById('fStage'),'bagel');}
+})();
 </script>
-</body>
-</html>
+</body></html>
